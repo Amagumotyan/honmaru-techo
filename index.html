@@ -130,6 +130,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <div class="nums">
         <div><b id="nTotal">131</b><span>振り実装済み</span></div>
         <div><b id="nKw">91</b><span>極 実装済み</span></div>
+        <div><b id="nOwn">0</b><span>所持</span></div>
         <div><b id="nOshi">0</b><span>推し登録</span></div>
       </div>
       <nav class="jump" aria-label="ページ内リンク"><a href="#honmaru"><svg aria-hidden="true"><use href="#mon-x-torii"/></svg>本丸の札<span>→</span></a><a href="#shoko"><svg aria-hidden="true"><use href="#mon-x-hamon"/></svg>書庫<span>→</span></a><a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>アプリをひらく<span>→</span></a><a href="#exp"><svg aria-hidden="true"><use href="#mon-x-kine"/></svg>経験値表・計算<span>→</span></a><a href="#guide"><svg aria-hidden="true"><use href="#mon-x-sugi3"/></svg>育成ガイド<span>→</span></a><a href="#team"><svg aria-hidden="true"><use href="#mon-wachigai"/></svg>編成ガイド<span>→</span></a><a href="#log"><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>手帖（記録）<span>→</span></a></nav>
@@ -265,18 +266,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kinds{background:var(--paper);border-bottom:1px solid var(--line)}
 .kinds h2{font-size:26px;margin-bottom:16px}
 .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 36px}
-.bar{display:grid;grid-template-columns:4em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;min-height:44px}
-.bar i{display:block;height:12px;background:var(--ai2);border-radius:2px}
-.bar.on i{background:var(--shu)}
+.bar{display:grid;grid-template-columns:4em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;min-height:44px}
+.bar i{display:block;height:12px;background:color-mix(in srgb,var(--ai2) 22%,transparent);border-radius:2px;overflow:hidden}.bar u{display:block;height:100%;background:var(--ai2)}.bar.full u{background:linear-gradient(90deg,#c79a2e,#f0d27a)}
+.bar.on u{background:var(--shu)}
 .mnote{font-size:14px;color:var(--sub);margin:-6px 0 14px}
 .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
 .lg{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;text-align:left;font-size:15px}
 .lg svg{width:34px;height:34px;flex:none;color:var(--ai2)}.lg small{display:block;font-size:13px;color:var(--sub)}
 .lg[aria-pressed=true]{border-color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
-.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bar em small{color:var(--sub);font-size:13px}
 </style>
 <section class="band kinds"><div class="wrap">
-  <h2>刀種の内訳</h2>
+  <h2>刀種の内訳 <small style="font:500 15px 'Zen Kaku Gothic New',sans-serif;color:var(--sub)">所持 <b id="ownAll" style="color:var(--shu)">0 / 131</b></small></h2>
+  <p class="mnote" style="margin-top:6px">刀帳の札の右上の「○」を押すと「持っている」になり、ここに数が反映されます。</p>
   <div class="bars" id="bars"></div>
   <h2 style="margin-top:34px">刀派の紋</h2>
   <p class="mnote">札の透かし紋は、伝統柄をもとにしたこのページだけのオリジナルです（公式の刀紋ではありません）。押すとその刀派だけを表示します。</p>
@@ -301,7 +303,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card{position:relative;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:16px 16px 14px 22px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
 .card::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;border-left:1px dashed var(--line)}
 .card .mon{position:absolute;right:-14px;bottom:-14px;width:96px;height:96px;color:var(--ai2);opacity:.1;pointer-events:none}
-.card{overflow:hidden}.card>*:not(.mon):not(.heart){position:relative}
+.card{overflow:hidden}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(0 0 0/.12)}
 .card .no{font:600 14px "Shippori Mincho B1",serif;color:var(--sub);font-variant-numeric:tabular-nums}
 .card h3{font-size:20px;font-weight:800}
@@ -310,7 +312,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:2px;background:var(--ai);color:#fff;margin-right:6px}
 .tag.k-短刀{background:#5b7a3a}.tag.k-脇差{background:#3d7480}.tag.k-打刀{background:#1c2f4f}.tag.k-太刀{background:#6b3a6e}.tag.k-大太刀{background:#8c3b2c}.tag.k-槍{background:#7a5a1f}.tag.k-薙刀{background:#4b4b7a}.tag.k-剣{background:#2e2e2e}
 .kw{display:inline-block;font:800 13px/1 "Shippori Mincho B1",serif;padding:3px 6px;margin-right:6px;border-radius:2px;background:linear-gradient(135deg,#c79a2e,#f0d27a 50%,#b88a22);color:#3a2a06;vertical-align:1px}
-.heart{position:absolute;right:10px;top:8px;color:var(--shu);font-size:18px}
+.card .own{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;font-weight:800;color:#fff;z-index:2}
+.card.have .own{background:var(--shu);border-color:var(--shu)}
+.card.have{border-color:color-mix(in srgb,var(--shu) 45%,var(--line))}
+.card>*:not(.mon):not(.heart):not(.own){position:relative}
+.heart{position:absolute;right:48px;top:14px;color:var(--shu);font-size:18px}
 .empty{padding:48px 0;text-align:center;color:var(--sub)}
 .note{font-size:13px;color:var(--sub);margin:0 0 16px}
 </style>
@@ -321,11 +327,12 @@ button,input,select,textarea{font:inherit;color:inherit}
   <input id="q" type="search" placeholder="名前・ゆかりで探す（例：藤四郎、伊達）" aria-label="名前で検索">
   <select id="kind" aria-label="刀種"><option value="">刀種すべて</option></select>
   <select id="school" aria-label="刀派"><option value="">刀派すべて</option></select>
+  <select id="own" aria-label="所持"><option value="">所持すべて</option><option value="y">持っている</option><option value="n">まだ</option></select>
   <select id="kiw" aria-label="極"><option value="">極すべて</option><option value="y">極あり</option><option value="n">極まだ</option></select>
   <select id="yuk" aria-label="ゆかり"><option value="">ゆかりすべて</option></select>
   <select id="sort" aria-label="並び順"><option value="no">刀帳番号順</option><option value="name">名前順</option></select>
   <label class="chk"><input type="checkbox" id="onlyOshi">推しだけ</label>
-  <button class="clr" id="clr" hidden>絞り込みを解除</button><span class="count" id="count"></span>
+  <button class="clr" id="clr" hidden>絞り込みを解除</button><button class="clr" id="bulk" hidden>表示中を全部「持っている」に</button><span class="count" id="count"></span>
 </div>
   <p class="note">番号は無印（通常）の刀帳番号です。<span class="kw">極</span>の印は極が実装済みの男士で、極の番号は札をひらくと見られます（2026年11月24日時点）。髭切・膝丸は特の段階でも番号があるため、それぞれ107番・112番から始まります。</p>
   <div class="grid" id="grid"></div>
@@ -367,7 +374,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
     <div id="dYk"></div>
     <div class="calc"><label for="dState">状態</label><select id="dState"><option value="t">初・特</option><option value="k">極</option></select><label for="curLv">いまのLv</label><input id="curLv" type="text" pattern="[0-9]*" autocomplete="off" min="1" max="99" placeholder="1" inputmode="numeric"><div class="res" id="dRes"></div><div class="res" id="dRec"></div></div>
     <div><label for="memo" style="font-size:14px;color:var(--sub)">推しメモ（好きなところ・好きなセリフの感想など）</label><textarea id="memo" placeholder="ここに書いた内容はこのブラウザに保存されます"></textarea></div>
-    <div class="row"><button class="btn oshi" id="oshiBtn" aria-pressed="false">♡ 推しに登録</button><button class="btn" id="clearPic">画像を外す</button><span class="saved" id="saved"></span></div>
+    <div class="row"><button class="btn oshi" id="ownBtn" aria-pressed="false">○ 持っている</button><button class="btn oshi" id="oshiBtn" aria-pressed="false">♡ 推しに登録</button><button class="btn" id="clearPic">画像を外す</button><span class="saved" id="saved"></span></div>
   </div>
 </dialog>
 
@@ -783,6 +790,7 @@ const pad=n=>'No.'+String(n).padStart(3,'0');
 const stars=r=>'★'.repeat(r);
 const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let oshi=new Set(st.get('tb-oshi',[]));
+let own=new Set(st.get('tb-own',[]));const saveOwn=()=>st.set('tb-own',[...own]);
 const mem={memo:st.get('tb-memo',{}),pic:st.get('tb-pic',{})};
 const $=id=>document.getElementById(id);
 
@@ -798,28 +806,29 @@ function drawLegend(){
 }
 $('legend').addEventListener('click',e=>{const b=e.target.closest('.lg');if(!b)return;schoolSel.value=schoolSel.value===b.dataset.s?'':b.dataset.s;render();$('toucho').scrollIntoView({behavior:'smooth'})});
 function drawBars(){
-  const max=Math.max(...KINDS.map(k=>D.filter(d=>d.kind===k).length));
-  $('bars').innerHTML=KINDS.map(k=>{const c=D.filter(d=>d.kind===k).length;return `<button class="bar${kindSel.value===k?' on':''}" data-k="${k}" aria-pressed="${kindSel.value===k}"><span>${k}</span><i style="width:${c/max*100}%"></i><em>${c}</em></button>`}).join('');
+  $('bars').innerHTML=KINDS.map(k=>{const L2=D.filter(d=>d.kind===k),c=L2.length,o=L2.filter(d=>own.has(d.n)).length;return `<button class="bar${kindSel.value===k?' on':''}${o===c?' full':''}" data-k="${k}" aria-pressed="${kindSel.value===k}"><span>${k}</span><i><u style="width:${o/c*100}%"></u></i><em>${o}<small> / ${c}</small></em></button>`}).join('');
+  const O=D.filter(d=>own.has(d.n)).length;$('ownAll').textContent=`${O} / ${D.length}`;$('nOwn').textContent=O;
 }
 $('bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;kindSel.value=kindSel.value===b.dataset.k?'':b.dataset.k;render();$('toucho').scrollIntoView({behavior:'smooth'})});
 
 function render(){
   const q=$('q').value.trim(),k=kindSel.value,s=schoolSel.value,o=$('onlyOshi').checked;
   const yv=$('yuk').value,ym=yv?new Set(GRP[+yv][3]):null,qm=q?new Set(GRP.filter(g=>g[1].includes(q)||g[2].includes(q)).flatMap(g=>g[3])):null;
-  const kv=$('kiw').value;
-  let L=D.filter(d=>(!kv||(kv==='y')===d.kw)&&(!q||d.name.includes(q)||qm.has(d.name))&&(!ym||ym.has(d.name))&&(!k||d.kind===k)&&(!s||d.school===s||s==='虎徹'&&d.school==='虎徹…?')&&(!o||oshi.has(d.n)));
+  const kv=$('kiw').value,ov=$('own').value;
+  let L=D.filter(d=>(!ov||(ov==='y')===own.has(d.n))&&(!kv||(kv==='y')===d.kw)&&(!q||d.name.includes(q)||qm.has(d.name))&&(!ym||ym.has(d.name))&&(!k||d.kind===k)&&(!s||d.school===s||s==='虎徹'&&d.school==='虎徹…?')&&(!o||oshi.has(d.n)));
   const so=$('sort').value;
   if(so==='name')L.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else L.sort((a,b)=>a.n-b.n);
-  $('grid').innerHTML=L.map(d=>`<button class="card" data-n="${d.n}"><svg class="mon" aria-hidden="true"><use href="#mon-${mon(d)}"/></svg>${oshi.has(d.n)?'<span class="heart" aria-label="推し">♥</span>':''}<span class="no">${pad(d.n)}</span><h3>${esc(d.name)}</h3><span class="meta"><span class="tag k-${d.kind}">${d.kind}</span>${d.kw?'<span class="kw">極</span>':''}${d.school==='-'?'':esc(d.school)}</span><span class="lv">特 Lv${d.t}・${d.kw?'修行 Lv'+d.k:'極 未実装'}</span></button>`).join('');
+  $('grid').innerHTML=L.map(d=>`<button class="card${own.has(d.n)?' have':''}" data-n="${d.n}"><svg class="mon" aria-hidden="true"><use href="#mon-${mon(d)}"/></svg><span class="own" role="checkbox" aria-checked="${own.has(d.n)}" aria-label="持っている">${own.has(d.n)?'✓':''}</span>${oshi.has(d.n)?'<span class="heart" aria-label="推し">♥</span>':''}<span class="no">${pad(d.n)}</span><h3>${esc(d.name)}</h3><span class="meta"><span class="tag k-${d.kind}">${d.kind}</span>${d.kw?'<span class="kw">極</span>':''}${d.school==='-'?'':esc(d.school)}</span><span class="lv">特 Lv${d.t}・${d.kw?'修行 Lv'+d.k:'極 未実装'}</span></button>`).join('');
   $('empty').hidden=L.length>0;
   $('count').textContent=L.length+'振り表示中';
-  $('clr').hidden=!(q||k||s||o||yv||kv);
+  $('clr').hidden=!(q||k||s||o||yv||kv||ov);$('bulk').hidden=!ov&&!(q||k||s||yv||kv);delete $('bulk').dataset.ok;$('bulk').textContent='表示中を全部「持っている」に';
   $('nOshi').textContent=oshi.size;
   drawBars();drawLegend();
 }
 $('yuk').innerHTML+=[...new Set(GRP.map(g=>g[0]))].map(c=>`<optgroup label="${c}">`+GRP.map((g,i)=>g[0]===c?`<option value="${i}">${esc(g[1])}（${g[3].length}）</option>`:'').join('')+'</optgroup>').join('');
-$('clr').addEventListener('click',()=>{['q','kind','school','yuk','kiw'].forEach(id=>$(id).value='');$('onlyOshi').checked=false;render()});
-['q','kind','school','sort','onlyOshi','yuk','kiw'].forEach(id=>$(id).addEventListener('input',render));
+$('bulk').addEventListener('click',()=>{const b=$('bulk');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度押すと確定';return}[...document.querySelectorAll('#grid .card')].forEach(c=>own.add(+c.dataset.n));saveOwn();render()});
+$('clr').addEventListener('click',()=>{['q','kind','school','yuk','kiw','own'].forEach(id=>$(id).value='');$('onlyOshi').checked=false;render()});
+['q','kind','school','sort','onlyOshi','yuk','kiw','own'].forEach(id=>$(id).addEventListener('input',render));
 
 let cur=null;
 const dlg=$('dlg');
@@ -833,11 +842,12 @@ function open(n){
   $('curLv').value='';$('dState').value='t';calc();
   const gs=GRP.filter(g=>g[3].includes(cur.name));$('dYk').innerHTML=gs.length?'<div style="font-size:14px;color:var(--sub);margin-bottom:6px">ゆかりのある男士</div>'+gs.map(g=>`<div style="margin-bottom:8px"><b style="font-size:15px">${esc(g[1])}</b> <small style="color:var(--sub)">${esc(g[2])}</small><div class="mem" style="margin-top:4px">${memHTML(g,cur.name)}</div></div>`).join(''):'';
   $('memo').value=mem.memo[cur.n]||'';$('saved').textContent='';
+  const setOwnBtn=()=>{const h=own.has(cur.n);$('ownBtn').setAttribute('aria-pressed',h);$('ownBtn').textContent=h?'✓ 持っている':'○ 持っていない'};setOwnBtn();$('ownBtn').onclick=()=>{own.has(cur.n)?own.delete(cur.n):own.add(cur.n);saveOwn();setOwnBtn()};
   $('oshiBtn').setAttribute('aria-pressed',oshi.has(n));$('oshiBtn').textContent=oshi.has(n)?'♥ 推し登録中':'♡ 推しに登録';
   showPic();
   dlg.showModal();
 }
-$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.n)});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(e.target.closest('.own')){const n=+c.dataset.n;own.has(n)?own.delete(n):own.add(n);saveOwn();render();return}open(+c.dataset.n)});
 $('dClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',render);
@@ -945,8 +955,8 @@ function drawDrop(){
 $('dAdd').addEventListener('click',()=>{const it=$('dItem').value.trim();if(!it)return;LG.drop.push({t:now(),ev:$('dEv').value,item:it,q:Math.max(1,+$('dQty').value||1)});LG.drop=LG.drop.slice(-500);$('dItem').value='';$('dQty').value=1;save();drawDrop();drawCtr()});
 $('dropOut').addEventListener('click',e=>{const b=e.target.closest('[data-undo]');if(!b)return;LG.drop.splice(+b.dataset.undo,1);save();drawDrop();drawCtr()});
 
-$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify(Object.assign({},LG,{honmaru:st.get('tb-honmaru',{}),oshi:st.get('tb-oshi',[]),shoko:st.get('tb-shoko',null)}));$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
-$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object')throw 0;LG={res:Array.isArray(o.res)?o.res:[],ctr:Array.isArray(o.ctr)?o.ctr:[],drop:Array.isArray(o.drop)?o.drop:[]};save();if(o.honmaru&&typeof o.honmaru==='object')st.set('tb-honmaru',o.honmaru);if(Array.isArray(o.oshi))st.set('tb-oshi',o.oshi);if(o.shoko&&typeof o.shoko==='object')st.set('tb-shoko',o.shoko);drawRes();drawCtr();drawDrop();$('bkMsg').textContent='読み込みました'}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
+$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify(Object.assign({},LG,{honmaru:st.get('tb-honmaru',{}),oshi:st.get('tb-oshi',[]),own:st.get('tb-own',[]),shoko:st.get('tb-shoko',null)}));$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
+$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object')throw 0;LG={res:Array.isArray(o.res)?o.res:[],ctr:Array.isArray(o.ctr)?o.ctr:[],drop:Array.isArray(o.drop)?o.drop:[]};save();if(o.honmaru&&typeof o.honmaru==='object')st.set('tb-honmaru',o.honmaru);if(Array.isArray(o.oshi))st.set('tb-oshi',o.oshi);if(Array.isArray(o.own))st.set('tb-own',o.own);if(o.shoko&&typeof o.shoko==='object')st.set('tb-shoko',o.shoko);drawRes();drawCtr();drawDrop();$('bkMsg').textContent='読み込みました'}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
 drawRes();drawCtr();drawDrop();
 }
 
