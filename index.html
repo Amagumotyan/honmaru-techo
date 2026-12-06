@@ -124,6 +124,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="wrap">
     <div>
       <div class="kicker">刀剣乱舞 非公式ファンページ</div>
+      <div class="myh" id="myh" hidden></div>
       <div class="sub">刀帳・育成・編成・記録をひとつに</div>
       <p>実装済みの刀剣男士を、刀帳番号0番から順に並べました。経験値の計算、育成や編成のガイドもまとめています。札をひらくと、自分で用意した画像や推しメモを残せます。</p>
       <div class="nums">
@@ -131,7 +132,7 @@ button,input,select,textarea{font:inherit;color:inherit}
         <div><b id="nKw">91</b><span>極 実装済み</span></div>
         <div><b id="nOshi">0</b><span>推し登録</span></div>
       </div>
-      <nav class="jump" aria-label="ページ内リンク"><a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>アプリをひらく<span>→</span></a><a href="#exp"><svg aria-hidden="true"><use href="#mon-x-kine"/></svg>経験値表・計算<span>→</span></a><a href="#guide"><svg aria-hidden="true"><use href="#mon-x-sugi3"/></svg>育成ガイド<span>→</span></a><a href="#team"><svg aria-hidden="true"><use href="#mon-wachigai"/></svg>編成ガイド<span>→</span></a><a href="#log"><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>手帖（記録）<span>→</span></a></nav>
+      <nav class="jump" aria-label="ページ内リンク"><a href="#honmaru"><svg aria-hidden="true"><use href="#mon-x-torii"/></svg>本丸の札<span>→</span></a><a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>アプリをひらく<span>→</span></a><a href="#exp"><svg aria-hidden="true"><use href="#mon-x-kine"/></svg>経験値表・計算<span>→</span></a><a href="#guide"><svg aria-hidden="true"><use href="#mon-x-sugi3"/></svg>育成ガイド<span>→</span></a><a href="#team"><svg aria-hidden="true"><use href="#mon-wachigai"/></svg>編成ガイド<span>→</span></a><a href="#log"><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>手帖（記録）<span>→</span></a></nav>
     </div>
     <div class="art">
       <svg viewBox="0 0 540 620" preserveAspectRatio="xMidYMid slice">
@@ -186,6 +187,43 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pl em{font-style:normal;font-size:12px;color:#fff;background:var(--shu);padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:2px}
 .play .hint{font-size:14px;color:var(--sub);margin:14px 0 0}
 </style>
+<style>
+.hm .pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.hm .id{background:var(--ai);color:#f3efe4;border-radius:6px;padding:22px;position:relative;overflow:hidden}
+.hm .id .big2{font:800 clamp(26px,3.4vw,36px)/1.2 "Shippori Mincho B1",serif}
+.hm .id .who{margin-top:6px;font-size:16px;opacity:.9}
+.hm .id .mon2{position:absolute;right:-20px;bottom:-26px;width:150px;height:150px;color:#fff;opacity:.08}
+.roles{display:grid;gap:10px}
+.role{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-align:left;cursor:pointer;width:100%}
+.role svg{width:40px;height:40px;flex:none;color:var(--ai2)}
+.role small{display:block;font-size:13px;color:var(--sub)}
+.role b{font:800 19px "Shippori Mincho B1",serif}
+.role.none b{color:var(--sub);font:400 15px "Zen Kaku Gothic New",sans-serif}
+.hm form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.hm form .fld input{width:100%}
+.hm .acts{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:700px){.hm .pf{grid-template-columns:1fr}}
+.hero .myh{margin-top:14px;font:700 18px "Shippori Mincho B1",serif;color:#f3efe4;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero .myh span{border:1px solid rgb(255 255 255/.4);border-radius:4px;padding:2px 10px;font-size:15px}
+</style>
+<section class="band guide hm" id="honmaru"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-x-torii"/></svg>本丸の札</h2>
+  <p class="lead">あなたの本丸の名前や、近侍・部隊長・番長を書いておけます。このブラウザにだけ保存され、ほかの人には見えません。</p>
+  <div class="pf">
+    <div class="id"><svg class="mon2" aria-hidden="true"><use href="#mon-x-torii"/></svg><div class="big2" id="hmName">本丸の名前は未設定</div><div class="who" id="hmSaniwa">審神者名：未設定</div></div>
+    <div class="roles" id="hmRoles"></div>
+  </div>
+  <form id="hmForm" autocomplete="off">
+    <div class="fld"><label for="hmN">本丸の名前</label><input id="hmN" maxlength="30" placeholder="例：月下本丸"></div>
+    <div class="fld"><label for="hmS">審神者名</label><input id="hmS" maxlength="30" placeholder="例：あまぐも"></div>
+    <div class="fld"><label for="hmK">近侍</label><input id="hmK" list="dnList" placeholder="男士の名前"></div>
+    <div class="fld"><label for="hmB">部隊長（第一部隊）</label><input id="hmB" list="dnList" placeholder="男士の名前"></div>
+    <div class="fld"><label for="hmBan">番長</label><input id="hmBan" list="dnList" placeholder="男士の名前"></div>
+    <div class="acts"><button class="pbtn" type="submit">保存する</button><span class="saved" id="hmMsg"></span></div>
+  </form>
+  <datalist id="dnList"></datalist>
+</div></section>
+
 <section class="band play" id="play"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
   <h2><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>刀剣乱舞をひらく</h2>
   <div class="pl">
@@ -881,9 +919,26 @@ function drawDrop(){
 $('dAdd').addEventListener('click',()=>{const it=$('dItem').value.trim();if(!it)return;LG.drop.push({t:now(),ev:$('dEv').value,item:it,q:Math.max(1,+$('dQty').value||1)});LG.drop=LG.drop.slice(-500);$('dItem').value='';$('dQty').value=1;save();drawDrop();drawCtr()});
 $('dropOut').addEventListener('click',e=>{const b=e.target.closest('[data-undo]');if(!b)return;LG.drop.splice(+b.dataset.undo,1);save();drawDrop();drawCtr()});
 
-$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify(LG);$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
-$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object')throw 0;LG={res:Array.isArray(o.res)?o.res:[],ctr:Array.isArray(o.ctr)?o.ctr:[],drop:Array.isArray(o.drop)?o.drop:[]};save();drawRes();drawCtr();drawDrop();$('bkMsg').textContent='読み込みました'}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
+$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify(Object.assign({},LG,{honmaru:st.get('tb-honmaru',{}),oshi:st.get('tb-oshi',[])}));$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
+$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object')throw 0;LG={res:Array.isArray(o.res)?o.res:[],ctr:Array.isArray(o.ctr)?o.ctr:[],drop:Array.isArray(o.drop)?o.drop:[]};save();if(o.honmaru&&typeof o.honmaru==='object')st.set('tb-honmaru',o.honmaru);if(Array.isArray(o.oshi))st.set('tb-oshi',o.oshi);drawRes();drawCtr();drawDrop();$('bkMsg').textContent='読み込みました'}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
 drawRes();drawCtr();drawDrop();
+}
+
+{
+const ROLES=[['k','近侍'],['b','部隊長（第一部隊）'],['ban','番長']];
+let HM=st.get('tb-honmaru',{});
+$('dnList').innerHTML=D.map(d=>`<option>${esc(d.name)}</option>`).join('');
+const fill=()=>{$('hmN').value=HM.n||'';$('hmS').value=HM.s||'';$('hmK').value=HM.k||'';$('hmB').value=HM.b||'';$('hmBan').value=HM.ban||''};
+function drawHM(){
+  $('hmName').textContent=HM.n?HM.n:'本丸の名前は未設定';
+  $('hmSaniwa').textContent='審神者名：'+(HM.s||'未設定');
+  $('hmRoles').innerHTML=ROLES.map(([k,l])=>{const nm=HM[k],d=nm&&byName[nm];return `<button class="role${nm?'':' none'}" type="button" ${d?`data-n="${d.n}"`:`data-f="${k}"`}><svg aria-hidden="true"><use href="#mon-${d?mon(d):'kuyo'}"/></svg><span><small>${l}</small><b>${nm?esc(nm):'未設定（下で入力）'}</b>${d?`<small>${d.kind}${d.kw?'・極あり':''}</small>`:''}</span></button>`}).join('');
+  const h=$('myh');const parts=[];if(HM.n)parts.push(`<b>${esc(HM.n)}</b>`);if(HM.s)parts.push(`<span>審神者 ${esc(HM.s)}</span>`);if(HM.k)parts.push(`<span>近侍 ${esc(HM.k)}</span>`);
+  h.hidden=!parts.length;h.innerHTML=parts.join('');
+}
+$('hmRoles').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;if(b.dataset.n)open(+b.dataset.n);else{const id={k:'hmK',b:'hmB',ban:'hmBan'}[b.dataset.f];$(id).focus()}});
+$('hmForm').addEventListener('submit',e=>{e.preventDefault();HM={n:$('hmN').value.trim(),s:$('hmS').value.trim(),k:$('hmK').value.trim(),b:$('hmB').value.trim(),ban:$('hmBan').value.trim()};$('hmMsg').textContent=st.set('tb-honmaru',HM)?'保存しました':'このブラウザでは保存できません（表示中のみ）';drawHM()});
+fill();drawHM();
 }
 render();
 {const links=[...document.querySelectorAll('.dock a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
