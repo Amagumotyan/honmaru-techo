@@ -208,7 +208,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <section class="band guide hm" id="honmaru"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
   <h2><svg aria-hidden="true"><use href="#mon-x-torii"/></svg>本丸の札</h2>
-  <p class="lead">あなたの本丸の名前や、近侍・部隊長・番長を書いておけます。このブラウザにだけ保存され、ほかの人には見えません。</p>
+  <p class="lead">あなたの本丸の名前や、近侍・部隊長・総務番長を書いておけます。このブラウザにだけ保存され、ほかの人には見えません。</p>
   <div class="pf">
     <div class="id"><svg class="mon2" aria-hidden="true"><use href="#mon-x-torii"/></svg><div class="big2" id="hmName">本丸の名前は未設定</div><div class="who" id="hmSaniwa">審神者名：未設定</div></div>
     <div class="roles" id="hmRoles"></div>
@@ -218,7 +218,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="fld"><label for="hmS">審神者名</label><input id="hmS" maxlength="30" placeholder="例：あまぐも"></div>
     <div class="fld"><label for="hmK">近侍</label><input id="hmK" list="dnList" placeholder="男士の名前"></div>
     <div class="fld"><label for="hmB">部隊長（第一部隊）</label><input id="hmB" list="dnList" placeholder="男士の名前"></div>
-    <div class="fld"><label for="hmBan">番長</label><input id="hmBan" list="dnList" placeholder="男士の名前"></div>
+    <div class="fld"><label for="hmBan">総務番長</label><input id="hmBan" list="dnList" placeholder="男士の名前"></div>
     <div class="acts"><button class="pbtn" type="submit">保存する</button><span class="saved" id="hmMsg"></span></div>
   </form>
   <datalist id="dnList"></datalist>
@@ -925,7 +925,7 @@ drawRes();drawCtr();drawDrop();
 }
 
 {
-const ROLES=[['k','近侍'],['b','部隊長（第一部隊）'],['ban','番長']];
+const ROLES=[['k','近侍'],['b','部隊長（第一部隊）'],['ban','総務番長']];
 let HM=st.get('tb-honmaru',{});
 $('dnList').innerHTML=D.map(d=>`<option>${esc(d.name)}</option>`).join('');
 const fill=()=>{$('hmN').value=HM.n||'';$('hmS').value=HM.s||'';$('hmK').value=HM.k||'';$('hmB').value=HM.b||'';$('hmBan').value=HM.ban||''};
