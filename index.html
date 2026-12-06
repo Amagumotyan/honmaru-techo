@@ -132,7 +132,7 @@ button,input,select,textarea{font:inherit;color:inherit}
         <div><b id="nKw">91</b><span>極 実装済み</span></div>
         <div><b id="nOshi">0</b><span>推し登録</span></div>
       </div>
-      <nav class="jump" aria-label="ページ内リンク"><a href="#honmaru"><svg aria-hidden="true"><use href="#mon-x-torii"/></svg>本丸の札<span>→</span></a><a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>アプリをひらく<span>→</span></a><a href="#exp"><svg aria-hidden="true"><use href="#mon-x-kine"/></svg>経験値表・計算<span>→</span></a><a href="#guide"><svg aria-hidden="true"><use href="#mon-x-sugi3"/></svg>育成ガイド<span>→</span></a><a href="#team"><svg aria-hidden="true"><use href="#mon-wachigai"/></svg>編成ガイド<span>→</span></a><a href="#log"><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>手帖（記録）<span>→</span></a></nav>
+      <nav class="jump" aria-label="ページ内リンク"><a href="#honmaru"><svg aria-hidden="true"><use href="#mon-x-torii"/></svg>本丸の札<span>→</span></a><a href="#shoko"><svg aria-hidden="true"><use href="#mon-x-hamon"/></svg>書庫<span>→</span></a><a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>アプリをひらく<span>→</span></a><a href="#exp"><svg aria-hidden="true"><use href="#mon-x-kine"/></svg>経験値表・計算<span>→</span></a><a href="#guide"><svg aria-hidden="true"><use href="#mon-x-sugi3"/></svg>育成ガイド<span>→</span></a><a href="#team"><svg aria-hidden="true"><use href="#mon-wachigai"/></svg>編成ガイド<span>→</span></a><a href="#log"><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>手帖（記録）<span>→</span></a></nav>
     </div>
     <div class="art">
       <svg viewBox="0 0 540 620" preserveAspectRatio="xMidYMid slice">
@@ -222,6 +222,32 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="acts"><button class="pbtn" type="submit">保存する</button><span class="saved" id="hmMsg"></span></div>
   </form>
   <datalist id="dnList"></datalist>
+</div></section>
+
+<style>
+.sk .sum{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;background:var(--ai);color:#f3efe4;border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.sk .sum b{font:800 clamp(30px,4vw,42px)/1 "Shippori Mincho B1",serif;font-variant-numeric:tabular-nums}
+.sk .sum span{opacity:.85}
+.sk .sum .pb{flex:1 1 100%;background:rgb(255 255 255/.2)}.sk .sum .pb i{background:#f0d27a}
+.skg h3{font-size:18px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.skg h3::before{content:"";width:16px;height:2px;background:var(--shu)}
+.skr{display:grid;grid-template-columns:minmax(0,12em) auto auto minmax(0,1fr) 5.5em;gap:8px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-bottom:8px}
+.skr .nm{font-weight:700}
+.skr .nm input{width:100%;height:40px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:0 8px;font-size:16px}
+.skr .fr{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.skr .fr input{width:4.2em;height:40px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:0 6px;font-size:16px;text-align:right}
+.skr .pc{font:700 15px "Shippori Mincho B1",serif;color:var(--shu);white-space:nowrap;text-align:right}
+.skr .pb{grid-column:1/-1}
+.skr.done{border-color:#c79a2e;background:color-mix(in srgb,#f0d27a 14%,var(--bg))}
+.skr.done .pc::after{content:" 完";color:#a87d1e}
+@media(max-width:600px){.skr{grid-template-columns:minmax(0,1fr) auto}.skr .nm{grid-column:1/-1}.skr .pc{grid-column:2}}
+</style>
+<section class="band guide sk" id="shoko"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-x-hamon"/></svg>書庫</h2>
+  <p class="lead">回想や場面が、全体のうちいくつ集まったかを記録できます。ゲームの書庫画面に出ている「見た数」と「全体の数」をそのまま入れてください。アップデートで全体の数が増えたら、そこだけ直せば大丈夫です。</p>
+  <div class="sum"><b id="skAll">0 / 0</b><span id="skPct">全体の数を入れると、集めた割合が出ます</span><div class="pb"><i id="skBar" style="width:0%"></i></div></div>
+  <div class="skg" id="skList"></div>
+  <div class="lg-in"><div class="fld"><label for="skNew">場面の種類を追加</label><input id="skNew" maxlength="20" placeholder="例：連隊戦の場面"></div><button class="pbtn" id="skAdd" type="button">追加</button></div>
 </div></section>
 
 <section class="band play" id="play"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
@@ -919,8 +945,8 @@ function drawDrop(){
 $('dAdd').addEventListener('click',()=>{const it=$('dItem').value.trim();if(!it)return;LG.drop.push({t:now(),ev:$('dEv').value,item:it,q:Math.max(1,+$('dQty').value||1)});LG.drop=LG.drop.slice(-500);$('dItem').value='';$('dQty').value=1;save();drawDrop();drawCtr()});
 $('dropOut').addEventListener('click',e=>{const b=e.target.closest('[data-undo]');if(!b)return;LG.drop.splice(+b.dataset.undo,1);save();drawDrop();drawCtr()});
 
-$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify(Object.assign({},LG,{honmaru:st.get('tb-honmaru',{}),oshi:st.get('tb-oshi',[])}));$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
-$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object')throw 0;LG={res:Array.isArray(o.res)?o.res:[],ctr:Array.isArray(o.ctr)?o.ctr:[],drop:Array.isArray(o.drop)?o.drop:[]};save();if(o.honmaru&&typeof o.honmaru==='object')st.set('tb-honmaru',o.honmaru);if(Array.isArray(o.oshi))st.set('tb-oshi',o.oshi);drawRes();drawCtr();drawDrop();$('bkMsg').textContent='読み込みました'}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
+$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify(Object.assign({},LG,{honmaru:st.get('tb-honmaru',{}),oshi:st.get('tb-oshi',[]),shoko:st.get('tb-shoko',null)}));$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
+$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object')throw 0;LG={res:Array.isArray(o.res)?o.res:[],ctr:Array.isArray(o.ctr)?o.ctr:[],drop:Array.isArray(o.drop)?o.drop:[]};save();if(o.honmaru&&typeof o.honmaru==='object')st.set('tb-honmaru',o.honmaru);if(Array.isArray(o.oshi))st.set('tb-oshi',o.oshi);if(o.shoko&&typeof o.shoko==='object')st.set('tb-shoko',o.shoko);drawRes();drawCtr();drawDrop();$('bkMsg').textContent='読み込みました'}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
 drawRes();drawCtr();drawDrop();
 }
 
@@ -939,6 +965,35 @@ function drawHM(){
 $('hmRoles').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;if(b.dataset.n)open(+b.dataset.n);else{const id={k:'hmK',b:'hmB',ban:'hmBan'}[b.dataset.f];$(id).focus()}});
 $('hmForm').addEventListener('submit',e=>{e.preventDefault();HM={n:$('hmN').value.trim(),s:$('hmS').value.trim(),k:$('hmK').value.trim(),b:$('hmB').value.trim(),ban:$('hmBan').value.trim()};$('hmMsg').textContent=st.set('tb-honmaru',HM)?'保存しました':'このブラウザでは保存できません（表示中のみ）';drawHM()});
 fill();drawHM();
+}
+
+{
+const DEF={kaiso:[{id:'kaiso',name:'回想',a:'',t:''}],bamen:[{id:'tokumei',name:'特命調査',a:'',t:''},{id:'daishinko',name:'大侵寇',a:'',t:''},{id:'ikyo',name:'異去',a:'',t:''},{id:'hyakki',name:'百鬼夜行',a:'',t:''}]};
+let SK=st.get('tb-shoko',null)||JSON.parse(JSON.stringify(DEF));SK.kaiso=SK.kaiso||DEF.kaiso;SK.bamen=SK.bamen||DEF.bamen;
+const saveSK=()=>st.set('tb-shoko',SK);
+const n=v=>{v=parseInt(v,10);return isNaN(v)?null:v};
+function row(g,r,i){const a=n(r.a),t=n(r.t),p=a!=null&&t?Math.min(100,a/t*100):null;return `<div class="skr${p===100?' done':''}" data-g="${g}" data-i="${i}">
+  <div class="nm">${esc(r.name)}${r.custom?` <button class="del" data-a="rm" type="button">削除</button>`:''}</div>
+  <div class="fr"><input inputmode="numeric" pattern="[0-9]*" data-k="a" value="${a??''}" aria-label="${esc(r.name)}の見た数" placeholder="0"> / <input inputmode="numeric" pattern="[0-9]*" data-k="t" value="${t??''}" aria-label="${esc(r.name)}の全体の数" placeholder="全体"></div>
+  <div class="bt" style="display:flex;gap:4px"><button class="gbtn" data-a="-1" type="button" aria-label="1減らす">−</button><button class="gbtn plus" data-a="1" type="button" aria-label="1増やす" style="background:var(--shu);border-color:var(--shu);color:#fff">＋</button></div>
+  <div></div>
+  <div class="pc">${p==null?'—':(Math.floor(p*10)/10)+'%'}</div>
+  <div class="pb"><i style="width:${p??0}%"></i></div></div>`}
+function drawSK(){
+  $('skList').innerHTML='<h3>回想</h3>'+SK.kaiso.map((r,i)=>row('kaiso',r,i)).join('')+'<h3>場面</h3>'+SK.bamen.map((r,i)=>row('bamen',r,i)).join('');
+  sumSK();
+}
+function sumSK(){let A=0,T=0,ok=true;[...SK.kaiso,...SK.bamen].forEach(r=>{const a=n(r.a)||0,t=n(r.t);A+=a;if(t)T+=t;else ok=false});
+  $('skAll').textContent=`${fmt(A)} / ${T?fmt(T):'?'}`;const p=T?Math.min(100,A/T*100):0;$('skBar').style.width=p+'%';
+  $('skPct').textContent=T?`集めた割合 ${Math.floor(p*10)/10}%${ok?'':'（全体の数が未入力の項目があります）'}`:'全体の数を入れると、集めた割合が出ます'}
+$('skList').addEventListener('input',e=>{const inp=e.target.closest('input[data-k]');if(!inp)return;const rw=inp.closest('.skr'),r=SK[rw.dataset.g][+rw.dataset.i];r[inp.dataset.k]=inp.value.replace(/[^0-9]/g,'');saveSK();
+  const a=n(r.a),t=n(r.t),p=a!=null&&t?Math.min(100,a/t*100):null;rw.querySelector('.pc').textContent=p==null?'—':(Math.floor(p*10)/10)+'%';rw.querySelector('.pb i').style.width=(p??0)+'%';rw.classList.toggle('done',p===100);sumSK()});
+$('skList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const rw=b.closest('.skr'),g=rw.dataset.g,i=+rw.dataset.i,r=SK[g][i];
+  if(b.dataset.a==='rm'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度で削除';return}SK[g].splice(i,1)}
+  else{let a=(n(r.a)||0)+(+b.dataset.a);a=Math.max(0,a);const t=n(r.t);if(t!=null)a=Math.min(a,t);r.a=String(a)}
+  saveSK();drawSK()});
+$('skAdd').addEventListener('click',()=>{const nm=$('skNew').value.trim();if(!nm)return;SK.bamen.push({id:'c'+Date.now(),name:nm,a:'',t:'',custom:1});$('skNew').value='';saveSK();drawSK()});
+drawSK();
 }
 render();
 {const links=[...document.querySelectorAll('.dock a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
