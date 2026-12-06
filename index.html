@@ -210,6 +210,40 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero .myh{margin-top:14px;font:700 18px "Shippori Mincho B1",serif;color:#f3efe4;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hero .myh span{border:1px solid rgb(255 255 255/.4);border-radius:4px;padding:2px 10px;font-size:15px}
 </style>
+<style>
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dates label{font-size:13px;color:var(--sub);display:block}
+.dates input,.dates select{width:100%;height:42px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font-size:16px}
+.cols4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-weight:700}
+.ck input{width:20px;height:20px;accent-color:var(--shu)}
+.ck:has(input:checked){border-color:var(--shu);background:color-mix(in srgb,var(--shu) 8%,var(--paper))}
+.kinen{margin-top:16px;border:2px solid #c79a2e;border-radius:8px;background:color-mix(in srgb,#f0d27a 12%,var(--paper));padding:12px 14px}
+.kinen h3{font-size:17px;margin:0 0 6px}
+.kinen ul{margin:0;padding-left:1.2em;font-size:15px}.kinen li{margin:3px 0}
+.kinen .today{color:var(--shu);font-weight:700}
+.tl{position:relative;margin-top:10px;padding-left:18px;border-left:2px solid var(--line)}
+.tl .yr{font:800 22px "Shippori Mincho B1",serif;margin:16px 0 6px -18px;padding-left:0}
+.tl .ev{position:relative;margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:15px}
+.tl .ev::before{content:"";position:absolute;left:-26px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--ai2);border:2px solid var(--paper)}
+.tl .ev.di::before{background:var(--shu)}
+.tl .ev time{display:block;font-size:13px;color:var(--sub)}
+.kl{display:grid;gap:6px;margin-top:10px}
+.ki{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.ki input{width:22px;height:22px;margin-top:2px;accent-color:var(--shu)}
+.ki b{font-size:15px}.ki .mt{font-size:13px;color:var(--sub)}
+.ki.can{border-color:#c79a2e;background:color-mix(in srgb,#f0d27a 14%,var(--bg))}
+.ki.got{opacity:.6}
+.ki .mem{grid-column:2}
+.colt{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.colt td,.colt th{padding:6px 8px;border-top:1px solid var(--line);text-align:left}.colt td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cardout{margin-top:14px;display:grid;gap:10px;justify-items:start}
+.cardout img{width:100%;max-width:420px;border-radius:8px;box-shadow:0 8px 20px rgb(0 0 0/.25)}
+.calc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.calc2 input{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
+.calc2 label{font-size:13px;color:var(--sub)}
+.big3{font:800 clamp(26px,4vw,36px)/1.2 "Shippori Mincho B1",serif;color:var(--shu)}
+</style>
 <section class="band guide hm" id="honmaru" data-view="home"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
   <h2><svg aria-hidden="true"><use href="#mon-x-torii"/></svg>本丸の札</h2>
   <div class="bkn" data-bkn hidden></div>
@@ -224,9 +258,13 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="fld"><label for="hmK">近侍</label><input id="hmK" list="dnList" placeholder="男士の名前"></div>
     <div class="fld"><label for="hmB">部隊長（第一部隊）</label><input id="hmB" list="dnList" placeholder="男士の名前"></div>
     <div class="fld"><label for="hmBan">総務番長</label><input id="hmBan" list="dnList" placeholder="男士の名前"></div>
+    <div class="fld"><label for="hmD">就任日</label><input id="hmD" type="date"></div>
     <div class="acts"><button class="pbtn" type="submit">保存する</button><span class="saved" id="hmMsg"></span></div>
   </form>
   <datalist id="dnList"></datalist>
+  <div class="kinen" id="kinen" hidden></div>
+  <div style="margin-top:16px"><button class="btn" type="button" id="mkCard">本丸の紹介カードを作る</button><span class="saved" id="cardMsg"></span></div>
+  <div class="cardout" id="cardOut" hidden><img id="cardImg" alt="本丸の紹介カード"><div class="row"><a class="btn" id="cardDl" download="honmaru-card.png" style="display:inline-flex;align-items:center;text-decoration:none">画像を保存</a><button class="btn" type="button" id="cardShare">共有する</button></div><small style="color:var(--sub)">保存できないときは、画像を長押しして「写真に保存」を選んでください。</small></div>
 </div></section>
 
 <style>
@@ -252,6 +290,11 @@ button,input,select,textarea{font:inherit;color:inherit}
   <p class="lead">回想や場面が、全体のうちいくつ集まったかを記録できます。ゲームの書庫画面に出ている「見た数」と「全体の数」をそのまま入れてください。アップデートで全体の数が増えたら、そこだけ直せば大丈夫です。</p>
   <div class="sum"><b id="skAll">0 / 0</b><span id="skPct">全体の数を入れると、集めた割合が出ます</span><div class="pb"><i id="skBar" style="width:0%"></i></div></div>
   <div class="skg" id="skList"></div>
+  <details class="more" id="kaisoBox" style="margin:10px 0 14px"><summary>回想を1件ずつチェック<small>全202件・持っている男士で回収できるものがわかる</small></summary>
+    <div class="mrow" style="align-items:center"><select id="kF"><option value="can">今の手持ちで回収できる</option><option value="not">未回収</option><option value="got">回収済み</option><option value="all">すべて</option></select><input id="kQ" type="search" placeholder="回想名・男士名・合戦場で探す" style="flex:1 1 200px;height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:16px;background:var(--paper)"><span class="count" id="kCount"></span></div>
+    <p class="mnote" style="margin-top:8px">チェックした数は、上の「回想」の見た数に自動で入ります。「回収できる」は、必要な男士を全員「所持」にしていて、前の回想も回収済みのものです（「極」と書かれた男士は、Lv記録が極のときだけ数えます）。</p>
+    <div class="kl" id="kList"></div>
+  </details>
   <div class="lg-in"><div class="fld"><label for="skNew">場面の種類を追加</label><input id="skNew" maxlength="20" placeholder="例：連隊戦の場面"></div><button class="pbtn" id="skAdd" type="button">追加</button></div>
 </div></section>
 
@@ -285,6 +328,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <h2>刀種の内訳 <small style="font:500 15px 'Zen Kaku Gothic New',sans-serif;color:var(--sub)">所持 <b id="ownAll" style="color:var(--shu)">0 / 131</b></small></h2>
   <p class="mnote" style="margin-top:6px">刀帳の札の右上の「○ 未所持」ボタンを押すと「✓ 所持」になり、ここに数が反映されます。</p>
   <div class="bars" id="bars"></div>
+  <table class="colt" id="colT"></table>
   <details class="lgd"><summary><h2 style="display:inline">刀派の紋</h2><span>ひらく</span></summary>
   <p class="mnote">札の透かし紋は、伝統柄をもとにしたこのページだけのオリジナルです（公式の刀紋ではありません）。押すとその刀派だけを表示します。</p>
   <div class="legend" id="legend"></div></details>
@@ -400,11 +444,16 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
     <div class="acts2"><button class="tg" id="ownBtn" aria-pressed="false"><b class="ic">○</b><span><b class="t1">未所持</b><small>タップで所持に</small></span></button><button class="tg" id="oshiBtn" aria-pressed="false"><b class="ic">♡</b><span><b class="t1">推しにする</b><small>タップで登録</small></span></button></div>
     <label class="pic" id="pic"><span id="picTxt"><b class="plusbig">＋</b><br><b>画像を入れる</b><br><small>ここをタップして、自分の端末の画像を選ぶ</small></span><input type="file" id="file" accept="image/*" hidden></label>
     <button class="btn" id="clearPic" hidden>この画像を外す</button>
-    <dl class="facts"><div><dt>刀種</dt><dd id="dKind"></dd></div><div><dt>刀派</dt><dd id="dSchool"></dd></div><div><dt>特になるLv</dt><dd id="dT"></dd></div><div><dt>修行に出せるLv</dt><dd id="dK"></dd></div><div><dt>極の刀帳番号</dt><dd id="dKN"></dd></div><div><dt>Lv1→特の経験値</dt><dd id="dTE"></dd></div></dl>
+    <dl class="facts"><div><dt>刀種</dt><dd id="dKind"></dd></div><div><dt>刀派</dt><dd id="dSchool"></dd></div><div><dt>特になるLv</dt><dd id="dT"></dd></div><div><dt>修行に出せるLv</dt><dd id="dK"></dd></div><div><dt>極の刀帳番号</dt><dd id="dKN"></dd></div><div><dt>Lv1→特の経験値</dt><dd id="dTE"></dd></div><div style="grid-column:1/-1"><dt>所蔵（いまどこにあるか）</dt><dd id="dShozo"></dd></div></dl>
+    <label class="ck" style="width:fit-content"><input type="checkbox" id="dMita">実物を見に行った</label>
     <p class="dnote" id="dNote"></p>
     <div id="dYk"></div>
     <h3 class="dsec">この男士のLvを記録・計算</h3>
     <div class="calc"><label for="dState">状態</label><select id="dState"><option value="t">初・特</option><option value="k">極</option></select><label for="curLv">いまのLv</label><input id="curLv" type="text" pattern="[0-9]*" autocomplete="off" min="1" max="99" placeholder="1" inputmode="numeric"><div class="res" id="dLvNote" style="color:var(--sub);font-size:13px"></div><div class="res" id="dRes"></div><div class="res" id="dRec"></div></div>
+    <h3 class="dsec">回収・乱舞</h3>
+    <div class="cols4" id="dCol"></div>
+    <h3 class="dsec">記念日</h3>
+    <div class="dates" id="dDates"></div>
     <h3 class="dsec">推しメモ</h3>
     <div><label for="memo" style="font-size:14px;color:var(--sub)">好きなところ・好きなセリフの感想など</label><textarea id="memo" placeholder="ここに書いた内容はこのブラウザに保存されます"></textarea></div>
     <div class="row"><span class="saved" id="saved"></span></div>
@@ -562,6 +611,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
     </div>
   </div>
   <div class="gp" id="tE" hidden>
+    <p class="mnote">2026年10月に刀種のバランス調整と内番の改修がありました。編成の向き不向きが変わっていることがあるので、最新のお知らせもあわせて確認してください。</p>
     <table class="stack"><thead><tr><th>イベント</th><th>編成のポイント</th><th>気力のポイント</th></tr></thead><tbody>
       <tr><td>連隊戦</td><td>第一〜第四部隊を入れ替えながら戦います。遠征中・手入中・修行中の子がいる部隊、部隊長が重傷の部隊には交代できないので、出陣前に確認を。夏は<span class="chip">千代金丸・北谷菜切・治金丸</span>に特別な効果があります。</td><td>イベントは出陣のたびに気力が大きく減るので、4部隊で順番に回して、疲れた部隊を休ませます。</td></tr>
       <tr><td>大阪城</td><td>40階までは、強い薙刀1振り＋育てたい子5振りの編成がおすすめ。<span class="chip">博多藤四郎</span>を入れると小判が1.5倍（極なら2倍）。41階からは短刀は連れていかないのが無難です。</td><td>階層が深くなると連戦になるので、桜付けしてから潜ると安定します。</td></tr>
@@ -620,8 +670,9 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 <section class="band guide log" id="log" data-view="kiroku"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
   <h2><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>手帖（記録）</h2>
   <div class="bkn" data-bkn hidden></div>
+  <nav class="vnav" style="justify-content:flex-start;padding:0 0 12px"><a href="#nenpyo">本丸年表・日記へ</a></nav>
   <p class="lead">資材の増減、イベントの周回数、ドロップを記録できます。記録はこのブラウザだけに保存され、ほかの人や端末には共有されません。</p>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="lR">資材</button><button role="tab" aria-selected="false" data-p="lC">周回</button><button role="tab" aria-selected="false" data-p="lD">ドロップ</button></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="lR">資材</button><button role="tab" aria-selected="false" data-p="lC">周回</button><button role="tab" aria-selected="false" data-p="lD">ドロップ</button><button role="tab" aria-selected="false" data-p="lT">鍛刀の天井</button></div>
   <div class="gp" id="lR">
     <div class="row2" id="resF"></div>
     <div class="lg-in"><button class="pbtn" id="resSave">いまの資材を記録する</button><span class="saved" id="resMsg" style="flex:1 1 auto"></span></div>
@@ -630,7 +681,8 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   <div class="gp" id="lC" hidden>
     <div class="lg-in">
       <div class="fld"><label for="cName">カウンターの名前</label><input id="cName" list="evList" placeholder="例：連隊戦"></div>
-      <div class="fld"><label for="cGoal">目標回数（なくてもOK）</label><input id="cGoal" type="text" pattern="[0-9]*" autocomplete="off" min="0" inputmode="numeric"></div>
+      <div class="fld"><label for="cEnd">終了日（なくてもOK）</label><input id="cEnd" type="date"></div>
+      <div class="fld"><label for="cGoal">目標（回数・個数。なくてもOK）</label><input id="cGoal" type="text" pattern="[0-9]*" autocomplete="off" min="0" inputmode="numeric"></div>
       <button class="pbtn" id="cAdd">追加</button>
     </div>
     <datalist id="evList"><option>連隊戦</option><option>秘宝の里</option><option>大阪城</option><option>江戸城潜入調査</option><option>戦力拡充計画</option><option>特命調査</option><option>7-4周回</option><option>5-4周回</option></datalist>
@@ -640,17 +692,36 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
     <div class="lg-in">
       <div class="fld"><label for="dEv">どこで</label><select id="dEv"></select></div>
       <div class="fld"><label for="dItem">落ちたもの（男士名・物資）</label><input id="dItem" list="dropList" placeholder="例：御手杵、小判箱"></div>
+      <div class="fld" style="flex:0 1 110px"><label for="dRuns">周回も足す</label><input id="dRuns" inputmode="numeric" pattern="[0-9]*" placeholder="例：10" autocomplete="off"></div>
       <div class="fld" style="flex:0 1 90px"><label for="dQty">数</label><input id="dQty" type="text" pattern="[0-9]*" autocomplete="off" min="1" value="1" inputmode="numeric"></div>
       <button class="pbtn" id="dAdd">記録</button>
     </div>
     <datalist id="dropList"></datalist>
     <div id="dropOut"></div>
   </div>
+  <div class="gp" id="lT" hidden>
+    <p class="mnote">期間限定鍛刀の「天井」まで、あと何回・資源がどれだけ必要かを計算します。数字はゲーム内の表示を見て入れてください。</p>
+    <div class="calc2">
+      <div><label for="tNow">いまのポイント</label><input id="tNow" inputmode="numeric" pattern="[0-9]*" placeholder="0"></div>
+      <div><label for="tMax">天井のポイント</label><input id="tMax" inputmode="numeric" pattern="[0-9]*" placeholder="例：100"></div>
+      <div><label for="tPer">1回でたまるポイント</label><input id="tPer" inputmode="numeric" pattern="[0-9]*" placeholder="例：1"></div>
+      <div><label for="tRes">1回の資源（各）</label><input id="tRes" inputmode="numeric" pattern="[0-9]*" placeholder="例：700"></div>
+      <div><label for="tDay">終了まで何日</label><input id="tDay" inputmode="numeric" pattern="[0-9]*" placeholder="例：14"></div>
+    </div>
+    <div style="margin-top:14px"><div class="big3" id="tOut">—</div><div id="tSub" style="color:var(--sub);font-size:14px"></div></div>
+  </div>
   <details class="bk" id="bk"><summary>記録のバックアップ・引っ越し</summary>
-    <p>下の「コピー」でいまの記録をコピーして、メモ帳などに保存しておけます。別の端末では、コピーした文字を貼り付けて「読み込む」を押すと記録を移せます。</p>
+    <p>「ファイルに保存」でいまの記録を1つのファイルにできます（「コピー」で文字としてコピーもできます）。別の端末では「ファイルから読み込む」か、文字を貼って「読み込む」を押すと記録を移せます。読み込む前の状態は1つだけ控えておくので、間違えたときは「読み込む前に戻す」で戻せます。札に入れた画像はバックアップに含まれません。</p>
     <textarea id="bkTxt" aria-label="記録のデータ"></textarea>
-    <div class="row"><button class="btn" id="bkCopy">コピー</button><button class="btn" id="bkLoad">読み込む</button><span class="saved" id="bkMsg"></span></div>
+    <div class="row"><button class="btn" id="bkCopy">コピー</button><button class="btn" id="bkLoad">読み込む</button><button class="btn" id="bkFile">ファイルに保存</button><label class="btn" style="display:inline-flex;align-items:center">ファイルから読み込む<input type="file" id="bkIn" accept=".json,application/json,text/plain" hidden></label><button class="btn" id="bkUndo" hidden>読み込む前に戻す</button><span class="saved" id="bkMsg"></span></div>
   </details>
+</div></section>
+
+<section class="band guide" id="nenpyo" data-view="kiroku"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-x-hokuto"/></svg>本丸年表・日記</h2>
+  <p class="lead">就任日や、男士の札に入れた記念日（顕現・特・修行・極・カンスト）と、日記をひとつの年表にまとめます。</p>
+  <form id="diaryF" class="lg-in" autocomplete="off"><div class="fld" style="flex:0 1 170px"><label for="diD">日付</label><input id="diD" type="date"></div><div class="fld"><label for="diT">日記・できごと</label><input id="diT" maxlength="120" placeholder="例：初めて極短刀がそろった"></div><button class="pbtn" type="submit">書く</button></form>
+  <div class="tl" id="tl"></div>
 </div></section>
 
 <style>
@@ -660,7 +731,7 @@ footer a{color:#fff}
 </style>
 <footer class="band"><div class="wrap">
   <p>このページは個人の非公式ファンページです。公式のイラスト・ロゴは使用していません。</p>
-  <p>掲載データ（刀帳番号・刀派・刀種・特/修行Lv・極の実装状況）は2026年11月24日時点の情報をもとにしています。最新の情報はゲーム内の刀帳でご確認ください。参考：<a href="https://gametohkenranbu.com/article/178745080.html">刀帳 全キャラ一覧まとめ</a>／<a href="https://gamerch.com/tohken/509990">刀剣男子レベルアップEXP</a>／<a href="https://gametohkenranbu.com/article/178076691.html">レベリングおすすめマップまとめ</a>／<a href="https://wikiwiki.jp/toulove/%E7%B5%8C%E9%A8%93%E5%80%A4">とうらぶwiki 経験値</a>／<a href="https://wikiwiki.jp/toulove/%E7%96%B2%E5%8A%B4%E5%BA%A6">とうらぶwiki 疲労度</a>／<a href="https://gamerch.com/tohken/510167">刀剣男士の組み合わせ一覧</a></p>
+  <p>掲載データ（刀帳番号・刀派・刀種・特/修行Lv・極の実装状況）は2026年11月24日時点の情報をもとにしています。最新の情報はゲーム内の刀帳でご確認ください。参考：<a href="https://gametohkenranbu.com/article/178745080.html">刀帳 全キャラ一覧まとめ</a>／<a href="https://gamerch.com/tohken/509990">刀剣男子レベルアップEXP</a>／<a href="https://gametohkenranbu.com/article/178076691.html">レベリングおすすめマップまとめ</a>／<a href="https://wikiwiki.jp/toulove/%E7%B5%8C%E9%A8%93%E5%80%A4">とうらぶwiki 経験値</a>／<a href="https://wikiwiki.jp/toulove/%E7%96%B2%E5%8A%B4%E5%BA%A6">とうらぶwiki 疲労度</a>／<a href="https://gamerch.com/tohken/510167">刀剣男士の組み合わせ一覧</a>／回想データ：<a href="https://toulove-sort.github.io/">回想管理ツール</a>／所蔵：<a href="https://satsumagayuku.com/art-tips/506/">「刀剣乱舞ONLINE」実装刀剣の所蔵元一覧</a></p>
 </div></footer>
 
 <style>
@@ -894,7 +965,7 @@ function render(){
   $('count').textContent=L.length+'振り表示中';
   $('clr').hidden=!(q||k||s||o||yv||kv||ov);{const m=[s,o,yv,kv,ov,$('sort').value!=='no'].filter(Boolean).length;$('moreN').textContent=m?m+'件':''}$('bulk').hidden=!ov&&!(q||k||s||yv||kv);delete $('bulk').dataset.ok;$('bulk').textContent='表示中を全部「持っている」に';
   $('nOshi').textContent=oshi.size;
-  drawBars();drawLegend();drawStatus();
+  drawBars();drawLegend();drawStatus();window.drawColT&&drawColT();
 }
 $('yuk').innerHTML+=[...new Set(GRP.map(g=>g[0]))].map(c=>`<optgroup label="${c}">`+GRP.map((g,i)=>g[0]===c?`<option value="${i}">${esc(g[1])}（${g[3].length}）</option>`:'').join('')+'</optgroup>').join('');
 $('bulk').addEventListener('click',()=>{const b=$('bulk');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度押すと確定';return}[...document.querySelectorAll('#grid .card')].forEach(c=>own.add(+c.dataset.n));saveOwn();render()});
@@ -919,6 +990,7 @@ function open(n){
   const setOwnBtn=()=>{const h=own.has(cur.n);$('ownBtn').setAttribute('aria-pressed',h);$('ownBtn').querySelector('.ic').textContent=h?'✓':'○';$('ownBtn').querySelector('.t1').textContent=h?'所持':'未所持';$('ownBtn').querySelector('small').textContent=h?'タップで未所持に':'タップで所持に'};window.setOwnBtn=setOwnBtn;setOwnBtn();$('ownBtn').onclick=()=>{const b=$('ownBtn');if(own.has(cur.n)){if(!b.dataset.ask){b.dataset.ask=1;b.classList.add('ask');b.querySelector('.t1').textContent='解除する？';b.querySelector('small').textContent='もう一度で未所持';clearTimeout(b._t);b._t=setTimeout(()=>{delete b.dataset.ask;b.classList.remove('ask');setOwnBtn()},3000);return}delete b.dataset.ask;b.classList.remove('ask');own.delete(cur.n)}else own.add(cur.n);saveOwn();setOwnBtn()};
   setOshiBtn();
   showPic();
+  window.onOpenExtra&&onOpenExtra(cur);
   dlg.showModal();
 }
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(e.target.closest('.own')){const n=+c.dataset.n,p=e.target.closest('.own');if(own.has(n)){if(!p.classList.contains('ask')){document.querySelectorAll('.own.ask').forEach(x=>x.classList.remove('ask'));p.classList.add('ask');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('ask'),3000);return}own.delete(n)}else own.add(n);saveOwn();render();return}open(+c.dataset.n)});
@@ -993,7 +1065,7 @@ $('yk').innerHTML=GRP.map(g=>{const h=g[0]!==lastCat?`<h3 style="grid-column:1/-
 document.addEventListener('click',e=>{const y=e.target.closest('.ygo');if(y){$('yuk').value=y.dataset.i;$('q').value='';render();go('toucho');return}const b=e.target.closest('.mem button');if(!b)return;if(dlg.open)dlg.close();open(+b.dataset.n)});
 
 {
-const RES=[['mokutan','木炭'],['tama','玉鋼'],['reikyaku','冷却材'],['toishi','砥石'],['koban','小判'],['irai','依頼札'],['tetsudai','手伝い札']];
+const RES=[['mokutan','木炭'],['tama','玉鋼'],['reikyaku','冷却材'],['toishi','砥石'],['koban','小判'],['irai','依頼札'],['tetsudai','手伝い札'],['ume','御札・梅'],['take','御札・竹'],['matsu','御札・松'],['fuji','御札・富士']];
 let LG=st.get('tb-log',{res:[],ctr:[],drop:[]});LG.res=LG.res||[];LG.ctr=LG.ctr||[];LG.drop=LG.drop||[];
 const save=()=>st.set('tb-log',LG);
 const now=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
@@ -1009,14 +1081,15 @@ $('resSave').addEventListener('click',()=>{const r={t:now()};let any=false;RES.f
 document.addEventListener('click',e=>{if(e.target.id==='resClr'){if(e.target.dataset.ok){LG.res=[];save();drawRes()}else{e.target.dataset.ok=1;e.target.textContent='もう一度押すと消えます'}}});
 
 function drawCtr(){
-  $('ctr').innerHTML=LG.ctr.length?LG.ctr.map((c,i)=>{const pct=c.goal?Math.min(100,c.n/c.goal*100):0;const dr=LG.drop.filter(d=>d.ev===c.id).length;return `<div class="cc"><h3>${esc(c.name)}<button class="del" data-a="rm" data-i="${i}">削除</button></h3><div class="num">${fmt(c.n)}<small>回${c.goal?` / 目標 ${fmt(c.goal)}`:''}</small></div>${c.goal?`<div class="pb"><i style="width:${pct}%"></i></div>`:''}<div class="bt"><button class="gbtn plus" data-a="1" data-i="${i}">＋1</button><button class="gbtn" data-a="5" data-i="${i}">＋5</button><button class="gbtn" data-a="10" data-i="${i}">＋10</button><button class="gbtn" data-a="-1" data-i="${i}">−1</button><button class="gbtn" data-a="reset" data-i="${i}">0に戻す</button></div><small style="color:var(--sub)">ドロップ記録 ${dr}件</small></div>`}).join(''):'<div class="empty2">まだカウンターがありません。上で名前を入れて「追加」を押してください。</div>';
+  $('ctr').innerHTML=LG.ctr.length?LG.ctr.map((c,i)=>{const pct=c.goal?Math.min(100,c.n/c.goal*100):0;const dr=LG.drop.filter(d=>d.ev===c.id).length;return `<div class="cc"><h3>${esc(c.name)}<button class="del" data-a="rm" data-i="${i}">削除</button></h3><div class="num">${fmt(c.n)}<small>回${c.goal?` / 目標 ${fmt(c.goal)}`:''}</small></div>${c.goal?`<div class="pb"><i style="width:${pct}%"></i></div>`:''}<div class="bt"><button class="gbtn plus" data-a="1" data-i="${i}">＋1</button><button class="gbtn" data-a="5" data-i="${i}">＋5</button><button class="gbtn" data-a="10" data-i="${i}">＋10</button><button class="gbtn" data-a="-1" data-i="${i}">−1</button><button class="gbtn" data-a="reset" data-i="${i}">0に戻す</button></div><div class="bt"><input class="addn" inputmode="numeric" pattern="[0-9]*" placeholder="数" aria-label="まとめて足す数" style="width:5em;height:40px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:16px;background:var(--paper)"><button class="gbtn" data-a="addn" data-i="${i}">まとめて足す</button></div>${c.goal&&c.end?(()=>{const left=Math.ceil((new Date(c.end+"T23:59")-Date.now())/864e5);const rest=Math.max(0,c.goal-c.n);return `<div style="font-size:14px">${left>0?`終了まで あと<b>${left}日</b>・1日あたり <b style="color:var(--shu)">${fmt(Math.ceil(rest/left))}</b>`:"終了日を過ぎました"}</div>`})():""}<small style="color:var(--sub)">ドロップ記録 ${dr}件</small></div>`}).join(''):'<div class="empty2">まだカウンターがありません。上で名前を入れて「追加」を押してください。</div>';
   const keep=$('dEv').value;$('dEv').innerHTML='<option value="">（周回と結びつけない）</option>'+LG.ctr.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
   if(LG.ctr.some(c=>c.id===keep))$('dEv').value=keep;
 }
-$('cAdd').addEventListener('click',()=>{const n=$('cName').value.trim();if(!n)return;LG.ctr.push({id:'c'+Date.now(),name:n,n:0,goal:+$('cGoal').value||0});$('cName').value='';$('cGoal').value='';save();drawCtr();drawDrop()});
+$('cAdd').addEventListener('click',()=>{const n=$('cName').value.trim();if(!n)return;LG.ctr.push({id:'c'+Date.now(),name:n,n:0,goal:+$('cGoal').value||0,end:$('cEnd').value||''});$('cName').value='';$('cGoal').value='';$('cEnd').value='';save();drawCtr();drawDrop()});
 $('ctr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=LG.ctr[+b.dataset.i],a=b.dataset.a;if(!c)return;
   if(a==='rm'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度で削除';return}LG.ctr.splice(+b.dataset.i,1)}
   else if(a==='reset'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度で0に';return}c.n=0}
+  else if(a==='addn'){const v=parseInt(b.parentNode.querySelector('.addn').value,10);if(!v)return;c.n=Math.max(0,c.n+v)}
   else c.n=Math.max(0,c.n+(+a));
   save();drawCtr();drawDrop()});
 
@@ -1028,11 +1101,21 @@ function drawDrop(){
   const recent=LG.drop.slice(-8).reverse().map((d,i)=>`<div><span>${esc(d.t)}　${esc(d.item)} ×${d.q}</span><button class="del" data-undo="${LG.drop.length-1-i}">取り消す</button></div>`).join('');
   $('dropOut').innerHTML=out+`<div class="drops" style="margin-top:6px"><b style="font-size:14px">最近の記録</b>${recent}</div>`;
 }
-$('dAdd').addEventListener('click',()=>{const it=$('dItem').value.trim();if(!it)return;LG.drop.push({t:now(),ev:$('dEv').value,item:it,q:Math.max(1,+$('dQty').value||1)});LG.drop=LG.drop.slice(-500);$('dItem').value='';$('dQty').value=1;save();drawDrop();drawCtr()});
+$('dAdd').addEventListener('click',()=>{const it=$('dItem').value.trim();if(!it)return;LG.drop.push({t:now(),ev:$('dEv').value,item:it,q:Math.max(1,+$('dQty').value||1)});{const r=parseInt($('dRuns').value,10),c=LG.ctr.find(x=>x.id===$('dEv').value);if(r&&c)c.n+=r;$('dRuns').value=''}LG.drop=LG.drop.slice(-500);$('dItem').value='';$('dQty').value=1;save();drawDrop();drawCtr()});
 $('dropOut').addEventListener('click',e=>{const b=e.target.closest('[data-undo]');if(!b)return;LG.drop.splice(+b.dataset.undo,1);save();drawDrop();drawCtr()});
 
-$('bkCopy').addEventListener('click',async()=>{st.set('tb-bk',Date.now());setTimeout(()=>window.bkCheck&&bkCheck(),0);const t=JSON.stringify(Object.assign({},LG,{lv:st.get('tb-lv',{}),honmaru:st.get('tb-honmaru',{}),oshi:st.get('tb-oshi',[]),own:st.get('tb-own',[]),shoko:st.get('tb-shoko',null)}));$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
-$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object')throw 0;LG={res:Array.isArray(o.res)?o.res:[],ctr:Array.isArray(o.ctr)?o.ctr:[],drop:Array.isArray(o.drop)?o.drop:[]};save();if(o.honmaru&&typeof o.honmaru==='object')st.set('tb-honmaru',o.honmaru);if(Array.isArray(o.oshi))st.set('tb-oshi',o.oshi);if(Array.isArray(o.own))st.set('tb-own',o.own);if(o.lv&&typeof o.lv==='object')st.set('tb-lv',o.lv);if(o.shoko&&typeof o.shoko==='object')st.set('tb-shoko',o.shoko);drawRes();drawCtr();drawDrop();$('bkMsg').textContent='読み込みました'}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
+const BK_SKIP=['tb-pic','tb-bk','tb-undo'];
+const bkData=()=>{const o={v:2,at:Date.now(),keys:{}};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('tb-')&&!BK_SKIP.includes(k))o.keys[k]=JSON.parse(localStorage.getItem(k))}}catch(e){}return o};
+const bkApply=o=>{if(!o||typeof o!=='object')throw 0;st.set('tb-undo',bkData());
+  if(o.v===2&&o.keys){Object.entries(o.keys).forEach(([k,v])=>{if(k.startsWith('tb-')&&!BK_SKIP.includes(k))st.set(k,v)})}
+  else{st.set('tb-log',{res:o.res||[],ctr:o.ctr||[],drop:o.drop||[]});if(o.honmaru)st.set('tb-honmaru',o.honmaru);if(o.oshi)st.set('tb-oshi',o.oshi);if(o.own)st.set('tb-own',o.own);if(o.lv)st.set('tb-lv',o.lv);if(o.shoko)st.set('tb-shoko',o.shoko)}};
+const bkDone=msg=>{$('bkMsg').textContent=msg+'。画面を読み込み直します…';setTimeout(()=>location.reload(),900)};
+$('bkUndo').hidden=!st.get('tb-undo',null);
+$('bkCopy').addEventListener('click',async()=>{st.set('tb-bk',Date.now());setTimeout(()=>window.bkCheck&&bkCheck(),0);const t=JSON.stringify(bkData());$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
+$('bkLoad').addEventListener('click',()=>{try{bkApply(JSON.parse($('bkTxt').value));bkDone('読み込みました')}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
+$('bkFile').addEventListener('click',()=>{st.set('tb-bk',Date.now());window.bkCheck&&bkCheck();const d=new Date(),name=`honmaru-techo-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;const url=URL.createObjectURL(new Blob([JSON.stringify(bkData())],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$('bkMsg').textContent=name+' を保存しました'});
+$('bkIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{bkApply(JSON.parse(t));bkDone('ファイルから読み込みました')}catch(_){$('bkMsg').textContent='このファイルは読み込めませんでした'}});e.target.value=''});
+$('bkUndo').addEventListener('click',()=>{const u=st.get('tb-undo',null);if(!u)return;const cur=bkData();Object.keys(cur.keys).forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});Object.entries(u.keys||{}).forEach(([k,v])=>st.set(k,v));try{localStorage.removeItem('tb-undo')}catch(_){}bkDone('読み込む前の状態に戻しました')});
 drawRes();drawCtr();drawDrop();
 }
 
@@ -1040,16 +1123,16 @@ drawRes();drawCtr();drawDrop();
 const ROLES=[['k','近侍'],['b','部隊長（第一部隊）'],['ban','総務番長']];
 let HM=st.get('tb-honmaru',{});
 $('dnList').innerHTML=D.map(d=>`<option>${esc(d.name)}</option>`).join('');
-const fill=()=>{$('hmN').value=HM.n||'';$('hmS').value=HM.s||'';$('hmK').value=HM.k||'';$('hmB').value=HM.b||'';$('hmBan').value=HM.ban||''};
+const fill=()=>{$('hmD').value=HM.d||'';$('hmN').value=HM.n||'';$('hmS').value=HM.s||'';$('hmK').value=HM.k||'';$('hmB').value=HM.b||'';$('hmBan').value=HM.ban||''};
 function drawHM(){
   $('hmName').textContent=HM.n?HM.n:'本丸の名前は未設定';
-  $('hmSaniwa').textContent='審神者名：'+(HM.s||'未設定');
+  $('hmSaniwa').textContent='審神者名：'+(HM.s||'未設定')+(HM.d?`　就任${Math.floor((Date.now()-new Date(HM.d+'T00:00'))/864e5)+1}日目`:'');window.drawKinen&&drawKinen();
   $('hmRoles').innerHTML=ROLES.map(([k,l])=>{const nm=HM[k],d=nm&&byName[nm];return `<button class="role${nm?'':' none'}" type="button" ${d?`data-n="${d.n}"`:`data-f="${k}"`}><svg aria-hidden="true"><use href="#mon-${d?mon(d):'kuyo'}"/></svg><span><small>${l}</small><b>${nm?esc(nm):'未設定（下で入力）'}</b>${d?`<small>${d.kind}${d.kw?'・極あり':''}</small>`:''}</span></button>`}).join('');
   const h=$('myh');const parts=[];if(HM.n)parts.push(`<b>${esc(HM.n)}</b>`);if(HM.s)parts.push(`<span>審神者 ${esc(HM.s)}</span>`);if(HM.k)parts.push(`<span>近侍 ${esc(HM.k)}</span>`);
   h.hidden=!parts.length;h.innerHTML=parts.join('');
 }
 $('hmRoles').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;if(b.dataset.n)open(+b.dataset.n);else{const id={k:'hmK',b:'hmB',ban:'hmBan'}[b.dataset.f];$(id).focus()}});
-$('hmForm').addEventListener('submit',e=>{e.preventDefault();HM={n:$('hmN').value.trim(),s:$('hmS').value.trim(),k:$('hmK').value.trim(),b:$('hmB').value.trim(),ban:$('hmBan').value.trim()};$('hmMsg').textContent=st.set('tb-honmaru',HM)?'保存しました':'このブラウザでは保存できません（表示中のみ）';drawHM()});
+$('hmForm').addEventListener('submit',e=>{e.preventDefault();HM={n:$('hmN').value.trim(),s:$('hmS').value.trim(),k:$('hmK').value.trim(),b:$('hmB').value.trim(),ban:$('hmBan').value.trim(),d:$('hmD').value};$('hmMsg').textContent=st.set('tb-honmaru',HM)?'保存しました':'このブラウザでは保存できません（表示中のみ）';drawHM()});
 fill();drawHM();
 }
 
@@ -1084,13 +1167,422 @@ drawSK();
 render();
 
 window.bkCheck=function(){
-  const has=['tb-log','tb-own','tb-lv','tb-oshi','tb-honmaru','tb-shoko','tb-memo'].some(k=>{const v=st.get(k,null);if(!v)return false;if(Array.isArray(v))return v.length>0;if(k==='tb-log')return (v.res||[]).length+(v.ctr||[]).length+(v.drop||[]).length>0;return Object.keys(v).length>0});
+  const has=['tb-log','tb-own','tb-lv','tb-oshi','tb-honmaru','tb-shoko','tb-memo','tb-kaiso','tb-col','tb-days','tb-diary','tb-mita'].some(k=>{const v=st.get(k,null);if(!v)return false;if(Array.isArray(v))return v.length>0;if(k==='tb-log')return (v.res||[]).length+(v.ctr||[]).length+(v.drop||[]).length>0;return Object.keys(v).length>0});
   const last=st.get('tb-bk',0),days=last?Math.floor((Date.now()-last)/864e5):null;
   const show=has&&(!last||days>=14);
   document.querySelectorAll('[data-bkn]').forEach(el=>{el.hidden=!show;if(show)el.innerHTML=`<span><b>${last?`最後のバックアップから${days}日たっています。`:'まだ記録のバックアップをしていません。'}</b>ブラウザのデータを消すと記録も消えるので、ときどきコピーしておくと安心です。</span><button class="pbtn" type="button" data-bkgo>バックアップする</button>`});
 };
 document.addEventListener('click',e=>{if(e.target.closest('[data-bkgo]')){go('log');const d=$('bk');d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth'}),50)}});
 bkCheck();
+
+// ===== 追加機能 =====
+const KAISO=`1|土方の話|和泉守兼定,堀川国広|1-1||AND
+2|沖田の話|加州清光,大和守安定|1-4||AND
+3|太郎と次郎|太郎太刀,次郎太刀|2-1||AND
+4|無用の長物|同田貫正国,御手杵|2-2||AND
+5|悲しみの剣たち|一期一振,鯰尾藤四郎|2-4||AND
+6|安土の名工|山姥切国広,山伏国広|3-4||AND
+7|今川の剣|江雪左文字,宗三左文字|4-3||AND
+8|義経の話|岩融,今剣|5-4||AND
+9|神剣までの道|石切丸,にっかり青江|なし||AND
+10|藤四郎だらけなのは|厚藤四郎,五虎退|なし||AND
+11|来派の話|蛍丸,愛染国俊|なし||AND
+12|足利家の話|三日月宗近,骨喰藤四郎|なし||AND
+13|狐の話|鳴狐,小狐丸|なし||AND
+14|近藤VS龍馬|長曽祢虎徹,陸奥守吉行|1-4||AND
+15|池田屋事件 市中|和泉守兼定,堀川国広,長曽祢虎徹|6-1||AND
+16|池田屋事件 大橋にて|和泉守兼定,大和守安定|6-2||AND
+17|池田屋事件 突入|加州清光,大和守安定|6-3||AND
+18|池田屋事件 裏庭へ|加州清光,長曽祢虎徹|6-4||AND
+19|博多の話|博多藤四郎,日本号|5-2||AND
+20|三本の槍|御手杵,蜻蛉切,日本号|なし||AND
+21|黒田家の話|へし切長谷部,日本号|なし||AND
+22|黒田家の話 その後|へし切長谷部,日本号|なし|21|AND
+23|幸運の刀|物吉貞宗,後藤藤四郎|4-2||AND
+24|源氏の宝剣|髭切,膝丸|5-3||AND
+25|悲しみと、なぐさめ|不動行光,へし切長谷部|3-2||AND
+26|僧と山伏|山伏国広,数珠丸恒次|なし||AND
+27|関ヶ原へは……|太鼓鐘貞宗,大倶利伽羅|3-1||AND
+28|幕府の霊的な守り|大典太光世,ソハヤノツルキ|1-2||AND
+29|写しの悲哀|ソハヤノツルキ,山姥切国広|なし||AND
+30|前田家の話|大典太光世,前田藤四郎|なし||AND
+31|天下人の霊剣|ソハヤノツルキ,物吉貞宗|なし||AND
+32|九曜と竹雀のえにし 発端|歌仙兼定,小夜左文字|7-1||AND
+33|九曜と竹雀のえにし 勃発|歌仙兼定,大倶利伽羅|7-1|32|AND
+34|九曜と竹雀のえにし 接触|燭台切光忠,小夜左文字,大倶利伽羅|7-2|33|AND
+35|九曜と竹雀のえにし 接触・続|燭台切光忠,小夜左文字,鶴丸国永|7-2|34|AND
+36|九曜と竹雀のえにし 協力|燭台切光忠,小夜左文字,歌仙兼定,大倶利伽羅|7-2|34|AND
+37|九曜と竹雀のえにし 協力・続|燭台切光忠,小夜左文字,太鼓鐘貞宗,歌仙兼定,大倶利伽羅|7-2|36|AND
+38|九曜と竹雀のえにし 団結|燭台切光忠,小夜左文字|7-3|36|AND
+39|九曜と竹雀のえにし 団結・続|燭台切光忠,小夜左文字,太鼓鐘貞宗|7-3|38|AND
+40|九曜と竹雀のえにし 真心|燭台切光忠,小夜左文字|7-3|38|AND
+41|九曜と竹雀のえにし 真心・続|燭台切光忠,小夜左文字,鶴丸国永|7-3|40|AND
+42|九曜と竹雀のえにし 落着|燭台切光忠,歌仙兼定,大倶利伽羅|7-4|40|AND
+43|九曜と竹雀のえにし 縁故|小夜左文字,歌仙兼定,燭台切光忠,大倶利伽羅|7-4|42|AND
+44|じっちゃんと一緒|獅子王,小烏丸|なし||AND
+45|童子切はどこだ？|大包平,鶯丸|2-3||AND
+46|困った癖|千子村正,蜻蛉切|なし||AND
+47|命を果たすのは俺だ|へし切長谷部,巴形薙刀|なし||AND
+48|関ヶ原の両大将|毛利藤四郎,ソハヤノツルキ|3-1||AND
+49|歌のかたち今昔|篭手切江,歌仙兼定|なし||AND
+50|輝く星を目指して|篭手切江,平野藤四郎|なし||AND
+51|謙信の話|謙信景光,小豆長光|3-3||AND
+52|西軍の刀たち|日向正宗,毛利藤四郎|3-1||AND
+53|戦況の行方|巴形薙刀,静形薙刀|なし||AND
+54|呪い仲間|南泉一文字,山姥切国広|なし||AND
+55|猫斬りと山姥切|南泉一文字,山姥切長義|なし||AND
+56|ふたつの山姥切|山姥切国広,山姥切長義|なし||AND
+57|ふたつの山姥切|山姥切国広 極,山姥切長義|なし||AND
+58|すていじ あくと1|篭手切江,豊前江|なし||AND
+59|槍への対抗心|静形薙刀,御手杵|なし||AND
+60|過去はなくとも|静形薙刀,骨喰藤四郎|なし||AND
+61|阿吽の長物|同田貫正国,御手杵|8-1||AND
+62|阿吽の大小|同田貫正国,骨喰藤四郎|8-1|61|AND
+63|同病相憐れむ|御手杵,骨喰藤四郎|8-1|62|AND
+64|つるぎの兄弟|一期一振,白山吉光|なし||AND
+65|由来は近くも今は遠く|陸奥守吉行,肥前忠広|なし||AND
+66|由来は近く、心も近く|陸奥守吉行,南海太郎朝尊,肥前忠広|なし||AND
+67|風が全てを押し流す|千代金丸,北谷菜切|2-3||AND
+68|信用と亀の間に|千代金丸,北谷菜切,浦島虎徹|なし||AND
+69|海を思い|千代金丸,北谷菜切,浦島虎徹|なし|68|AND
+70|石投げの見物|同田貫正国,御手杵|8-2|63|AND
+71|ここから生まれしもの|骨喰藤四郎,同田貫正国,御手杵|8-2|70|AND
+72|風に乗れ|桑名江,豊前江|なし||AND
+73|すていじ あくと2|桑名江,豊前江|なし|58|AND
+74|新々刀の系譜|南海太郎朝尊,水心子正秀|なし||AND
+75|名を分かつ|長曽祢虎徹,源清麿|なし||AND
+76|言えない過去|豊前江,松井江|3-1||AND
+77|すていじ あくと3|篭手切江,豊前江,桑名江,松井江|なし|73|AND
+78|一文字一家の長|南泉一文字,山鳥毛|なし||AND
+79|予想外の再会|小豆長光,山鳥毛|なし||AND
+80|見ることのなかった世界|秋田藤四郎,大典太光世|なし||AND
+81|秀吉と信長の話|鬼丸国綱,薬研藤四郎|3-4||AND
+82|粟田口の|鬼丸国綱,乱藤四郎|8-1||AND
+83|鬼丸と鬼切|鬼丸国綱,髭切|5-1||AND
+84|天下五剣がまた一つ|三日月宗近,鬼丸国綱|4-4||AND
+85|天下五剣が集うとき|数珠丸恒次,鬼丸国綱|なし||AND
+86|妖物斬りの陰気|大典太光世,鬼丸国綱|4-4||AND
+87|妖物斬りの陽気|大典太光世,鬼丸国綱|4-4|86|AND
+88|妖物斬りの酒気|大典太光世,鬼丸国綱|4-4|87|AND
+89|いくさのあと|古今伝授の太刀,地蔵行平|5-1||AND
+90|本丸という歌集|歌仙兼定,古今伝授の太刀|2-4||AND
+91|僧と地蔵|江雪左文字,地蔵行平|なし||AND
+92|揃いし沖縄の宝剣|千代金丸,北谷菜切,治金丸|なし||AND
+93|兄の影として 花|北谷菜切,治金丸|なし||AND
+94|兄の影として 波|千代金丸,治金丸|なし||AND
+95|翼顕現 桜|山鳥毛,日光一文字|なし||AND
+96|一文字一家の躾|南泉一文字,日光一文字|なし|78|AND
+97|黒田家の弟分|日本号,日光一文字|なし|21|AND
+98|雪睦み|江雪左文字,太閤左文字|3-1||AND
+99|花綻ぶ|宗三左文字,太閤左文字|3-4|7|AND
+100|月冴え|小夜左文字,太閤左文字|3-4||AND
+101|同類異形|巴形薙刀,静形薙刀,大千鳥十文字槍|なし||AND
+102|塵芥|大千鳥十文字槍,泛塵|8-2||AND
+103|紅塵|日向正宗,泛塵|8-2|102|AND
+104|一文字一家の隠居|日光一文字,一文字則宗|なし|95|AND
+105|猫と隠居と歪と|南泉一文字,一文字則宗|なし||AND
+106|これもまたひとつの|大和守安定,一文字則宗|なし|2|AND
+107|雨雲のお犬様|五月雨江,村雲江|2-3||AND
+108|すていじ あくと4|篭手切江,豊前江,桑名江,松井江,五月雨江,村雲江|なし|77|AND
+109|一文字一家の白風|日光一文字,姫鶴一文字|なし|95|AND
+110|あまえとがまん|謙信景光,姫鶴一文字|なし||AND
+111|鶴の一笑|太閤左文字,姫鶴一文字|2-4||AND
+112|光忠の兄|燭台切光忠,福島光忠|なし||AND
+113|正則の話|日本号,福島光忠|3-1||AND
+114|万葉の時を越え|小烏丸,七星剣|なし||AND
+115|すていじ あくと5|篭手切江,稲葉江|なし|108|AND
+116|琵琶湖のほとりの|蜂須賀虎徹,浦島虎徹|3-1||AND
+117|彦根と虎徹|小竜景光,蜂須賀虎徹|8-3||AND
+118|風浪|治金丸,笹貫|1-4|92|AND
+119|こがらすとこがらし|小烏丸,抜丸|なし||AND
+120|胡蝶は香に誘われ|石切丸,抜丸|なし||AND
+121|之定の同士|歌仙兼定,人間無骨|なし||AND
+122|兼定の先輩|和泉守兼定,人間無骨|なし||AND
+123|武蔵坊と鬼武蔵|岩融,人間無骨|なし||AND
+124|森家の話|不動行光,人間無骨|3-4||AND
+125|惟有黒鉄而已|大般若長光,八丁念仏|4-1||AND
+126|夏塵|泛塵,八丁念仏|2-4||AND
+127|ひょうたんとたぬき 青柿|一期一振,同田貫正国|8-3|62|AND
+128|ひょうたんとたぬき 渋柿|一期一振,同田貫正国|8-4|127|AND
+129|正宗の話|日向正宗,石田正宗|2-2||AND
+130|正宗と虎徹|蜂須賀虎徹,石田正宗|8-3||AND
+131|栄誉と名声の狭間で|蜂須賀虎徹,石田正宗|8-4|130|AND
+132|毒と薬|薬研藤四郎,実休光忠|3-4||AND
+133|仇も巡れば他生の縁|宗三左文字,実休光忠|3-2||AND
+134|京極の丹碧|にっかり青江,京極正宗|2-4||AND
+135|正宗の兄弟|石田正宗,京極正宗|5-1||AND
+136|関の義兄弟|人間無骨,孫六兼元|なし||AND
+137|新々刀の推し事|水心子正秀,孫六兼元|なし|74|AND
+138|最強と無敵|一文字則宗,孫六兼元|1-3||AND
+139|咆哮、遠く|肥前忠広,孫六兼元|なし|66|AND
+140|葦辺の鶴雀|姫鶴一文字,後家兼光|なし||AND
+141|無頼の桜梅|山姥切長義,後家兼光|3-1||AND
+142|あこがれとげんじつ|五虎退,後家兼光|なし||AND
+143|竜の弟子|大倶利伽羅,火車切|なし||AND
+144|謙信のおこころ|謙信景光,火車切|3-3|51|AND
+145|すていじ あくと6|篭手切江,豊前江,桑名江,松井江,五月雨江,村雲江|なし|115|AND
+146|ばっくすていじ|篭手切江,富田江|なし|145|AND
+147|夢のあとさき|稲葉江,富田江|なし||AND
+148|光と闇のさきへと|豊前江,富田江|なし|147|AND
+149|秋元家の話|鳴狐,大慶直胤|なし||AND
+150|洞に地蔵|地蔵行平,大慶直胤|5-4||AND
+151|鋼の先に|笹貫,大慶直胤|1-1||AND
+152|新々刀の秘め事|南海太郎朝尊,大慶直胤|5-1|74|AND
+153|江戸紫花合 花菖蒲|水心子正秀,大慶直胤|なし||AND
+154|江戸紫花合 雪割草|源清麿,大慶直胤|なし|153|AND
+155|江戸紫花合 朝顔|源清麿,大慶直胤|2-2|154|AND
+156|モテモテが世を救う？|包丁藤四郎,丙子椒林剣|なし||AND
+157|太子の話|七星剣,丙子椒林剣|2-4||AND
+158|正宗の役目|石田正宗,九鬼正宗|なし||AND
+159|夢を運ぶ船|陸奥守吉行,九鬼正宗|なし||AND
+160|三本の矢の刀たち|毛利藤四郎,九鬼正宗|なし||AND
+161|友だち、あらためて|火車切,九鬼正宗|なし||AND
+162|翼をもとめて|秋田藤四郎,雲生|なし||AND
+163|一家一線|姫鶴一文字,道誉一文字|なし||AND
+164|対極の好敵手|小竜景光,道誉一文字|なし||AND
+165|目に見えぬ束縛|亀甲貞宗,道誉一文字|なし||AND
+166|婆娑羅の深層|京極正宗,道誉一文字|なし||AND
+167|雲居なす予報図|雲生,雲次|なし||AND
+168|蛍火と陽炎|蛍丸,面影|なし||AND
+169|陽炎にゆらめく|明石国行,面影|なし|168|AND
+170|蛍火に明からむ|明石国行,蛍丸|なし|169|AND
+171|漬物は辛じょっぱで|信濃藤四郎,古備前信房|1-2||AND
+172|波乗りらぶぴーす|笹貫,古備前信房|なし||AND
+173|バリのり古備前！|八丁念仏,古備前信房|なし||AND
+174|童子切はここか？|大包平,童子切安綱 剥落|なし|45|AND
+175|天下五剣は揃えども|三日月宗近,童子切安綱 剥落|なし|84,85|AND
+176|津山の赤と白|石田正宗,童子切安綱 剥落|なし||AND
+177|星の索を編んで|篭手切江,倶利伽羅江|なし||AND
+178|蠍炎|松井江,倶利伽羅江|3-3||AND
+179|本丸からの百韻|古今伝授の太刀,倶利伽羅江|なし|90|AND
+180|孝行刀の話|不動行光,倶利伽羅江|なし|124|AND
+181|山と歌と温泉と|祢々切丸,三郎国宗|なし||AND
+182|大江戸物見遊山|ソハヤノツルキ,三郎国宗|2-3|28|AND
+183|眠れる猫と遠鳴きの鶴|鶴丸国永,三郎国宗|5-2||AND
+184|本科と写し|へし切長谷部,安宅切|なし|22|AND
+185|紫紺の薔薇|実休光忠,安宅切|3-4||AND
+186|英雄を追って|大千鳥十文字槍,二筋樋貞宗|2-4|102|AND
+187|初めまして、改めて|鯰尾藤四郎,二筋樋貞宗|なし||AND
+188|空を目指し集え|雲生,雲次,雲重|なし||AND
+189|日光の神刀|祢々切丸,柏太刀|なし||AND
+190|元気百倍柏餅|厚藤四郎,柏太刀|なし||AND
+191|薩摩の刀の話|笹貫,波平行安|なし||AND
+192|蒼浪|千代金丸,波平行安|なし|118|AND
+193|波濤を行く志士|陸奥守吉行,波平行安|なし||AND
+194|敵か味方かともだちか|今剣,狐ヶ崎為次|5-4||AND
+195|狐の監査 白山吉光|白山吉光,狐ヶ崎為次|なし||AND
+196|桃待ち猿|太閤左文字,桃太郎祐定|なし||AND
+197|唯欲窮千里目|大般若長光,桃太郎祐定|なし||AND
+198|後代は甘え上手で|安宅切,桃太郎祐定|なし||AND
+199|蹴球やろうよ！|後藤藤四郎,朝倉藤四郎|なし||AND
+200|朝倉家の話|倶利伽羅江,朝倉藤四郎|3-4||AND
+201|躍動する蹴道を行け|朝倉藤四郎,八八王国吉|なし||AND
+202|海道一の弓取り|江雪左文字,八八王国吉|3-2||AND`.split('\n').map(l=>{const[id,name,sw,bf,pre,mode]=l.split('|');return{id:+id,name,sw:sw.split(','),bf,pre:pre?pre.split(',').map(Number):[],mode}});
+const SHOZO=Object.fromEntries(`3|現存|東京国立博物館（東京都）
+5|非現存|
+7|現存|石切劔箭神社（大阪府）
+9|非現存|
+11|非現存|
+13|現存|前田育徳会（東京都）
+15|現存|久能山東照宮（静岡県）
+17|現存|本興寺（兵庫県）
+19|現存|丸亀市立資料館（香川県）
+21|現存|御物
+23|現存|東京国立博物館（東京都）
+25|現存|御物
+27|現存|徳川美術館（愛知県）
+29|現存|豊国神社（京都府）・京都国立博物館に寄託
+31|現存|御物
+33|現存|東京国立博物館（東京都）
+35|現存|徳川美術館（愛知県）
+37|現存|致道博物館（山形県）
+39|現存|前田育徳会（東京都）
+41|現存|京都国立博物館（京都府）
+43|現存|文化庁・東京国立博物館で保管
+45|現存|株式会社ブレストシーブ蔵
+47|現存|個人蔵・米沢市上杉博物館に寄託
+49|非現存|
+51|非現存|
+53|現存|東京国立博物館（東京都）
+55|現存|御物
+57|現存|刀剣博物館（東京都）
+59|非現存|
+61|現存|株式会社ブレストシーブ蔵
+63|諸説|
+65|現存|個人蔵・佐野美術館に寄託
+67|現存|徳川美術館（愛知県）
+69|現存|個人蔵
+71|現存|東京国立博物館（東京都）
+73|現存|徳川ミュージアム（茨城県）
+75|現存|東京国立博物館（東京都）
+77|現存|東京国立博物館（東京都）
+79|現存|ふくやま美術館（広島県）
+81|現存|建勲神社（京都府）・京都国立博物館に寄託
+83|現存|株式会社ブレストシーブ蔵
+85|非現存|
+87|非現存|
+89|現存|永青文庫（東京都）
+91|現存|土方歳三資料館（東京都）
+93|現存|京都国立博物館（京都府）
+95|現存|足利市（栃木県）
+97|現存|個人蔵
+99|非現存|
+101|諸説|
+103|諸説|
+105|非現存|
+107|現存|北野天満宮（京都府）
+112|現存|大覚寺（京都府）
+116|現存|株式会社ブレストシーブ蔵
+118|現存|福岡市博物館（福岡県）
+120|現存|個人蔵
+122|現存|東京国立博物館（東京都）
+124|現存|御物
+126|非現存|
+128|諸説|
+130|現存|御物
+132|現存|熱田神宮（愛知県）
+134|現存|熱田神宮（愛知県）
+136|現存|福岡市博物館（福岡県）
+138|非現存|
+140|諸説|
+142|現存|東京国立博物館（東京都）
+144|現存|黒川古文化研究所（兵庫県）
+146|現存|埼玉県立歴史と民俗の博物館（埼玉県）
+148|諸説|
+150|現存|三井記念美術館（東京都）
+152|諸説|
+154|現存|徳川美術館（愛知県）
+156|現存|那覇市歴史博物館（沖縄県）
+158|現存|徳川美術館（愛知県）
+160|諸説|
+162|現存|日光二荒山神社（栃木県）
+164|現存|白山比咩神社（石川県）・石川県立美術館に寄託
+166|非現存|
+168|諸説|
+170|現存|那覇市歴史博物館（沖縄県）
+172|現存|京都国立博物館（京都府）
+174|諸説|
+176|諸説|
+178|現存|佐野美術館（静岡県）
+180|現存|備前長船刀剣博物館（岡山県）
+182|現存|永青文庫（東京都）
+184|非現存|
+186|現存|那覇市歴史博物館（沖縄県）
+188|現存|福岡市博物館（福岡県）
+190|現存|ふくやま美術館（広島県）
+192|現存|徳川美術館（愛知県）
+194|非現存|
+196|非現存|
+198|非現存|
+200|現存|個人蔵
+202|現存|米沢市上杉博物館（山形県）
+204|諸説|
+206|現存|四天王寺（大阪府）
+208|現存|四天王寺（大阪府）
+210|現存|柏原美術館（山口県）
+212|現存|京都国立博物館（京都府）
+214|現存|個人蔵
+216|現存|徳川ミュージアム（茨城県）
+218|現存|東京国立博物館（東京都）
+220|非現存|
+222|現存|三の丸尚蔵館（東京都）
+224|現存|関鍛冶伝承館（岐阜県）
+226|現存|静嘉堂文庫美術館（東京都）
+228|現存|佐野美術館（静岡県）
+230|現存|前田育徳会（東京都）
+232|諸説|
+234|現存|林原美術館（岡山県）
+236|諸説|
+238|現存|御物
+240|諸説|
+242|非現存|
+244|現存|致道博物館（山形県）
+246|非現存|
+248|現存|日光東照宮（栃木県）・東京国立博物館に寄託
+250|現存|福岡市博物館（福岡県）
+252|現存|株式会社ニトロプラス蔵
+254|諸説|
+256|現存|日光二荒山神社（栃木県）
+258|諸説|
+260|現存|吉川史料館（山口県）
+262|現存|吉備津彦神社（岡山県）
+264|現存|個人蔵`.split('\n').map(l=>{const[n,st2,where]=l.split('|');return[+n,{st:st2,w:where}]}));
+let KG=new Set(st.get('tb-kaiso',[]));const saveKG=()=>st.set('tb-kaiso',[...KG]);
+let COL=st.get('tb-col',{});const saveCOL=()=>st.set('tb-col',COL);
+let DAYS=st.get('tb-days',{});const saveDAYS=()=>st.set('tb-days',DAYS);
+let DIARY=st.get('tb-diary',[]);const saveDIARY=()=>st.set('tb-diary',DIARY);
+let MITA=new Set(st.get('tb-mita',[]));
+const DKEYS=[['ken','顕現日'],['toku','特になった日'],['out','修行に出た日'],['back','修行から帰った日（極）'],['max','カンストした日']];
+const CKEYS=[['h','真剣必殺'],['n','内番着'],['k','軽装'],['s','祝装']];
+// 回想
+const swOK=w=>{const k=w.endsWith(' 極');const nm=k?w.slice(0,-2):w;const d=byName[nm];if(!d||!own.has(d.n))return false;return !k||(LV[d.n]&&LV[d.n].s==='k')};
+const canK=k=>!KG.has(k.id)&&k.sw.every(swOK)&&(!k.pre.length||(k.mode==='OR'?k.pre.some(p=>KG.has(p)):k.pre.every(p=>KG.has(p))));
+function syncKaisoCount(){const inp=document.querySelectorAll('#skList .skr[data-g="kaiso"] input');if(inp.length){inp[0].value=KG.size;inp[1].value=KAISO.length;inp[0].dispatchEvent(new Event('input',{bubbles:true}));inp[1].dispatchEvent(new Event('input',{bubbles:true}))}}
+function drawKaiso(){const f=$('kF').value,q=$('kQ').value.trim();
+  const L=KAISO.filter(k=>(f==='all'||(f==='got'?KG.has(k.id):f==='not'?!KG.has(k.id):canK(k)))&&(!q||k.name.includes(q)||k.bf.includes(q)||k.sw.some(w=>w.includes(q))));
+  $('kCount').textContent=`${L.length}件・回収 ${KG.size}/${KAISO.length}`;
+  $('kList').innerHTML=L.length?L.slice(0,250).map(k=>{const c=canK(k);return `<label class="ki${KG.has(k.id)?' got':c?' can':''}"><input type="checkbox" data-k="${k.id}" ${KG.has(k.id)?'checked':''}><span><b>其の${k.id}　${esc(k.name)}</b><span class="mt">　${k.bf==='なし'?'合戦場の指定なし':'合戦場 '+esc(k.bf)}${k.pre.length?`・前提：其の${k.pre.join(k.mode==='OR'?'か其の':'と其の')}`:''}${c?'・<b style="color:#8a6414">今の手持ちで回収できる</b>':''}</span></span><div class="mem">${k.sw.map(w=>{const kk=w.endsWith(' 極'),nm=kk?w.slice(0,-2):w,d=byName[nm];return d?`<button type="button" data-n="${d.n}" class="${swOK(w)?'me':''}">${esc(w)}</button>`:`<span>${esc(w)}</span>`}).join('')}</div></label>`}).join(''):'<div class="empty2">該当する回想はありません。</div>'}
+$('kList').addEventListener('change',e=>{const c=e.target.closest('input[data-k]');if(!c)return;const id=+c.dataset.k;c.checked?KG.add(id):KG.delete(id);saveKG();syncKaisoCount();drawKaiso()});
+['kF','kQ'].forEach(id=>$(id).addEventListener('input',drawKaiso));
+$('kaisoBox').addEventListener('toggle',()=>{if($('kaisoBox').open)drawKaiso()});
+// 札の中
+window.onOpenExtra=d=>{
+  const z=SHOZO[d.n];$('dShozo').textContent=!z?'情報なし':z.st==='現存'?z.w:z.st==='非現存'?'現存しない（焼失・行方不明など）':'諸説あり（くわしくは出典へ）';
+  $('dMita').checked=MITA.has(d.n);$('dMita').closest('label').style.display=z&&z.st==='現存'?'':'none';
+  const c=COL[d.n]||{};
+  $('dCol').innerHTML=CKEYS.map(([k,l])=>`<label class="ck"><input type="checkbox" data-c="${k}" ${c[k]?'checked':''}>${l}</label>`).join('')+`<label class="ck" style="grid-column:1/-1;justify-content:space-between">乱舞Lv<select data-c="r" style="height:36px;border:1px solid var(--line);border-radius:6px;font-size:16px;background:var(--bg)"><option value="">未記録</option>${Array.from({length:10},(_,i)=>`<option ${c.r==i+1?'selected':''}>${i+1}</option>`).join('')}</select></label>`;
+  const dd=DAYS[d.n]||{};
+  $('dDates').innerHTML=DKEYS.map(([k,l])=>`<div><label for="dd-${k}">${l}</label><input type="date" id="dd-${k}" data-d="${k}" value="${dd[k]||''}"></div>`).join('')+`<div style="grid-column:1/-1"><label for="dd-how">入手方法（メモ）</label><input id="dd-how" data-d="how" maxlength="40" placeholder="例：連隊戦の報酬" value="${esc(dd.how||'')}"></div>`;
+};
+$('dMita').addEventListener('change',e=>{e.target.checked?MITA.add(cur.n):MITA.delete(cur.n);st.set('tb-mita',[...MITA])});
+$('dCol').addEventListener('change',e=>{const t=e.target.closest('[data-c]');if(!t)return;const c=COL[cur.n]=COL[cur.n]||{};if(t.dataset.c==='r'){t.value?c.r=+t.value:delete c.r}else{t.checked?c[t.dataset.c]=1:delete c[t.dataset.c]}if(!Object.keys(c).length)delete COL[cur.n];saveCOL()});
+$('dDates').addEventListener('change',e=>{const t=e.target.closest('[data-d]');if(!t)return;const dd=DAYS[cur.n]=DAYS[cur.n]||{};t.value?dd[t.dataset.d]=t.value:delete dd[t.dataset.d];if(!Object.keys(dd).length)delete DAYS[cur.n];saveDAYS();drawKinen();drawTL()});
+// 回収状況の表
+window.drawColT=()=>{const O=D.filter(d=>own.has(d.n));if(!O.length){$('colT').innerHTML='';return}
+  const row=(l,n)=>`<tr><th>${l}</th><td>${n} / ${O.length}</td></tr>`;
+  $('colT').innerHTML=`<tr><th colspan="2" style="font-family:'Shippori Mincho B1',serif;font-size:17px">回収状況（所持している男士のうち）</th></tr>`+CKEYS.map(([k,l])=>row(l,O.filter(d=>COL[d.n]&&COL[d.n][k]).length)).join('')+row('乱舞Lv10',O.filter(d=>COL[d.n]&&COL[d.n].r===10).length)+row('実物を見に行った',O.filter(d=>MITA.has(d.n)).length)};
+// 記念日
+function events(){const E=[];const HM2=st.get('tb-honmaru',{});if(HM2.d)E.push({d:HM2.d,t:`${HM2.n||'本丸'}に就任`,k:'shunin'});
+  Object.entries(DAYS).forEach(([n,dd])=>{const d=D.find(x=>x.n===+n);if(!d)return;DKEYS.forEach(([k,l])=>{if(dd[k])E.push({d:dd[k],t:`${d.name}：${l.replace('日','').replace('（極）','')}`,n:d.n,k})})});
+  DIARY.forEach((x,i)=>E.push({d:x.d,t:x.t,di:i}));return E}
+window.drawKinen=()=>{const E=events().filter(e=>e.di==null);const now=new Date(),y=now.getFullYear(),m=now.getMonth()+1,dd=now.getDate();
+  const words={shunin:'就任',ken:'顕現',toku:'特',out:'修行出立',back:'極',max:'カンスト'};
+  const L=E.map(e=>{const[ey,em,ed]=e.d.split('-').map(Number);return{...e,ey,em,ed,yrs:y-ey}}).filter(e=>e.em===m&&e.yrs>=1).sort((a,b)=>a.ed-b.ed);
+  const el=$('kinen');el.hidden=!L.length;if(!L.length)return;
+  el.innerHTML=`<h3>${m}月の記念日</h3><ul>${L.map(e=>`<li class="${e.ed===dd?'today':''}">${e.ed===dd?'今日　':`${m}/${e.ed}　`}${esc(e.k==='shunin'?'本丸':D.find(x=>x.n===e.n).name)}の${words[e.k]}${e.yrs}周年</li>`).join('')}</ul>`};
+window.drawTL=()=>{const E=events().sort((a,b)=>a.d<b.d?1:-1);let y='';
+  $('tl').innerHTML=E.length?E.map(e=>{const yy=e.d.slice(0,4);const h=yy!==y?`<div class="yr">${yy}年</div>`:'';y=yy;return h+`<div class="ev${e.di!=null?' di':''}"><time>${e.d.replace(/-/g,'/')}</time>${esc(e.t)}${e.di!=null?` <button class="del" type="button" data-di="${e.di}">消す</button>`:''}</div>`}).join(''):'<div class="empty2">まだ年表がありません。本丸の札の就任日や、男士の札の記念日を入れると、ここに並びます。</div>'};
+{const t=new Date();$('diD').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+$('diaryF').addEventListener('submit',e=>{e.preventDefault();const t=$('diT').value.trim(),d=$('diD').value;if(!t||!d)return;DIARY.push({d,t});saveDIARY();$('diT').value='';drawTL()});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-di]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度で消す';return}DIARY.splice(+b.dataset.di,1);saveDIARY();drawTL()});
+// 鍛刀の天井
+function tCalc(){const g=id=>parseInt($(id).value,10);const now=g('tNow')||0,mx=g('tMax'),per=g('tPer'),res=g('tRes'),day=g('tDay');
+  if(!mx||!per){$('tOut').textContent='—';$('tSub').textContent='天井のポイントと、1回でたまるポイントを入れてください';return}
+  const n=Math.max(0,Math.ceil((mx-now)/per));$('tOut').textContent=n?`あと ${fmt(n)} 回`:'天井に届いています';
+  $('tSub').textContent=[res?`資源は各 ${fmt(n*res)} ずつ（4種で ${fmt(n*res*4)}）`:'',day&&n?`終了まで${day}日なら 1日あたり ${fmt(Math.ceil(n/day))} 回`:''].filter(Boolean).join('　')}
+['tNow','tMax','tPer','tRes','tDay'].forEach(id=>$(id).addEventListener('input',tCalc));tCalc();
+// 紹介カード
+$('mkCard').addEventListener('click',async()=>{const H=st.get('tb-honmaru',{});const W=1080,Hh=1350,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const x=cv.getContext('2d');
+  try{await document.fonts.ready}catch(e){}
+  const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#0e1430');g.addColorStop(1,'#2e3367');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+  x.fillStyle='rgba(255,244,210,.18)';x.beginPath();x.arc(820,230,230,0,7);x.fill();x.fillStyle='#f3e9c8';x.beginPath();x.arc(820,230,120,0,7);x.fill();
+  for(let i=0;i<26;i++){x.fillStyle=['#f7c9d4','#f3b3c4','#fbdbe3'][i%3];const a=i*1.7,r=60+i*9;x.beginPath();x.arc(1040-Math.cos(a)*r*.5,40+Math.sin(a)*r*.35+i*4,16,0,7);x.fill()}
+  x.strokeStyle='#c8372d';x.lineWidth=6;x.strokeRect(40,40,W-80,Hh-80);x.strokeStyle='#f0d27a';x.lineWidth=2;x.strokeRect(58,58,W-116,Hh-116);
+  const serif='"Shippori Mincho B1","Noto Serif CJK JP",serif',sans='"Zen Kaku Gothic New","Noto Sans CJK JP",sans-serif';
+  x.fillStyle='#f4b6c2';x.font=`700 34px ${sans}`;x.fillText('本丸手帖　本丸の札',100,140);
+  x.fillStyle='#f3ecd8';x.font=`800 96px ${serif}`;x.fillText(H.n||'わたしの本丸',100,270);
+  x.font=`500 40px ${sans}`;x.fillText(`審神者　${H.s||'—'}`,100,340);
+  if(H.d){x.fillStyle='#f0d27a';x.fillText(`就任 ${Math.floor((Date.now()-new Date(H.d+'T00:00'))/864e5)+1}日目`,100,400)}
+  const box=(bx,by,l,v)=>{x.fillStyle='rgba(255,255,255,.08)';x.fillRect(bx,by,440,150);x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=2;x.strokeRect(bx,by,440,150);x.fillStyle='#c9d3e6';x.font=`500 30px ${sans}`;x.fillText(l,bx+26,by+52);x.fillStyle='#fff';x.font=`800 54px ${serif}`;x.fillText(v||'—',bx+26,by+122)};
+  box(100,470,'近侍',H.k);box(540,470,'第一部隊長',H.b);box(100,650,'総務番長',H.ban);
+  const O=D.filter(d=>own.has(d.n)).length;box(540,650,'所持',`${O} / ${D.length}`);
+  box(100,830,'極',`${D.filter(d=>LV[d.n]&&LV[d.n].s==='k').length} 振り`);box(540,830,'回想',`${KG.size} / ${KAISO.length}`);
+  const os=D.filter(d=>oshi.has(d.n)).slice(0,4).map(d=>d.name);x.fillStyle='#f4b6c2';x.font=`700 34px ${sans}`;x.fillText('推し',100,1060);x.fillStyle='#fff';x.font=`700 42px ${serif}`;x.fillText(os.length?os.join('・'):'—',100,1120,880);
+  x.fillStyle='rgba(255,255,255,.6)';x.font=`400 26px ${sans}`;x.fillText('刀剣乱舞 非公式ファンページ「本丸手帖」 amagumotyan.github.io/honmaru-techo',100,1250,880);
+  const url=cv.toDataURL('image/png');$('cardImg').src=url;$('cardDl').href=url;$('cardOut').hidden=false;$('cardMsg').textContent='カードができました';
+  $('cardShare').hidden=!(navigator.canShare);$('cardShare').onclick=async()=>{try{const b=await (await fetch(url)).blob();const f=new File([b],'honmaru-card.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'本丸の札'});else $('cardMsg').textContent='この端末では共有できません。画像を保存してください'}catch(e){}};
+});
+drawKinen();drawTL();drawColT();
 {const links=[...document.querySelectorAll('.dock a')];
 const view=id=>{const el=document.getElementById(id);return el&&el.closest('[data-view]')?el.closest('[data-view]').dataset.view:null};
 const FIRST={home:'home',toucho:'kinds',ikusei:'status',kiroku:'log'};
