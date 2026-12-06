@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta property="og:title" content="本丸手帖｜刀剣乱舞 非公式ファンページ">
+<meta property="og:type" content="website">
+<meta property="og:image" content="thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="刀帳・育成・編成・記録をひとつに。刀剣乱舞の非公式ファンページ。">
+<meta property="og:description" content="刀帳・育成・編成・記録をひとつに。実装済み刀剣男士の一覧、経験値計算、育成・編成ガイド、記録帳。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>本丸手帖</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMWMyZjRmIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAgNTIpIj48ZyBmaWxsPSIjZjZiOGM4Ij48cGF0aCBpZD0icCIgZD0iTTAgLTQgQy0xNiAtMTIgLTE5IC0zMCAtNyAtMzYgTDAgLTMwIEw3IC0zNiBDMTkgLTMwIDE2IC0xMiAwIC00WiIvPjx1c2UgaHJlZj0iI3AiIHRyYW5zZm9ybT0icm90YXRlKDcyKSIvPjx1c2UgaHJlZj0iI3AiIHRyYW5zZm9ybT0icm90YXRlKDE0NCkiLz48dXNlIGhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYpIi8+PHVzZSBocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4KSIvPjwvZz48Y2lyY2xlIHI9IjciIGZpbGw9IiNjODM3MmQiLz48ZyBmaWxsPSIjZjBkMjdhIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEyIiByPSIyIi8+PGNpcmNsZSBjeD0iMTEuNCIgY3k9Ii0zLjciIHI9IjIiLz48Y2lyY2xlIGN4PSI3IiBjeT0iOS43IiByPSIyIi8+PGNpcmNsZSBjeD0iLTciIGN5PSI5LjciIHI9IjIiLz48Y2lyY2xlIGN4PSItMTEuNCIgY3k9Ii0zLjciIHI9IjIiLz48L2c+PC9nPjwvc3ZnPgo=">
+<link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="本丸手帖">
+<meta name="theme-color" content="#1c2f4f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かで品のある和の図録。墨と藍、余白多め
+   IDEA: ゲーム内の「刀帳」を和綴じの台帳として再現
+   PICTURE: 月夜に浮かぶ一振りの刀と桜の花びら（藍の帯）
+   COLOUR and TYPE: 藍 #1c2f4f 主、和紙白 支、朱 #c8372d 差し色／しっぽり明朝＋Zen角ゴシック
+   LAYOUT: 藍の表紙帯→刀種の内訳→絞り込み→刀帳の札グリッド→詳細の巻物ダイアログ */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0f1522);--paper:light-dark(#ffffff,#172034);--ink:light-dark(#1b1a17,#ece8de);--sub:light-dark(#5d5a52,#a9a598);--ai:#1c2f4f;--ai2:light-dark(#2c4a78,#9db6de);--shu:light-dark(#c8372d,#ea6a5c);--line:light-dark(#ddd7c9,#2b3650);--gold:light-dark(#a87d1e,#d9b25a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mon-mikazuki" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="6"/><path d="M-6 -30 A30 30 0 1 0 22 22 A24 24 0 1 1 -6 -30Z" fill="currentColor"/></symbol>
+<symbol id="mon-tomoe" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><g transform="rotate(0.0)"><path d="M0 -38 A13 13 0 1 1 -2 -12 C-12 -14 -22 -6 -28 6 C-30 -12 -22 -32 0 -38Z"/></g><g transform="rotate(120.0)"><path d="M0 -38 A13 13 0 1 1 -2 -12 C-12 -14 -22 -6 -28 6 C-30 -12 -22 -32 0 -38Z"/></g><g transform="rotate(240.0)"><path d="M0 -38 A13 13 0 1 1 -2 -12 C-12 -14 -22 -6 -28 6 C-30 -12 -22 -32 0 -38Z"/></g></g></symbol>
+<symbol id="mon-nami" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="5"/><g fill="none" stroke="currentColor" stroke-width="5"><path d="M-36 20 A36 36 0 0 1 36 20"/><path d="M-24 20 A24 24 0 0 1 24 20"/><path d="M-12 20 A12 12 0 0 1 12 20"/></g></symbol>
+<symbol id="mon-fuji" viewBox="-50 -50 100 100"><g fill="currentColor"><circle cx="-5.6" cy="-39.5" r="7.0"/><circle cx="-17.9" cy="-33.8" r="6.5"/><circle cx="-27.1" cy="-23.1" r="6.0"/><circle cx="-31.7" cy="-9.0" r="5.5"/><circle cx="-30.8" cy="5.9" r="5.0"/><circle cx="-24.5" cy="19.1" r="4.5"/><circle cx="-14.0" cy="28.4" r="4.0"/><circle cx="5.6" cy="-39.5" r="7.0"/><circle cx="17.9" cy="-33.8" r="6.5"/><circle cx="27.1" cy="-23.1" r="6.0"/><circle cx="31.7" cy="-9.0" r="5.5"/><circle cx="30.8" cy="5.9" r="5.0"/><circle cx="24.5" cy="19.1" r="4.5"/><circle cx="14.0" cy="28.4" r="4.0"/></g><path d="M-30 -40 Q0 -50 30 -40" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+<symbol id="mon-ume" viewBox="-50 -50 100 100"><g fill="currentColor"><g transform="rotate(0.0)"><circle cx="0" cy="-26" r="15"/></g><g transform="rotate(72.0)"><circle cx="0" cy="-26" r="15"/></g><g transform="rotate(144.0)"><circle cx="0" cy="-26" r="15"/></g><g transform="rotate(216.0)"><circle cx="0" cy="-26" r="15"/></g><g transform="rotate(288.0)"><circle cx="0" cy="-26" r="15"/></g><circle r="9"/></g></symbol>
+<symbol id="mon-wachigai" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="6"><circle cx="-14" r="26"/><circle cx="14" r="26"/></g></symbol>
+<symbol id="mon-bishi" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M0 -44 L18 -22 L0 0 L-18 -22Z"/><path d="M0 44 L18 22 L0 0 L-18 22Z"/><path d="M-44 0 L-22 -18 L0 0 L-22 18Z"/><path d="M44 0 L22 -18 L0 0 L22 18Z"/></g></symbol>
+<symbol id="mon-kikko" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="6"><path d="M0.0 -42.0 L36.4 -21.0 L36.4 21.0 L0.0 42.0 L-36.4 21.0 L-36.4 -21.0Z"/><path d="M0.0 -26.0 L22.5 -13.0 L22.5 13.0 L0.0 26.0 L-22.5 13.0 L-22.5 -13.0Z"/></g></symbol>
+<symbol id="mon-ho" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="5"/><path d="M-4 -32 V26 M-4 -30 C20 -20 26 4 20 22 H-4Z" fill="currentColor" stroke="currentColor" stroke-width="4"/><path d="M-24 28 H22 L14 36 H-18Z" fill="currentColor"/></symbol>
+<symbol id="mon-kikyo" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5"><g transform="rotate(0.0)"><path d="M0 -4 C-16 -16 -16 -32 -10 -44 L0 -36 L10 -44 C16 -32 16 -16 0 -4Z"/></g><g transform="rotate(72.0)"><path d="M0 -4 C-16 -16 -16 -32 -10 -44 L0 -36 L10 -44 C16 -32 16 -16 0 -4Z"/></g><g transform="rotate(144.0)"><path d="M0 -4 C-16 -16 -16 -32 -10 -44 L0 -36 L10 -44 C16 -32 16 -16 0 -4Z"/></g><g transform="rotate(216.0)"><path d="M0 -4 C-16 -16 -16 -32 -10 -44 L0 -36 L10 -44 C16 -32 16 -16 0 -4Z"/></g><g transform="rotate(288.0)"><path d="M0 -4 C-16 -16 -16 -32 -10 -44 L0 -36 L10 -44 C16 -32 16 -16 0 -4Z"/></g></g><circle r="5" fill="currentColor"/></symbol>
+<symbol id="mon-yuki" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><g transform="rotate(0.0)"><path d="M0 0 V-42 M0 -26 L-9 -35 M0 -26 L9 -35 M0 -14 L-7 -21 M0 -14 L7 -21"/></g><g transform="rotate(60.0)"><path d="M0 0 V-42 M0 -26 L-9 -35 M0 -26 L9 -35 M0 -14 L-7 -21 M0 -14 L7 -21"/></g><g transform="rotate(120.0)"><path d="M0 0 V-42 M0 -26 L-9 -35 M0 -26 L9 -35 M0 -14 L-7 -21 M0 -14 L7 -21"/></g><g transform="rotate(180.0)"><path d="M0 0 V-42 M0 -26 L-9 -35 M0 -26 L9 -35 M0 -14 L-7 -21 M0 -14 L7 -21"/></g><g transform="rotate(240.0)"><path d="M0 0 V-42 M0 -26 L-9 -35 M0 -26 L9 -35 M0 -14 L-7 -21 M0 -14 L7 -21"/></g><g transform="rotate(300.0)"><path d="M0 0 V-42 M0 -26 L-9 -35 M0 -26 L9 -35 M0 -14 L-7 -21 M0 -14 L7 -21"/></g></g></symbol>
+<symbol id="mon-ryusui" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="5"/><g fill="none" stroke="currentColor" stroke-width="5"><path d="M-36 -14 q9 -10 18 0 t18 0 t18 0 t18 0"/><path d="M-38 2 q9 -10 19 0 t19 0 t19 0 t19 0"/><path d="M-34 18 q8 -10 17 0 t17 0 t17 0 t17 0"/></g></symbol>
+<symbol id="mon-hiki" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><rect x="-34" y="-24" width="68" height="10"/><rect x="-38" y="-5" width="76" height="10"/><rect x="-34" y="14" width="68" height="10"/></g></symbol>
+<symbol id="mon-hoju" viewBox="-50 -50 100 100"><path d="M0 -44 C6 -30 30 -18 30 8 A30 30 0 0 1 -30 8 C-30 -14 -10 -18 0 -44Z" fill="none" stroke="currentColor" stroke-width="6"/><path d="M-20 10 C-8 14 2 4 0 -10" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+<symbol id="mon-mizu" viewBox="-50 -50 100 100"><g fill="currentColor"><g transform="rotate(0.0)"><path d="M0 -44 C6 -34 14 -26 14 -18 A14 14 0 0 1 -14 -18 C-14 -26 -6 -34 0 -44Z"/></g><g transform="rotate(120.0)"><path d="M0 -44 C6 -34 14 -26 14 -18 A14 14 0 0 1 -14 -18 C-14 -26 -6 -34 0 -44Z"/></g><g transform="rotate(240.0)"><path d="M0 -44 C6 -34 14 -26 14 -18 A14 14 0 0 1 -14 -18 C-14 -26 -6 -34 0 -44Z"/></g></g></symbol>
+<symbol id="mon-sasa" viewBox="-50 -50 100 100"><g fill="currentColor"><ellipse cx="0" cy="-22" rx="9" ry="22" transform="rotate(-50)"/><ellipse cx="0" cy="-22" rx="9" ry="22" transform="rotate(0)"/><ellipse cx="0" cy="-22" rx="9" ry="22" transform="rotate(50)"/></g><path d="M0 0 V40" stroke="currentColor" stroke-width="5"/></symbol>
+<symbol id="mon-ichi" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="6"/><path d="M-32 2 C-20 -6 10 -8 34 -2 L30 8 C10 4 -16 6 -32 10Z" fill="currentColor"/></symbol>
+<symbol id="mon-ogi" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><path d="M0 30 L-34.6 10 A40 40 0 0 1 34.6 10 Z" stroke-width="5"/><path d="M0 30 L-34.6 10.0"/><path d="M0 30 L-25.7 -0.6"/><path d="M0 30 L-13.7 -7.6"/><path d="M0 30 L0.0 -10.0"/><path d="M0 30 L13.7 -7.6"/><path d="M0 30 L25.7 -0.6"/><path d="M0 30 L34.6 10.0"/></g><circle cy="30" r="5" fill="currentColor"/></symbol>
+<symbol id="mon-sakura" viewBox="-50 -50 100 100"><g fill="currentColor"><g transform="rotate(0.0)"><path d="M0 -6 C-14 -18 -16 -36 -6 -44 L0 -38 L6 -44 C16 -36 14 -18 0 -6Z"/></g><g transform="rotate(72.0)"><path d="M0 -6 C-14 -18 -16 -36 -6 -44 L0 -38 L6 -44 C16 -36 14 -18 0 -6Z"/></g><g transform="rotate(144.0)"><path d="M0 -6 C-14 -18 -16 -36 -6 -44 L0 -38 L6 -44 C16 -36 14 -18 0 -6Z"/></g><g transform="rotate(216.0)"><path d="M0 -6 C-14 -18 -16 -36 -6 -44 L0 -38 L6 -44 C16 -36 14 -18 0 -6Z"/></g><g transform="rotate(288.0)"><path d="M0 -6 C-14 -18 -16 -36 -6 -44 L0 -38 L6 -44 C16 -36 14 -18 0 -6Z"/></g></g><circle r="6" fill="currentColor"/></symbol>
+<symbol id="mon-kumo" viewBox="-50 -50 100 100"><g fill="currentColor"><circle cx="-18" cy="6" r="16"/><circle cx="2" cy="-8" r="20"/><circle cx="22" cy="6" r="15"/><rect x="-34" y="6" width="71" height="16" rx="8"/></g></symbol>
+<symbol id="mon-kuyo" viewBox="-50 -50 100 100"><g fill="currentColor"><circle r="13"/><g transform="rotate(0.0)"><circle cx="0" cy="-34" r="10"/></g><g transform="rotate(45.0)"><circle cx="0" cy="-34" r="10"/></g><g transform="rotate(90.0)"><circle cx="0" cy="-34" r="10"/></g><g transform="rotate(135.0)"><circle cx="0" cy="-34" r="10"/></g><g transform="rotate(180.0)"><circle cx="0" cy="-34" r="10"/></g><g transform="rotate(225.0)"><circle cx="0" cy="-34" r="10"/></g><g transform="rotate(270.0)"><circle cx="0" cy="-34" r="10"/></g><g transform="rotate(315.0)"><circle cx="0" cy="-34" r="10"/></g></g></symbol>
+<symbol id="mon-x-inazuma" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="5"/><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 -36 L-12 -4 L6 -4 L-10 34"/></g></symbol>
+<symbol id="mon-x-tsubaki" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(0.0)"><circle cx="0" cy="-22" r="17"/></g><g transform="rotate(72.0)"><circle cx="0" cy="-22" r="17"/></g><g transform="rotate(144.0)"><circle cx="0" cy="-22" r="17"/></g><g transform="rotate(216.0)"><circle cx="0" cy="-22" r="17"/></g><g transform="rotate(288.0)"><circle cx="0" cy="-22" r="17"/></g></g><g fill="currentColor"><circle r="8"/></g></symbol>
+<symbol id="mon-x-kiku" viewBox="-50 -50 100 100"><g fill="currentColor"><g transform="rotate(0.0)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(22.5)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(45.0)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(67.5)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(90.0)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(112.5)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(135.0)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(157.5)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(180.0)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(202.5)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(225.0)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(247.5)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(270.0)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(292.5)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(315.0)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g><g transform="rotate(337.5)"><ellipse cx="0" cy="-26" rx="5" ry="17"/></g></g><g fill="currentColor"><circle r="10"/></g></symbol>
+<symbol id="mon-x-darin" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle r="26"/><circle r="8"/><g transform="rotate(0.0)"><path d="M0 -8 V-40"/></g><g transform="rotate(45.0)"><path d="M0 -8 V-40"/></g><g transform="rotate(90.0)"><path d="M0 -8 V-40"/></g><g transform="rotate(135.0)"><path d="M0 -8 V-40"/></g><g transform="rotate(180.0)"><path d="M0 -8 V-40"/></g><g transform="rotate(225.0)"><path d="M0 -8 V-40"/></g><g transform="rotate(270.0)"><path d="M0 -8 V-40"/></g><g transform="rotate(315.0)"><path d="M0 -8 V-40"/></g></g><g fill="currentColor"><g transform="rotate(0.0)"><circle cx="0" cy="-42" r="5"/></g><g transform="rotate(45.0)"><circle cx="0" cy="-42" r="5"/></g><g transform="rotate(90.0)"><circle cx="0" cy="-42" r="5"/></g><g transform="rotate(135.0)"><circle cx="0" cy="-42" r="5"/></g><g transform="rotate(180.0)"><circle cx="0" cy="-42" r="5"/></g><g transform="rotate(225.0)"><circle cx="0" cy="-42" r="5"/></g><g transform="rotate(270.0)"><circle cx="0" cy="-42" r="5"/></g><g transform="rotate(315.0)"><circle cx="0" cy="-42" r="5"/></g></g></symbol>
+<symbol id="mon-x-cho" viewBox="-50 -50 100 100"><g fill="currentColor"><ellipse cx="-18" cy="-14" rx="20" ry="14" transform="rotate(-30 -18 -14)"/><ellipse cx="18" cy="-14" rx="20" ry="14" transform="rotate(30 18 -14)"/><ellipse cx="-14" cy="16" rx="12" ry="10" transform="rotate(30 -14 16)"/><ellipse cx="14" cy="16" rx="12" ry="10" transform="rotate(-30 14 16)"/></g><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -20 V30 M0 -20 L-8 -38 M0 -20 L8 -38"/></g></symbol>
+<symbol id="mon-x-kumo_su" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(22.5)"><path d="M0 0 V-44"/></g><g transform="rotate(67.5)"><path d="M0 0 V-44"/></g><g transform="rotate(112.5)"><path d="M0 0 V-44"/></g><g transform="rotate(157.5)"><path d="M0 0 V-44"/></g><g transform="rotate(202.5)"><path d="M0 0 V-44"/></g><g transform="rotate(247.5)"><path d="M0 0 V-44"/></g><g transform="rotate(292.5)"><path d="M0 0 V-44"/></g><g transform="rotate(337.5)"><path d="M0 0 V-44"/></g><path d="M0.0 -14.0 L9.9 -9.9 L14.0 -0.0 L9.9 9.9 L0.0 14.0 L-9.9 9.9 L-14.0 0.0 L-9.9 -9.9Z"/><path d="M0.0 -28.0 L19.8 -19.8 L28.0 -0.0 L19.8 19.8 L0.0 28.0 L-19.8 19.8 L-28.0 0.0 L-19.8 -19.8Z"/><path d="M0.0 -42.0 L29.7 -29.7 L42.0 -0.0 L29.7 29.7 L0.0 42.0 L-29.7 29.7 L-42.0 0.0 L-29.7 -29.7Z"/></g></symbol>
+<symbol id="mon-x-naname" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><path d="M-30 22 L22 -30 L30 -22 L-22 30Z"/></g></symbol>
+<symbol id="mon-x-honoo" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M0 -44 C12 -24 30 -16 26 8 C24 26 12 40 0 40 C-12 40 -26 28 -26 10 C-26 -6 -14 -12 -12 -26 C-4 -16 -2 -10 2 -6 C6 -18 2 -30 0 -44Z"/></g></symbol>
+<symbol id="mon-x-botan" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(0.0)"><circle cx="0" cy="-26" r="16"/></g><g transform="rotate(60.0)"><circle cx="0" cy="-26" r="16"/></g><g transform="rotate(120.0)"><circle cx="0" cy="-26" r="16"/></g><g transform="rotate(180.0)"><circle cx="0" cy="-26" r="16"/></g><g transform="rotate(240.0)"><circle cx="0" cy="-26" r="16"/></g><g transform="rotate(300.0)"><circle cx="0" cy="-26" r="16"/></g><g transform="rotate(30.0)"><circle cx="0" cy="-12" r="10"/></g><g transform="rotate(90.0)"><circle cx="0" cy="-12" r="10"/></g><g transform="rotate(150.0)"><circle cx="0" cy="-12" r="10"/></g><g transform="rotate(210.0)"><circle cx="0" cy="-12" r="10"/></g><g transform="rotate(270.0)"><circle cx="0" cy="-12" r="10"/></g><g transform="rotate(330.0)"><circle cx="0" cy="-12" r="10"/></g></g><g fill="currentColor"><circle r="5"/></g></symbol>
+<symbol id="mon-x-karasu" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M-38 12 C-20 -8 4 -14 18 -10 L36 -16 L26 -6 C30 4 22 14 8 16 L-4 30 L-6 18 C-18 20 -30 18 -38 12Z"/></g><circle cx="20" cy="-8" r="2.5" fill="var(--paper)"/></symbol>
+<symbol id="mon-x-janome" viewBox="-50 -50 100 100"><circle r="34" fill="none" stroke="currentColor" stroke-width="14"/></symbol>
+<symbol id="mon-x-igeta" viewBox="-50 -50 100 100"><g fill="currentColor"><rect x="-30" y="-16" width="60" height="9"/><rect x="-30" y="8" width="60" height="9"/><rect x="-16" y="-30" width="9" height="60"/><rect x="8" y="-30" width="9" height="60"/></g></symbol>
+<symbol id="mon-x-torii" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M-42 -32 Q0 -40 42 -32 L40 -24 Q0 -30 -40 -24Z"/><rect x="-32" y="-14" width="64" height="7"/><rect x="-26" y="-24" width="8" height="62"/><rect x="18" y="-24" width="8" height="62"/></g></symbol>
+<symbol id="mon-x-tokkuri" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -40 H6 V-28 C6 -20 26 -6 26 14 C26 32 14 40 0 40 C-14 40 -26 32 -26 14 C-26 -6 -6 -20 -6 -28Z"/></g><g fill="currentColor"><rect x="-9" y="-44" width="18" height="6" rx="2"/></g></symbol>
+<symbol id="mon-x-sakazuki" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M-40 -14 H40 C38 10 20 20 0 20 C-20 20 -38 10 -40 -14Z"/><rect x="-14" y="24" width="28" height="7" rx="3"/></g></symbol>
+<symbol id="mon-x-kine" viewBox="-50 -50 100 100"><g fill="currentColor"><rect x="-16" y="-44" width="32" height="26" rx="12"/><rect x="-16" y="18" width="32" height="26" rx="12"/><rect x="-6" y="-20" width="12" height="40"/></g></symbol>
+<symbol id="mon-x-tomoe1" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><circle cx="0" cy="-8" r="20"/><path d="M20 -8 C20 16 2 30 -26 32 C-8 22 -4 14 -6 10 Z"/></g></symbol>
+<symbol id="mon-x-kasumi" viewBox="-50 -50 100 100"><g fill="currentColor"><rect x="-40" y="-30" width="54" height="14" rx="7"/><rect x="-18" y="-6" width="58" height="14" rx="7"/><rect x="-36" y="18" width="50" height="14" rx="7"/></g></symbol>
+<symbol id="mon-x-taiyo" viewBox="-50 -50 100 100"><g fill="currentColor"><circle r="18"/><g transform="rotate(0.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(30.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(60.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(90.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(120.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(150.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(180.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(210.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(240.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(270.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(300.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g><g transform="rotate(330.0)"><path d="M-4 -26 L0 -44 L4 -26Z"/></g></g></symbol>
+<symbol id="mon-x-yama" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M-44 30 L-14 -22 L4 8 L18 -14 L44 30Z"/></g><path d="M-20 -12 L-14 -22 L-8 -12 L-11 -8 L-14 -12 L-17 -8Z" fill="var(--paper)"/></symbol>
+<symbol id="mon-x-uzu" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0 C6 -2 6 -10 0 -10 C-10 -10 -12 4 -4 10 C8 18 20 6 18 -6 C16 -22 -2 -28 -16 -20 C-34 -10 -32 16 -16 28 C2 40 30 32 38 10"/></g></symbol>
+<symbol id="mon-x-kyubanshi" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M0 -44 L8 -8 L44 0 L8 8 L0 44 L-8 8 L-44 0 L-8 -8Z"/><path d="M22 -22 L6 0 L-22 22 L-6 0Z" opacity=".55"/><path d="M-22 -22 L0 -6 L22 22 L0 6Z" opacity=".55"/></g></symbol>
+<symbol id="mon-x-ikari" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cy="-32" r="7"/><path d="M0 -25 V36 M-16 -14 H16 M-34 10 C-30 30 -14 38 0 36 C14 38 30 30 34 10"/></g><g fill="currentColor"><path d="M-40 14 L-34 4 L-28 14Z"/><path d="M40 14 L34 4 L28 14Z"/></g></symbol>
+<symbol id="mon-x-daikon" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M-12 -14 C-14 10 -6 30 4 44 C8 28 14 8 12 -14Z"/><path d="M-2 -16 C-18 -30 -26 -40 -22 -44 C-12 -40 -4 -30 -2 -16Z"/><path d="M2 -16 C6 -34 14 -44 20 -42 C20 -32 12 -22 2 -16Z"/><path d="M0 -16 C-2 -30 0 -42 4 -46 C8 -38 6 -26 0 -16Z"/></g></symbol>
+<symbol id="mon-x-hamon" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse rx="42" ry="20"/><ellipse rx="28" ry="12"/><ellipse rx="13" ry="5"/></g></symbol>
+<symbol id="mon-x-asanoha" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -44 L38 -22 L38 22 L0 44 L-38 22 L-38 -22Z"/><path d="M0 -44 V44 M38 -22 L-38 22 M38 22 L-38 -22 M0 0 L19 -11 M0 0 L-19 -11"/></g></symbol>
+<symbol id="mon-x-hana" viewBox="-50 -50 100 100"><g fill="currentColor"><g transform="rotate(0.0)"><path d="M0 -4 C-22 -16 -24 -40 -6 -44 C0 -46 6 -46 10 -42 C24 -36 18 -16 0 -4Z"/></g><g transform="rotate(72.0)"><path d="M0 -4 C-22 -16 -24 -40 -6 -44 C0 -46 6 -46 10 -42 C24 -36 18 -16 0 -4Z"/></g><g transform="rotate(144.0)"><path d="M0 -4 C-22 -16 -24 -40 -6 -44 C0 -46 6 -46 10 -42 C24 -36 18 -16 0 -4Z"/></g><g transform="rotate(216.0)"><path d="M0 -4 C-22 -16 -24 -40 -6 -44 C0 -46 6 -46 10 -42 C24 -36 18 -16 0 -4Z"/></g><g transform="rotate(288.0)"><path d="M0 -4 C-22 -16 -24 -40 -6 -44 C0 -46 6 -46 10 -42 C24 -36 18 -16 0 -4Z"/></g></g><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0 L18 -30"/></g><g fill="currentColor"><circle cx="18" cy="-30" r="4"/></g></symbol>
+<symbol id="mon-x-chidori" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M-38 14 C-26 -18 -2 -20 8 -4 C12 -24 26 -32 38 -22 C30 -20 26 -12 24 -2 C18 18 -6 26 -38 14Z"/></g><circle cx="22" cy="-18" r="3" fill="var(--paper)"/><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 22 L-10 40 M6 22 L8 40"/></g></symbol>
+<symbol id="mon-x-arare" viewBox="-50 -50 100 100"><g fill="currentColor"><circle cx="-30" cy="-20" r="5"/><circle cx="-8" cy="-34" r="4"/><circle cx="18" cy="-26" r="6"/><circle cx="32" cy="-4" r="4"/><circle cx="-22" cy="6" r="6"/><circle cx="4" cy="-6" r="7"/><circle cx="26" cy="20" r="5"/><circle cx="-6" cy="26" r="5"/><circle cx="-32" cy="28" r="3"/><circle cx="12" cy="38" r="3"/><circle cx="-40" cy="-2" r="3"/></g></symbol>
+<symbol id="mon-x-hokuto" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-38 -22 L-24 -26 L-12 -18 L2 -12 L10 8 L34 10 L32 32 L12 28 Z"/></g><g fill="currentColor"><circle cx="-38" cy="-22" r="6"/><circle cx="-24" cy="-26" r="6"/><circle cx="-12" cy="-18" r="6"/><circle cx="2" cy="-12" r="6"/><circle cx="10" cy="8" r="6"/><circle cx="34" cy="10" r="6"/><circle cx="32" cy="32" r="6"/></g></symbol>
+<symbol id="mon-x-sansho" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 44 V-40"/></g><g fill="currentColor"><ellipse cx="-11" cy="-30" rx="10" ry="5" transform="rotate(25 -11 -30)"/><ellipse cx="11" cy="-30" rx="10" ry="5" transform="rotate(-25 11 -30)"/><ellipse cx="-11" cy="-14" rx="10" ry="5" transform="rotate(25 -11 -14)"/><ellipse cx="11" cy="-14" rx="10" ry="5" transform="rotate(-25 11 -14)"/><ellipse cx="-11" cy="2" rx="10" ry="5" transform="rotate(25 -11 2)"/><ellipse cx="11" cy="2" rx="10" ry="5" transform="rotate(-25 11 2)"/><ellipse cx="-11" cy="18" rx="10" ry="5" transform="rotate(25 -11 18)"/><ellipse cx="11" cy="18" rx="10" ry="5" transform="rotate(-25 11 18)"/><ellipse cx="0" cy="-42" rx="5" ry="9"/></g></symbol>
+<symbol id="mon-x-sugi3" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M-26 -14 L-12 20 L-40 20Z"/><path d="M-26 -2 L-9 30 L-43 30Z"/><rect x="-29" y="30" width="6" height="10"/><path d="M0 -26 L14 8 L-14 8Z"/><path d="M0 -14 L17 18 L-17 18Z"/><rect x="-3" y="18" width="6" height="10"/><path d="M26 -14 L40 20 L12 20Z"/><path d="M26 -2 L43 30 L9 30Z"/><rect x="23" y="30" width="6" height="10"/></g></symbol>
+<symbol id="mon-x-hyotan" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -36 C-12 -36 -14 -20 -6 -12 C-26 -6 -30 22 -16 34 C-6 42 6 42 16 34 C30 22 26 -6 6 -12 C14 -20 12 -36 0 -36Z"/></g><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -36 V-46 M0 -42 C8 -48 14 -44 16 -40"/></g><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 -12 H12"/></g></symbol>
+<symbol id="mon-x-mitsuboshi" viewBox="-50 -50 100 100"><g fill="currentColor"><circle cx="-26" cy="-10" r="10"/><circle cx="0" cy="-10" r="10"/><circle cx="26" cy="-10" r="10"/><rect x="-40" y="10" width="80" height="10"/></g></symbol>
+<symbol id="mon-x-kashiwa" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M0 -44 C10 -40 6 -32 14 -30 C24 -30 18 -18 26 -14 C34 -10 24 0 28 6 C32 14 20 18 18 26 C14 36 6 34 0 44 C-6 34 -14 36 -18 26 C-20 18 -32 14 -28 6 C-24 0 -34 -10 -26 -14 C-18 -18 -24 -30 -14 -30 C-6 -32 -10 -40 0 -44Z"/></g><g fill="none" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -36 V40"/></g></symbol>
+<symbol id="mon-x-tsuru" viewBox="-50 -50 100 100"><g fill="currentColor"><path d="M2 -46 C22 -34 26 -8 16 16 C12 26 6 30 2 32 C-14 22 -20 -2 -12 -24 C-8 -34 -4 -42 2 -46Z"/></g><path d="M2 -40 C2 -10 2 20 -2 46" fill="none" stroke="var(--paper)" stroke-width="3"/><path d="M2 32 C1 38 0 42 -2 46" fill="none" stroke="currentColor" stroke-width="4"/><g fill="none" stroke="var(--paper)" stroke-width="2.5"><path d="M2 -20 L14 -30 M2 -6 L18 -14 M2 8 L14 2 M2 -14 L-10 -24 M2 0 L-14 -6"/></g></symbol>
+</defs></svg>
+
+<style>
+.hero{background:var(--ai);color:#f3efe4;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero .sub{text-wrap:balance;font:700 clamp(20px,2.6vw,26px)/1.35 "Shippori Mincho B1",serif;margin-top:10px;color:#f4b6c2}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:.04em}
+.hero .kicker{font-size:15px;opacity:.85;margin-bottom:14px}
+.hero p{max-width:34em;opacity:.92;margin:18px 0 0}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.jump a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:1px solid rgb(255 255 255/.55);border-radius:4px;background:rgb(255 255 255/.08);color:#fff;text-decoration:none;font-weight:700;transition:background .15s}
+.jump a:hover{background:rgb(255 255 255/.18)}
+.jump svg{width:24px;height:24px;color:#f4b6c2}.jump span{color:#f4b6c2;font-size:18px}
+.hero .nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.hero .nums b{display:block;font:800 40px/1 "Shippori Mincho B1",serif;color:#fff}
+.hero .nums span{font-size:14px;opacity:.85}
+.art{position:relative;aspect-ratio:540/620;width:100%;max-width:520px;justify-self:center;border-radius:6px;overflow:hidden;box-shadow:0 14px 36px rgb(0 0 0/.4)}
+.art>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .vt{position:absolute;left:6%;top:3%;writing-mode:vertical-rl;text-orientation:upright;font:800 clamp(36px,9vw,56px)/1.15 "Shippori Mincho B1",serif;letter-spacing:.12em;color:#f3ecd8;text-shadow:0 2px 12px rgb(0 0 0/.45);margin:0}
+.hero .ttl{font:800 clamp(30px,4vw,44px)/1.1 "Shippori Mincho B1",serif;letter-spacing:.06em}
+.art svg{width:100%;height:100%;display:block}
+.petal{animation:fall 9s linear infinite}
+@keyframes fall{from{transform:translate(0,-40px) rotate(0)}to{transform:translate(-60px,460px) rotate(300deg)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1}.hero .ttl{display:none}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">刀剣乱舞 非公式ファンページ</div>
+      <div class="sub">刀帳・育成・編成・記録をひとつに</div>
+      <p>実装済みの刀剣男士を、刀帳番号0番から順に並べました。経験値の計算、育成や編成のガイドもまとめています。札をひらくと、自分で用意した画像や推しメモを残せます。</p>
+      <div class="nums">
+        <div><b id="nTotal">131</b><span>振り実装済み</span></div>
+        <div><b id="nKw">91</b><span>極 実装済み</span></div>
+        <div><b id="nOshi">0</b><span>推し登録</span></div>
+      </div>
+      <nav class="jump" aria-label="ページ内リンク"><a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>アプリをひらく<span>→</span></a><a href="#exp"><svg aria-hidden="true"><use href="#mon-x-kine"/></svg>経験値表・計算<span>→</span></a><a href="#guide"><svg aria-hidden="true"><use href="#mon-x-sugi3"/></svg>育成ガイド<span>→</span></a><a href="#team"><svg aria-hidden="true"><use href="#mon-wachigai"/></svg>編成ガイド<span>→</span></a><a href="#log"><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>手帖（記録）<span>→</span></a></nav>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 540 620" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1430"/><stop offset=".55" stop-color="#232856"/><stop offset="1" stop-color="#2e3367"/></linearGradient>
+          <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2146"/><stop offset="1" stop-color="#0e1228"/></linearGradient>
+          <radialGradient id="mglow"><stop offset="0" stop-color="#fff4d2" stop-opacity=".42"/><stop offset="1" stop-color="#fff4d2" stop-opacity="0"/></radialGradient>
+          <radialGradient id="moon" cx=".45" cy=".42"><stop offset="0" stop-color="#faf2da"/><stop offset="1" stop-color="#eadfb8"/></radialGradient>
+          <path id="pt" d="M0 0c5-7 13-5 13 2 0 7-8 10-13 7-2 2-5 2-5-2 0-3 3-5 5-7z"/>
+          <g id="sk"><path d="M0 -1 C-6 -4 -7 -10 -2.5 -11 L0 -9 L2.5 -11 C7 -10 6 -4 0 -1Z" transform="rotate(0)"/><path d="M0 -1 C-6 -4 -7 -10 -2.5 -11 L0 -9 L2.5 -11 C7 -10 6 -4 0 -1Z" transform="rotate(72)"/><path d="M0 -1 C-6 -4 -7 -10 -2.5 -11 L0 -9 L2.5 -11 C7 -10 6 -4 0 -1Z" transform="rotate(144)"/><path d="M0 -1 C-6 -4 -7 -10 -2.5 -11 L0 -9 L2.5 -11 C7 -10 6 -4 0 -1Z" transform="rotate(216)"/><path d="M0 -1 C-6 -4 -7 -10 -2.5 -11 L0 -9 L2.5 -11 C7 -10 6 -4 0 -1Z" transform="rotate(288)"/><circle r="1.6" fill="#c9506e"/></g>
+        </defs>
+        <rect width="540" height="620" fill="url(#sky)"/>
+        <circle cx="173" cy="219" r="1.4" fill="#fff" opacity="0.65"/><circle cx="495" cy="115" r="1.4" fill="#fff" opacity="0.74"/><circle cx="529" cy="98" r="0.9" fill="#fff" opacity="0.73"/><circle cx="19" cy="194" r="1.4" fill="#fff" opacity="0.34"/><circle cx="242" cy="124" r="0.7" fill="#fff" opacity="0.54"/><circle cx="421" cy="320" r="1.4" fill="#fff" opacity="0.32"/><circle cx="341" cy="281" r="1.4" fill="#fff" opacity="0.68"/><circle cx="382" cy="16" r="0.9" fill="#fff" opacity="0.71"/><circle cx="95" cy="68" r="0.7" fill="#fff" opacity="0.55"/><circle cx="356" cy="210" r="1.4" fill="#fff" opacity="0.38"/><circle cx="43" cy="245" r="0.9" fill="#fff" opacity="0.34"/><circle cx="207" cy="111" r="0.7" fill="#fff" opacity="0.37"/><circle cx="492" cy="291" r="1.4" fill="#fff" opacity="0.41"/><circle cx="154" cy="279" r="1.4" fill="#fff" opacity="0.46"/><circle cx="467" cy="261" r="1.4" fill="#fff" opacity="0.47"/><circle cx="501" cy="202" r="1.1" fill="#fff" opacity="0.31"/><circle cx="100" cy="86" r="1.4" fill="#fff" opacity="0.30"/><circle cx="76" cy="286" r="0.9" fill="#fff" opacity="0.61"/><circle cx="331" cy="289" r="0.7" fill="#fff" opacity="0.40"/><circle cx="179" cy="325" r="1.1" fill="#fff" opacity="0.76"/><circle cx="345" cy="182" r="1.1" fill="#fff" opacity="0.44"/><circle cx="177" cy="38" r="0.9" fill="#fff" opacity="0.73"/><circle cx="388" cy="86" r="0.7" fill="#fff" opacity="0.67"/><circle cx="252" cy="213" r="0.9" fill="#fff" opacity="0.83"/><circle cx="19" cy="182" r="1.4" fill="#fff" opacity="0.58"/><circle cx="258" cy="130" r="0.9" fill="#fff" opacity="0.61"/><circle cx="454" cy="213" r="1.4" fill="#fff" opacity="0.33"/><circle cx="299" cy="31" r="1.1" fill="#fff" opacity="0.66"/><circle cx="40" cy="219" r="0.9" fill="#fff" opacity="0.39"/><circle cx="76" cy="178" r="0.9" fill="#fff" opacity="0.84"/><circle cx="495" cy="30" r="1.1" fill="#fff" opacity="0.38"/><circle cx="495" cy="19" r="0.9" fill="#fff" opacity="0.79"/><circle cx="379" cy="83" r="1.1" fill="#fff" opacity="0.63"/><circle cx="441" cy="253" r="1.4" fill="#fff" opacity="0.47"/><circle cx="287" cy="76" r="0.7" fill="#fff" opacity="0.51"/><circle cx="133" cy="17" r="1.1" fill="#fff" opacity="0.63"/><circle cx="260" cy="304" r="1.4" fill="#fff" opacity="0.44"/><circle cx="420" cy="75" r="0.9" fill="#fff" opacity="0.38"/><circle cx="411" cy="53" r="0.9" fill="#fff" opacity="0.31"/><circle cx="462" cy="77" r="0.7" fill="#fff" opacity="0.78"/><circle cx="293" cy="69" r="1.1" fill="#fff" opacity="0.60"/><circle cx="337" cy="207" r="1.4" fill="#fff" opacity="0.79"/><circle cx="175" cy="97" r="0.9" fill="#fff" opacity="0.77"/><circle cx="211" cy="286" r="0.7" fill="#fff" opacity="0.63"/><circle cx="521" cy="34" r="0.7" fill="#fff" opacity="0.51"/><circle cx="70" cy="208" r="0.9" fill="#fff" opacity="0.77"/><circle cx="243" cy="134" r="1.1" fill="#fff" opacity="0.71"/><circle cx="255" cy="204" r="0.9" fill="#fff" opacity="0.47"/><circle cx="307" cy="262" r="1.4" fill="#fff" opacity="0.82"/><circle cx="105" cy="284" r="0.7" fill="#fff" opacity="0.58"/><circle cx="336" cy="269" r="1.1" fill="#fff" opacity="0.46"/><circle cx="199" cy="37" r="1.1" fill="#fff" opacity="0.84"/><circle cx="368" cy="38" r="1.1" fill="#fff" opacity="0.66"/><circle cx="435" cy="60" r="0.7" fill="#fff" opacity="0.66"/><circle cx="463" cy="263" r="0.7" fill="#fff" opacity="0.67"/>
+        <circle cx="350" cy="140" r="170" fill="url(#mglow)"/>
+        <circle cx="350" cy="140" r="76" fill="url(#moon)"/>
+        <g fill="#d9cc9f" opacity=".55"><circle cx="328" cy="122" r="12"/><circle cx="372" cy="160" r="9"/><circle cx="360" cy="112" r="5"/><circle cx="335" cy="168" r="5"/></g>
+        <path d="M0 412 Q60 398 150 404 V450 H0Z M390 404 Q470 396 540 402 V450 H390Z" fill="#161a36"/>
+        <path d="M150 446 L172 376 H368 L390 446Z" fill="#191d3c"/><path d="M160 392 H380" stroke="#262b52" stroke-width="1.5"/><path d="M163 406 H377" stroke="#262b52" stroke-width="1.5"/><path d="M166 420 H374" stroke="#262b52" stroke-width="1.5"/><path d="M169 434 H371" stroke="#262b52" stroke-width="1.5"/><rect x="182" y="330" width="176" height="46" fill="#1a1e3d"/><path d="M157.0 334 C179.0 330 187.0 318 197.0 312 H343.0 C353.0 318 361.0 330 383.0 334Z" fill="#141834"/><rect x="206" y="276" width="128" height="40" fill="#1a1e3d"/><path d="M177.0 278 C199.0 274 207.0 264 217.0 258 H323.0 C333.0 264 341.0 274 363.0 278Z" fill="#141834"/><rect x="228" y="228" width="84" height="34" fill="#1a1e3d"/><path d="M194.0 230 C216.0 226 224.0 212 234.0 206 H306.0 C316.0 212 324.0 226 346.0 230Z" fill="#141834"/><path d="M236 212 l-4 -12 l8 8Z M304 212 l4 -12 l-8 8Z" fill="#141834"/><path d="M252 206 Q270 186 288 206Z" fill="#141834"/><rect x="198" y="345" width="8" height="11" fill="#e8c77a" opacity="0.95"/><rect x="228" y="345" width="8" height="11" fill="#e8c77a" opacity="0.85"/><rect x="300" y="345" width="8" height="11" fill="#e8c77a" opacity="0.55"/><rect x="330" y="345" width="8" height="11" fill="#e8c77a" opacity="0.55"/><rect x="222" y="290" width="8" height="11" fill="#e8c77a" opacity="0.7"/><rect x="268" y="290" width="8" height="11" fill="#e8c77a" opacity="0.55"/><rect x="310" y="290" width="8" height="11" fill="#e8c77a" opacity="0.95"/><rect x="246" y="240" width="8" height="11" fill="#e8c77a" opacity="0.85"/><rect x="290" y="240" width="8" height="11" fill="#e8c77a" opacity="0.95"/>
+        <rect y="446" width="540" height="174" fill="url(#wat)"/>
+        <path d="M0 446 H540" stroke="#2c3264" stroke-width="2"/>
+        <rect x="290.0" y="468" width="120" height="3" rx="1.5" fill="#d9d2b8" opacity="0.35"/><rect x="305.0" y="536" width="90" height="3" rx="1.5" fill="#d9d2b8" opacity="0.3"/><rect x="315.0" y="556" width="70" height="3" rx="1.5" fill="#d9d2b8" opacity="0.28"/><rect x="322.0" y="584" width="56" height="3" rx="1.5" fill="#d9d2b8" opacity="0.25"/><rect x="330.0" y="606" width="40" height="3" rx="1.5" fill="#d9d2b8" opacity="0.2"/>
+        <g>
+  <path d="M120 462 V582 M270 452 V578 M420 462 V582" stroke="#8c3324" stroke-width="9"/>
+  <polygon points="18,470.4 24,469.1 30,467.8 36,466.5 42,465.3 48,464.1 54,462.9 60,461.8 66,460.6 72,459.6 78,458.5 84,457.5 90,456.5 96,455.6 102,454.6 108,453.8 114,452.9 120,452.1 126,451.3 132,450.5 138,449.8 144,449.1 150,448.5 156,447.8 162,447.2 168,446.7 174,446.1 180,445.6 186,445.2 192,444.7 198,444.3 204,444.0 210,443.6 216,443.3 222,443.0 228,442.8 234,442.6 240,442.4 246,442.3 252,442.1 258,442.1 264,442.0 270,442.0 276,442.0 282,442.1 288,442.1 294,442.3 300,442.4 306,442.6 312,442.8 318,443.0 324,443.3 330,443.6 336,444.0 342,444.3 348,444.7 354,445.2 360,445.6 366,446.1 372,446.7 378,447.2 384,447.8 390,448.5 396,449.1 402,449.8 408,450.5 414,451.3 420,452.1 426,452.9 432,453.8 438,454.6 444,455.6 450,456.5 456,457.5 462,458.5 468,459.6 474,460.6 480,461.8 486,462.9 492,464.1 498,465.3 504,466.5 510,467.8 516,469.1 522,470.4 522,486.4 516,485.1 510,483.8 504,482.5 498,481.3 492,480.1 486,478.9 480,477.8 474,476.6 468,475.6 462,474.5 456,473.5 450,472.5 444,471.6 438,470.6 432,469.8 426,468.9 420,468.1 414,467.3 408,466.5 402,465.8 396,465.1 390,464.5 384,463.8 378,463.2 372,462.7 366,462.1 360,461.6 354,461.2 348,460.7 342,460.3 336,460.0 330,459.6 324,459.3 318,459.0 312,458.8 306,458.6 300,458.4 294,458.3 288,458.1 282,458.1 276,458.0 270,458.0 264,458.0 258,458.1 252,458.1 246,458.3 240,458.4 234,458.6 228,458.8 222,459.0 216,459.3 210,459.6 204,460.0 198,460.3 192,460.7 186,461.2 180,461.6 174,462.1 168,462.7 162,463.2 156,463.8 150,464.5 144,465.1 138,465.8 132,466.5 126,467.3 120,468.1 114,468.9 108,469.8 102,470.6 96,471.6 90,472.5 84,473.5 78,474.5 72,475.6 66,476.6 60,477.8 54,478.9 48,480.1 42,481.3 36,482.5 30,483.8 24,485.1 18,486.4" fill="#b5432f"/>
+  <polyline points="18,470.4 24,469.1 30,467.8 36,466.5 42,465.3 48,464.1 54,462.9 60,461.8 66,460.6 72,459.6 78,458.5 84,457.5 90,456.5 96,455.6 102,454.6 108,453.8 114,452.9 120,452.1 126,451.3 132,450.5 138,449.8 144,449.1 150,448.5 156,447.8 162,447.2 168,446.7 174,446.1 180,445.6 186,445.2 192,444.7 198,444.3 204,444.0 210,443.6 216,443.3 222,443.0 228,442.8 234,442.6 240,442.4 246,442.3 252,442.1 258,442.1 264,442.0 270,442.0 276,442.0 282,442.1 288,442.1 294,442.3 300,442.4 306,442.6 312,442.8 318,443.0 324,443.3 330,443.6 336,444.0 342,444.3 348,444.7 354,445.2 360,445.6 366,446.1 372,446.7 378,447.2 384,447.8 390,448.5 396,449.1 402,449.8 408,450.5 414,451.3 420,452.1 426,452.9 432,453.8 438,454.6 444,455.6 450,456.5 456,457.5 462,458.5 468,459.6 474,460.6 480,461.8 486,462.9 492,464.1 498,465.3 504,466.5 510,467.8 516,469.1 522,470.4" fill="none" stroke="#d2604a" stroke-width="2"/>
+  <polyline points="28,442.2 34,441.0 40,439.7 46,438.5 52,437.3 58,436.1 64,435.0 70,433.9 76,432.9 82,431.8 88,430.8 94,429.9 100,428.9 106,428.0 112,427.2 118,426.4 124,425.5 130,424.8 136,424.0 142,423.3 148,422.7 154,422.0 160,421.4 166,420.8 172,420.3 178,419.8 184,419.3 190,418.9 196,418.5 202,418.1 208,417.7 214,417.4 220,417.1 226,416.9 232,416.6 238,416.5 244,416.3 250,416.2 256,416.1 262,416.0 268,416.0 274,416.0 280,416.0 286,416.1 292,416.2 298,416.4 304,416.5 310,416.7 316,416.9 322,417.2 328,417.5 334,417.8 340,418.2 346,418.6 352,419.0 358,419.5 364,420.0 370,420.5 376,421.0 382,421.6 388,422.2 394,422.9 400,423.6 406,424.3 412,425.0 418,425.8 424,426.6 430,427.5 436,428.3 442,429.3 448,430.2 454,431.2 460,432.2 466,433.2 472,434.3 478,435.4 484,436.5 490,437.7 496,438.9 502,440.1 508,441.4" fill="none" stroke="#c4513a" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="28,454.2 34,453.0 40,451.7 46,450.5 52,449.3 58,448.1 64,447.0 70,445.9 76,444.9 82,443.8 88,442.8 94,441.9 100,440.9 106,440.0 112,439.2 118,438.4 124,437.5 130,436.8 136,436.0 142,435.3 148,434.7 154,434.0 160,433.4 166,432.8 172,432.3 178,431.8 184,431.3 190,430.9 196,430.5 202,430.1 208,429.7 214,429.4 220,429.1 226,428.9 232,428.6 238,428.5 244,428.3 250,428.2 256,428.1 262,428.0 268,428.0 274,428.0 280,428.0 286,428.1 292,428.2 298,428.4 304,428.5 310,428.7 316,428.9 322,429.2 328,429.5 334,429.8 340,430.2 346,430.6 352,431.0 358,431.5 364,432.0 370,432.5 376,433.0 382,433.6 388,434.2 394,434.9 400,435.6 406,436.3 412,437.0 418,437.8 424,438.6 430,439.5 436,440.3 442,441.3 448,442.2 454,443.2 460,444.2 466,445.2 472,446.3 478,447.4 484,448.5 490,449.7 496,450.9 502,452.1 508,453.4" fill="none" stroke="#a9412e" stroke-width="2"/>
+  <path d="M40 437.7 V465.7" stroke="#c4513a" stroke-width="4"/><path d="M90 428.5 V456.5" stroke="#c4513a" stroke-width="4"/><path d="M140 421.6 V449.6" stroke="#c4513a" stroke-width="4"/><path d="M195 416.5 V444.5" stroke="#c4513a" stroke-width="4"/><path d="M250 414.2 V442.2" stroke="#c4513a" stroke-width="4"/><path d="M305 414.5 V442.5" stroke="#c4513a" stroke-width="4"/><path d="M360 417.6 V445.6" stroke="#c4513a" stroke-width="4"/><path d="M415 423.4 V451.4" stroke="#c4513a" stroke-width="4"/><path d="M470 431.9 V459.9" stroke="#c4513a" stroke-width="4"/><path d="M510 439.8 V467.8" stroke="#c4513a" stroke-width="4"/>
+  <circle cx="28" cy="437.2" r="4" fill="#d9b24c"/><circle cx="270" cy="411.0" r="4" fill="#d9b24c"/><circle cx="512" cy="437.2" r="4" fill="#d9b24c"/>
+  <polygon points="40,558.3 50,560.3 60,562.2 70,564.1 80,565.8 90,567.5 100,569.1 110,570.5 120,571.9 130,573.2 140,574.4 150,575.5 160,576.6 170,577.5 180,578.4 190,579.1 200,579.8 210,580.4 220,580.9 230,581.3 240,581.6 250,581.8 260,582.0 270,582.0 280,582.0 290,581.8 300,581.6 310,581.3 320,580.9 330,580.4 340,579.8 350,579.1 360,578.4 370,577.5 380,576.6 390,575.5 400,574.4 410,573.2 420,571.9 430,570.5 440,569.1 450,567.5 460,565.8 470,564.1 480,562.2 490,560.3 500,558.3 500,560 40,560" fill="#b5432f" opacity=".12"/>
+</g>
+        <path d="M545 4 C500 14 470 30 440 40 C415 48 395 58 378 66 M470 30 C480 60 486 90 478 120 M440 40 C445 70 455 95 470 130" stroke="#3a2530" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <g><use href="#sk" transform="translate(532 14) rotate(51) scale(1.51)" fill="#f7c9d4"/><use href="#sk" transform="translate(503 20) rotate(31) scale(1.47)" fill="#fbdbe3"/><use href="#sk" transform="translate(480 37) rotate(58) scale(1.59)" fill="#f3b3c4"/><use href="#sk" transform="translate(451 39) rotate(10) scale(1.39)" fill="#f7c9d4"/><use href="#sk" transform="translate(428 50) rotate(27) scale(1.59)" fill="#eea6bb"/><use href="#sk" transform="translate(405 62) rotate(33) scale(1.57)" fill="#f3b3c4"/><use href="#sk" transform="translate(382 70) rotate(48) scale(1.42)" fill="#f7c9d4"/><use href="#sk" transform="translate(395 102) rotate(18) scale(1.65)" fill="#f7c9d4"/><use href="#sk" transform="translate(410 79) rotate(48) scale(1.42)" fill="#eea6bb"/><use href="#sk" transform="translate(496 114) rotate(55) scale(1.37)" fill="#f3b3c4"/><use href="#sk" transform="translate(513 117) rotate(24) scale(1.53)" fill="#fbdbe3"/><use href="#sk" transform="translate(477 124) rotate(19) scale(1.51)" fill="#f3b3c4"/><use href="#sk" transform="translate(464 158) rotate(20) scale(1.59)" fill="#eea6bb"/><use href="#sk" transform="translate(500 95) rotate(35) scale(1.55)" fill="#f3b3c4"/><use href="#sk" transform="translate(446 63) rotate(27) scale(1.34)" fill="#f7c9d4"/><use href="#sk" transform="translate(519 41) rotate(47) scale(1.65)" fill="#f7c9d4"/></g>
+        <path d="M-6 560 C40 548 90 540 150 522" stroke="#3a2530" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <g><use href="#sk" transform="translate(18 552) rotate(5) scale(1.33)" fill="#eea6bb"/><use href="#sk" transform="translate(48 545) rotate(57) scale(1.54)" fill="#f3b3c4"/><use href="#sk" transform="translate(80 544) rotate(69) scale(1.70)" fill="#f3b3c4"/><use href="#sk" transform="translate(112 534) rotate(39) scale(1.34)" fill="#f3b3c4"/><use href="#sk" transform="translate(140 524) rotate(0) scale(1.48)" fill="#fbdbe3"/><use href="#sk" transform="translate(60 560) rotate(55) scale(1.37)" fill="#f7c9d4"/><use href="#sk" transform="translate(96 552) rotate(53) scale(1.42)" fill="#eea6bb"/><use href="#sk" transform="translate(30 568) rotate(31) scale(1.65)" fill="#f3b3c4"/></g>
+        <g fill="#f6c6d1"><use href="#pt" class="petal" x="354" y="109" style="animation-delay:-9.3s;animation-duration:12.4s"/><use href="#pt" class="petal" x="69" y="109" style="animation-delay:-0.7s;animation-duration:10.2s"/><use href="#pt" class="petal" x="486" y="8" style="animation-delay:-1.5s;animation-duration:10.5s"/><use href="#pt" class="petal" x="329" y="115" style="animation-delay:-5.4s;animation-duration:10.5s"/><use href="#pt" class="petal" x="407" y="46" style="animation-delay:-1.5s;animation-duration:8.8s"/><use href="#pt" class="petal" x="207" y="36" style="animation-delay:-6.4s;animation-duration:8.0s"/><use href="#pt" class="petal" x="473" y="-22" style="animation-delay:-6.7s;animation-duration:8.9s"/><use href="#pt" class="petal" x="110" y="8" style="animation-delay:-3.6s;animation-duration:9.8s"/><use href="#pt" class="petal" x="142" y="-31" style="animation-delay:-5.9s;animation-duration:9.4s"/><use href="#pt" class="petal" x="464" y="62" style="animation-delay:-1.6s;animation-duration:8.5s"/><use href="#pt" class="petal" x="243" y="97" style="animation-delay:-2.5s;animation-duration:9.0s"/><use href="#pt" class="petal" x="159" y="94" style="animation-delay:-4.2s;animation-duration:9.6s"/><use href="#pt" class="petal" x="172" y="14" style="animation-delay:-5.0s;animation-duration:11.6s"/><use href="#pt" class="petal" x="370" y="96" style="animation-delay:-6.3s;animation-duration:11.2s"/></g>
+      </svg>
+      <h1 class="vt">本丸手帖</h1>
+    </div>
+  </div>
+</header>
+
+<style>
+.play{padding-bottom:0}
+.play .frame>h2{font-size:clamp(24px,3vw,32px)}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pl a{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.pl a:hover{border-color:var(--shu);transform:translateY(-2px)}
+.pl a.rec{border:2px solid var(--shu);background:color-mix(in srgb,var(--shu) 7%,var(--paper))}
+.pl svg{width:36px;height:36px;flex:none;color:var(--ai2)}
+.pl b{display:block;font-size:17px}.pl small{display:block;font-size:13px;color:var(--sub)}
+.pl em{font-style:normal;font-size:12px;color:#fff;background:var(--shu);padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:2px}
+.play .hint{font-size:14px;color:var(--sub);margin:14px 0 0}
+</style>
+<section class="band play" id="play"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>刀剣乱舞をひらく</h2>
+  <div class="pl">
+    <a href="https://apps.apple.com/jp/app/id1044505314" data-os="ios" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></svg><span><b>iPhone・iPad</b><small>App Storeでひらく</small></span></a>
+    <a href="https://play.google.com/store/apps/details?id=com.dmm.games.touken" data-os="android" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 19h6" stroke="currentColor" stroke-width="2"/></svg><span><b>Android</b><small>Google Playでひらく</small></span></a>
+    <a href="https://games.dmm.com/detail/tohken/" data-os="pc" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2"/></svg><span><b>パソコン</b><small>DMM GAMES（ブラウザ版）</small></span></a>
+    <a href="https://www.toukenranbu.jp/" rel="noopener"><svg aria-hidden="true"><use href="#mon-x-torii"/></svg><span><b>公式サイト</b><small>お知らせ・最新情報</small></span></a>
+  </div>
+  <p class="hint">アプリをインストール済みなら、ストアのページに出る「開く」から起動できます。あなたの端末に合うボタンには「おすすめ」の印がつきます。</p>
+</div></section>
+
+<style>
+.kinds{background:var(--paper);border-bottom:1px solid var(--line)}
+.kinds h2{font-size:26px;margin-bottom:16px}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 36px}
+.bar{display:grid;grid-template-columns:4em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;min-height:44px}
+.bar i{display:block;height:12px;background:var(--ai2);border-radius:2px}
+.bar.on i{background:var(--shu)}
+.mnote{font-size:14px;color:var(--sub);margin:-6px 0 14px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.lg{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;text-align:left;font-size:15px}
+.lg svg{width:34px;height:34px;flex:none;color:var(--ai2)}.lg small{display:block;font-size:13px;color:var(--sub)}
+.lg[aria-pressed=true]{border-color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section class="band kinds"><div class="wrap">
+  <h2>刀種の内訳</h2>
+  <div class="bars" id="bars"></div>
+  <h2 style="margin-top:34px">刀派の紋</h2>
+  <p class="mnote">札の透かし紋は、伝統柄をもとにしたこのページだけのオリジナルです（公式の刀紋ではありません）。押すとその刀派だけを表示します。</p>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;padding:14px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgb(20 30 50/.06)}
+.tools .lbl{flex:1 0 100%;font:700 15px "Shippori Mincho B1",serif;color:var(--ai2);display:flex;align-items:center;gap:8px}
+.tools .lbl::before{content:"";width:18px;height:2px;background:var(--shu)}
+.tools input,.tools select{height:44px;border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:0 12px;font-size:16px}
+.tools input[type=search]{flex:1 1 220px}.chk{flex:none;white-space:nowrap}
+@media(max-width:600px){.tools{position:static}.tools select{flex:1 1 calc(50% - 5px);min-width:0}.tools input[type=search]{flex:1 1 100%}}
+.chk{display:flex;align-items:center;gap:6px;height:44px;padding:0 6px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--shu)}
+.clr{min-height:44px;padding:0 14px;border:1px solid var(--shu);border-radius:6px;background:none;color:var(--shu);cursor:pointer}
+.count{margin-left:auto;color:var(--sub);font-size:14px}
+</style>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.card{position:relative;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:16px 16px 14px 22px;cursor:pointer;min-height:132px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
+.card::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;border-left:1px dashed var(--line)}
+.card .mon{position:absolute;right:-14px;bottom:-14px;width:96px;height:96px;color:var(--ai2);opacity:.1;pointer-events:none}
+.card{overflow:hidden}.card>*:not(.mon):not(.heart){position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(0 0 0/.12)}
+.card .no{font:600 14px "Shippori Mincho B1",serif;color:var(--sub);font-variant-numeric:tabular-nums}
+.card h3{font-size:20px;font-weight:800}
+.card .meta{font-size:14px;color:var(--sub);margin-top:auto}
+.card .lv{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:2px;background:var(--ai);color:#fff;margin-right:6px}
+.tag.k-短刀{background:#5b7a3a}.tag.k-脇差{background:#3d7480}.tag.k-打刀{background:#1c2f4f}.tag.k-太刀{background:#6b3a6e}.tag.k-大太刀{background:#8c3b2c}.tag.k-槍{background:#7a5a1f}.tag.k-薙刀{background:#4b4b7a}.tag.k-剣{background:#2e2e2e}
+.kw{display:inline-block;font:800 13px/1 "Shippori Mincho B1",serif;padding:3px 6px;margin-right:6px;border-radius:2px;background:linear-gradient(135deg,#c79a2e,#f0d27a 50%,#b88a22);color:#3a2a06;vertical-align:1px}
+.heart{position:absolute;right:10px;top:8px;color:var(--shu);font-size:18px}
+.empty{padding:48px 0;text-align:center;color:var(--sub)}
+.note{font-size:13px;color:var(--sub);margin:0 0 16px}
+</style>
+<main class="band guide" id="toucho"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-ichi"/></svg>刀帳</h2>
+<div class="tools">
+  <div class="lbl">名前・ゆかりで探す</div>
+  <input id="q" type="search" placeholder="名前・ゆかりで探す（例：藤四郎、伊達）" aria-label="名前で検索">
+  <select id="kind" aria-label="刀種"><option value="">刀種すべて</option></select>
+  <select id="school" aria-label="刀派"><option value="">刀派すべて</option></select>
+  <select id="kiw" aria-label="極"><option value="">極すべて</option><option value="y">極あり</option><option value="n">極まだ</option></select>
+  <select id="yuk" aria-label="ゆかり"><option value="">ゆかりすべて</option></select>
+  <select id="sort" aria-label="並び順"><option value="no">刀帳番号順</option><option value="name">名前順</option></select>
+  <label class="chk"><input type="checkbox" id="onlyOshi">推しだけ</label>
+  <button class="clr" id="clr" hidden>絞り込みを解除</button><span class="count" id="count"></span>
+</div>
+  <p class="note">番号は無印（通常）の刀帳番号です。<span class="kw">極</span>の印は極が実装済みの男士で、極の番号は札をひらくと見られます（2026年11月24日時点）。髭切・膝丸は特の段階でも番号があるため、それぞれ107番・112番から始まります。</p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>条件に合う刀剣男士がいません。</div>
+</div></main>
+
+<style>
+dialog{border:0;padding:0;width:min(560px,94vw);background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(10 16 30/.6)}
+.dh{background:var(--ai);color:#f3efe4;padding:20px 24px;position:relative}
+.dh{overflow:hidden}.dmon{position:absolute;right:40px;top:-24px;width:150px;height:150px;color:#fff;opacity:.13;pointer-events:none}
+.dh .no{font:600 15px "Shippori Mincho B1",serif;opacity:.85}
+.dh h2{font-size:32px;margin-top:4px}
+.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer}
+.db{padding:20px 24px 24px;display:grid;gap:16px}
+.pic{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:4px;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:14px;overflow:hidden;cursor:pointer;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.facts div{border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.facts dt{font-size:13px;color:var(--sub)}.facts dd{margin:0;font-weight:700}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 12px;font-size:16px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.btn.oshi[aria-pressed=true]{background:var(--shu);border-color:var(--shu);color:#fff}
+.saved{font-size:13px;color:var(--sub);align-self:center}
+.dnote{margin:-6px 0 0;font-size:13px;color:var(--sub)}
+.calc{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:12px}
+.calc label{font-size:14px;color:var(--sub)}
+.calc select,.calc input{width:7em!important;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px;width:100%}
+.res{flex:1 0 100%;font-size:14px;line-height:1.6}.res b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:480px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<dialog id="dlg" aria-labelledby="dName">
+  <div class="dh"><svg class="dmon" aria-hidden="true"><use id="dMon" href="#mon-太刀"/></svg><div class="no" id="dNo"></div><h2 id="dName"></h2><button class="x" id="dClose" aria-label="閉じる">×</button></div>
+  <div class="db">
+    <label class="pic" id="pic"><span id="picTxt">ここをタップして<br>好きな画像を入れる<br>（自分の端末の画像）</span><input type="file" id="file" accept="image/*" hidden></label>
+    <dl class="facts"><div><dt>刀種</dt><dd id="dKind"></dd></div><div><dt>刀派</dt><dd id="dSchool"></dd></div><div><dt>特になるLv</dt><dd id="dT"></dd></div><div><dt>修行に出せるLv</dt><dd id="dK"></dd></div><div><dt>極の刀帳番号</dt><dd id="dKN"></dd></div><div><dt>Lv1→特の経験値</dt><dd id="dTE"></dd></div></dl>
+    <p class="dnote" id="dNote"></p>
+    <div id="dYk"></div>
+    <div class="calc"><label for="dState">状態</label><select id="dState"><option value="t">初・特</option><option value="k">極</option></select><label for="curLv">いまのLv</label><input id="curLv" type="text" pattern="[0-9]*" autocomplete="off" min="1" max="99" placeholder="1" inputmode="numeric"><div class="res" id="dRes"></div><div class="res" id="dRec"></div></div>
+    <div><label for="memo" style="font-size:14px;color:var(--sub)">推しメモ（好きなところ・好きなセリフの感想など）</label><textarea id="memo" placeholder="ここに書いた内容はこのブラウザに保存されます"></textarea></div>
+    <div class="row"><button class="btn oshi" id="oshiBtn" aria-pressed="false">♡ 推しに登録</button><button class="btn" id="clearPic">画像を外す</button><span class="saved" id="saved"></span></div>
+  </div>
+</dialog>
+
+<style>
+.exp{background:var(--paper);border-top:1px solid var(--line)}
+.exp h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.exp .lead{color:var(--sub);max-width:46em;margin:0 0 22px}
+.exp .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.rc{border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:12px}
+.rc .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rc input{height:44px;width:6em;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
+.big{font:800 clamp(28px,3.4vw,40px)/1.1 "Shippori Mincho B1",serif;color:var(--shu);font-variant-numeric:tabular-nums}
+.rc ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--sub)}
+.tbl{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl th{position:sticky;top:0;background:var(--ai);color:#fff;font-weight:700;padding:8px 12px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:6px 12px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.sw{margin:0 0 18px}.sw select{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 12px;font-size:16px;max-width:100%}
+.tbl tr.mk td{background:color-mix(in srgb,var(--shu) 10%,transparent)}
+@media(max-width:800px){.exp .cols{grid-template-columns:1fr}}
+</style>
+<style>
+.frame{position:relative;background:var(--paper);border:1px solid var(--ai2);outline:1px solid var(--line);outline-offset:-8px;padding:clamp(22px,3.5vw,44px);box-shadow:0 8px 28px rgb(20 30 50/.08)}
+.frame::before,.frame::after{content:"";position:absolute;width:26px;height:26px;border:3px solid var(--shu);pointer-events:none}
+.frame::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.frame::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.frame .cn{position:absolute;width:26px;height:26px;border:3px solid var(--shu);pointer-events:none}
+.frame .tr{top:-2px;right:-2px;border-left:0;border-bottom:0}.frame .bl{bottom:-2px;left:-2px;border-right:0;border-top:0}
+.frame>h2{display:flex;align-items:center;gap:14px;padding-bottom:14px;margin-bottom:16px!important;border-bottom:1px solid var(--line)}
+.frame>h2 svg{width:38px;height:38px;flex:none;color:var(--shu)}
+.exp,.guide{background:var(--bg)!important;border-top:0!important}
+.frame .rc,.frame .tbl,.frame .gp table,.frame .tip{background:var(--bg)}
+@media(max-width:600px){.frame{outline-offset:-5px;padding:20px 16px}}
+</style>
+<section class="band exp" id="exp"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-x-kine"/></svg>レベルアップに必要な経験値</h2>
+  <p class="lead">初（通常）と特の経験値は全員共通です。極になると刀種ごとに変わり、Lv100からの「極開花」（Lv101〜199）はまた全員共通になります。表を切り替えて見てください。</p>
+  <div class="sw" role="group" aria-label="表の切り替え"><select id="tblSel" aria-label="どの表を見るか"><option value="E">初・特（全員共通）</option></select></div>
+  <div class="cols">
+    <div class="rc">
+      <div class="in"><label for="fromLv">Lv</label><input id="fromLv" type="text" pattern="[0-9]*" autocomplete="off" min="1" max="99" placeholder="1" inputmode="numeric"><span>から Lv</span><input id="toLv" type="text" pattern="[0-9]*" autocomplete="off" min="1" max="99" placeholder="99" inputmode="numeric" aria-label="目標Lv"><span>まで</span></div>
+      <div><div class="big" id="rangeOut"></div><div id="rangeSub" style="font-size:14px;color:var(--sub)"></div></div>
+      <ul id="tblNotes"></ul>
+    </div>
+    <div class="tbl"><table><thead><tr><th>Lv</th><th>次のLvまで</th><th>このLvまでの累計</th></tr></thead><tbody id="expBody"></tbody></table></div>
+  </div>
+</div></section>
+
+<style>
+.guide{border-top:1px solid var(--line)}
+.guide h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+.guide .lead{color:var(--sub);max-width:46em;margin:0 0 20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--paper);border-radius:22px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ai);border-color:var(--ai);color:#fff}
+.gp{display:grid;gap:12px}.gp[hidden]{display:none}
+.gp table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-size:15px}
+.gp th{background:var(--ai);color:#fff;text-align:left;padding:8px 12px;font-weight:700}
+.gp td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.gp td:first-child{white-space:nowrap;font-weight:700}
+.gp .m{white-space:normal}
+.chip{display:inline-block;margin:2px 0;padding:3px 10px;border:1px solid var(--shu);border-radius:3px;background:color-mix(in srgb,var(--shu) 8%,var(--paper));color:var(--shu);font:700 16px/1.4 "Shippori Mincho B1",serif;white-space:nowrap}
+.ar{font-style:normal;color:var(--sub);margin:0 6px;font-size:15px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}
+.tip{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--shu);padding:12px 14px;font-size:15px}
+.yk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.yg{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.yg h3{font-size:18px;margin-bottom:2px}.yg h3 small{font:13px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:8px}
+.ygo{float:right;min-height:32px;padding:0 10px;border:1px solid var(--shu);border-radius:4px;background:none;color:var(--shu);font:13px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.yg p{margin:0 0 8px;font-size:14px;color:var(--sub)}
+.mem{display:flex;flex-wrap:wrap;gap:6px}
+.mem button{min-height:36px;padding:2px 10px;border:1px solid var(--line);border-radius:18px;background:var(--paper);cursor:pointer;font-size:14px}
+.mem button:hover{border-color:var(--shu);color:var(--shu)}
+.mem button.me{background:var(--ai);border-color:var(--ai);color:#fff}
+.tip b{display:block;font-family:"Shippori Mincho B1",serif;font-size:17px;margin-bottom:2px}
+</style>
+<section class="band guide" id="guide"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-x-sugi3"/></svg>育成ガイド</h2>
+  <p class="lead">おすすめのレベリング場所と、イベントの目安Lvです。攻略サイトでよく挙げられている目安をまとめました。刀装や編成、慣れによって変わるので、あくまで参考にしてください。札をひらくと、その男士のいまのLvに合った場所も表示されます。</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="pT">初・特</button><button role="tab" aria-selected="false" data-p="pK">極</button><button role="tab" aria-selected="false" data-p="pE">イベント</button></div>
+  <div class="gp" id="pT"><table class="stack"><thead><tr><th>Lv</th><th>おすすめ</th><th>メモ</th></tr></thead><tbody>
+    <tr><td>1〜15</td><td class="m"><span class="chip">1-2</span><i class="ar" aria-label="から">→</i><span class="chip">1-3・1-4</span></td><td>はじめはここから。</td></tr>
+    <tr><td>15〜30</td><td class="m"><span class="chip">2-2</span><i class="ar" aria-label="から">→</i><span class="chip">2-3・3-1</span></td><td>2面の終わりから3面の入口へ。</td></tr>
+    <tr><td>30〜40</td><td class="m"><span class="chip">3-2・3-3</span><i class="ar" aria-label="から">→</i><span class="chip">4-1</span></td><td>Lv35前後で4面へ。</td></tr>
+    <tr><td>40〜50</td><td class="m"><span class="chip">4-3・4-4</span></td><td>短刀・脇差は、この先もここで育てると刀装を温存しやすいです。</td></tr>
+    <tr><td>50〜70</td><td class="m"><span class="chip">5-1〜5-3</span></td><td>打刀・太刀・大太刀など向け。短刀は5面だと刀装が消えやすいです。</td></tr>
+    <tr><td>70〜99</td><td class="m"><span class="chip">5-4</span></td><td>打刀・太刀・大太刀・槍・薙刀の定番。道中500・ボス1500。</td></tr>
+    <tr><td>30〜99</td><td class="m"><span class="chip">6-1・6-2</span></td><td>短刀・脇差だけで組む夜戦向けのマップ。</td></tr>
+  </tbody></table></div>
+  <div class="gp" id="pK" hidden><table class="stack"><thead><tr><th>刀種</th><th>極Lv</th><th>おすすめ</th></tr></thead><tbody>
+    <tr><td>極短刀</td><td>1〜20</td><td><span class="chip">5-4</span></td></tr>
+    <tr><td>極短刀</td><td>20〜35</td><td><span class="chip">7-1</span><i class="ar">→</i><span class="chip">7-2</span></td></tr>
+    <tr><td>極短刀</td><td>35〜</td><td><span class="chip">7-4</span>（真ん中ルート）。慣れるまでは6-4・7-2も。Lv60くらいから安定します。</td></tr>
+    <tr><td>極脇差</td><td>1〜45</td><td><span class="chip">5-4</span></td></tr>
+    <tr><td>極脇差</td><td>45〜</td><td><span class="chip">8-1・8-2</span></td></tr>
+    <tr><td>極打刀</td><td>1〜40</td><td><span class="chip">5-4</span>（いちばん安全）</td></tr>
+    <tr><td>極打刀</td><td>40〜</td><td><span class="chip">8-2</span>。特Lv25の打刀はLv60くらいから8-4も。</td></tr>
+    <tr><td>極太刀・極大太刀</td><td>1〜34</td><td><span class="chip">5-4</span></td></tr>
+    <tr><td>極太刀・極大太刀</td><td>34〜60</td><td><span class="chip">8-2</span></td></tr>
+    <tr><td>極太刀・極大太刀</td><td>60〜</td><td><span class="chip">8-4</span>（ボス前に刀装が消えやすいので注意）</td></tr>
+    <tr><td>極槍・極薙刀</td><td>1〜</td><td><span class="chip">5-4</span>（安全）。Lv35からは8-2も候補ですが、まだ倒しきれないことがあります。</td></tr>
+  </tbody></table></div>
+  <div class="gp" id="pE" hidden><table class="stack"><thead><tr><th>イベント</th><th>目安</th></tr></thead><tbody>
+    <tr><td>大阪城</td><td>1〜40階はLv40くらい（錬結を最大にしてあればLv30〜）。41〜50階はLv45〜50（70あると安心）。51階からは極向けで、刀種によって40台〜80。40階までは低Lvの子を育てるのにも向いています。</td></tr>
+    <tr><td>秘宝の里（超難）</td><td>極短刀60〜、極脇差50〜、極打刀50〜、極太刀45〜、極大太刀35〜。極でない太刀・大太刀ならLv90〜。</td></tr>
+    <tr><td>連隊戦・夏（超難）</td><td>極短刀向け。Lv35〜で挑めて、40から安定し、45〜で安心。</td></tr>
+    <tr><td>江戸城潜入調査（超難）</td><td>短刀50、脇差40、打刀40、太刀35、大太刀30、槍40、薙刀50、剣30。極は錬結を最大にしてあれば低Lvでも行けますが、1回で倒しきれないことがあります。</td></tr>
+    <tr><td>戦力拡充計画</td><td>演習によって違います。基本演習はLv15〜20（薙刀は35〜）。市中演習は短刀・脇差・打刀が20くらい、太刀・大太刀・槍・薙刀が30。捜索演習は、極でない子で35〜60、極で15〜40くらい。</td></tr>
+  </tbody></table></div>
+  <div class="tips">
+    <div class="tip"><b>ボス前で撤退</b>通常マップは、ボスを10回倒すと検非違使が出てくるようになります。レベリングはボス手前で戻るのが基本です。</div>
+    <div class="tip"><b>上限Lvに注意</b>マップごとに経験値がもらえる上限Lvがあり、部隊の平均Lvが超えると経験値が入りません。上がってきたら次のマップへ。</div>
+    <div class="tip"><b>遠征でも育つ</b>遠征「奥州合戦」（5面）は1回で7,200の経験値。戦わせたくない子にも。</div>
+    <div class="tip"><b>護衛レベリング</b>育てたい子を部隊長にして、強い5振りに守ってもらうと、格上のマップでも安全に育てられます。</div>
+  </div>
+</div></section>
+
+<section class="band guide" id="team"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-wachigai"/></svg>編成ガイド</h2>
+  <p class="lead">おすすめの編成の考え方、イベントごとの編成と気力の保ち方、男士どうしのゆかりをまとめました。どれも攻略サイトに載っている目安や、ファンのあいだでの呼び名です。</p>
+  <div class="tabs" role="tablist" data-g="t"><button role="tab" aria-selected="true" data-p="tB">基本</button><button role="tab" aria-selected="false" data-p="tE">イベント</button><button role="tab" aria-selected="false" data-p="tC">気力</button><button role="tab" aria-selected="false" data-p="tY">ゆかり</button></div>
+  <div class="gp" id="tB">
+    <table class="stack"><thead><tr><th>戦場</th><th>向いている編成</th></tr></thead><tbody>
+      <tr><td>昼・野戦</td><td>太刀・大太刀・槍・薙刀が力を出しやすい、ふつうの戦場です。打刀・太刀を軸に、大太刀や薙刀で数をまとめて削ります。</td></tr>
+      <tr><td>夜戦</td><td>短刀・脇差が強くなり、太刀・大太刀・薙刀は弱くなります。<span class="chip">短刀・脇差中心</span></td></tr>
+      <tr><td>屋内</td><td>大太刀・薙刀は一体ずつしか攻撃できなくなり、遠戦も起きません。</td></tr>
+      <tr><td>市街</td><td>馬の効果がなくなります。</td></tr>
+    </tbody></table>
+    <div class="tips">
+      <div class="tip"><b>5-4のルート固定</b>短刀・脇差・打刀・太刀の4種を入れると、ボスの1つ手前の分かれ道で、かならずボスへ進めます。</div>
+      <div class="tip"><b>護衛レベリング</b>育てたい子を部隊長にして、強い5振りに守ってもらう編成。部隊長は勝つと気力も上がります。</div>
+      <div class="tip"><b>ゆかりで組む</b>兄弟や元の主が同じ子を組ませると、回想（特別な会話）が見られることがあります。「ゆかり」タブも見てみてください。</div>
+    </div>
+  </div>
+  <div class="gp" id="tE" hidden>
+    <table class="stack"><thead><tr><th>イベント</th><th>編成のポイント</th><th>気力のポイント</th></tr></thead><tbody>
+      <tr><td>連隊戦</td><td>第一〜第四部隊を入れ替えながら戦います。遠征中・手入中・修行中の子がいる部隊、部隊長が重傷の部隊には交代できないので、出陣前に確認を。夏は<span class="chip">千代金丸・北谷菜切・治金丸</span>に特別な効果があります。</td><td>イベントは出陣のたびに気力が大きく減るので、4部隊で順番に回して、疲れた部隊を休ませます。</td></tr>
+      <tr><td>大阪城</td><td>40階までは、強い薙刀1振り＋育てたい子5振りの編成がおすすめ。<span class="chip">博多藤四郎</span>を入れると小判が1.5倍（極なら2倍）。41階からは短刀は連れていかないのが無難です。</td><td>階層が深くなると連戦になるので、桜付けしてから潜ると安定します。</td></tr>
+      <tr><td>秘宝の里</td><td>刀剣破壊・刀装消失はありません。極短刀は遠戦の刀装、ほかの子は金の盾兵が目安。弱い子を部隊長にするのはおすすめしません。</td><td>部隊長は最後の1振りになるまで攻撃されないので、桜付けしたい子を部隊長に。</td></tr>
+      <tr><td>江戸城潜入調査</td><td>刀剣破壊はありません。開催ごとに経験値2倍の対象男士が決まるので、お知らせを見て入れると育成もはかどります。</td><td>行動回数の決まったマップなので、気力の高い部隊で一気に進むのがコツです。</td></tr>
+      <tr><td>戦力拡充計画</td><td>演習ごとに目安Lvが違います（育成ガイドのイベントタブを参照）。</td><td>連続で出るので、部隊長を入れ替えて気力をならします。</td></tr>
+    </tbody></table>
+  </div>
+  <div class="gp" id="tC" hidden>
+    <table class="stack"><thead><tr><th>1戦ごと</th><th>部隊長・誉</th><th>部隊長</th><th>隊員・誉</th><th>隊員</th></tr></thead><tbody>
+      <tr><td>完全勝利S</td><td>+14</td><td>+4</td><td>+11</td><td>+1</td></tr>
+      <tr><td>勝利A</td><td>+13</td><td>+3</td><td>+10</td><td>±0</td></tr>
+      <tr><td>勝利B</td><td>+12</td><td>+2</td><td>+9</td><td>-1</td></tr>
+      <tr><td>勝利C</td><td>+11</td><td>+1</td><td>+8</td><td>-2</td></tr>
+      <tr><td>敗北</td><td>—</td><td>-3</td><td>—</td><td>-3</td></tr>
+    </tbody></table>
+    <div class="tips">
+      <div class="tip"><b>気力の段階</b>81〜100が絶好調、50〜80が好調（桜）。49以下はふつう、19以下は疲労です。</div>
+      <div class="tip"><b>出陣で減る</b>出陣するたびに3〜10減り、イベントはだいたい10減ります。本丸にいれば1分に1ずつ、49まで回復します。</div>
+      <div class="tip"><b>桜付け</b>桜をつけたい子を1人か、弱めの仲間と組ませて1-1へ。誉と部隊長の分をひとりじめできるので、3周ほどで満タン近くになります。</div>
+      <div class="tip"><b>部隊長を回す</b>部隊長は勝つたびに+3。連戦では部隊長を入れ替えると、全員の気力を保ちやすくなります。</div>
+      <div class="tip"><b>疲労困憊は外す</b>疲労困憊の子がいると、同じ部隊の子まで疲れやすくなります。休ませてから出しましょう。</div>
+      <div class="tip"><b>神技に注意</b>七星剣・丙子椒林剣の神技は部隊全体の気力を減らし、白山吉光の治癒は重傷者がいると大きく減らします。</div>
+      <div class="tip"><b>回復アイテム</b>仙人団子は全員49まで、幕の内弁当は全員60まで、一口団子は1振りを70まで。</div>
+      <div class="tip"><b>遠征の大成功</b>部隊全員の気力が100で遠征に出すと、大成功が確定します。</div>
+    </div>
+  </div>
+  <div class="gp" id="tY" hidden><div class="yk" id="yk"></div></div>
+</div></section>
+
+<style>
+.log .row2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.fld label{display:block;font-size:13px;color:var(--sub);margin-bottom:2px}
+.fld input,.lg-in input,.lg-in select{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px;font-variant-numeric:tabular-nums}
+.lg-in{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:12px 0}
+.lg-in>*{flex:1 1 140px}
+.pbtn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ai);background:var(--ai);color:#fff;cursor:pointer;font-weight:700;flex:none!important}
+.gbtn{min-height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-variant-numeric:tabular-nums}
+.hist{margin-top:14px;font-size:14px}
+.hist table{width:100%;border-collapse:collapse}.hist td,.hist th{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.hist th{color:var(--sub);font-weight:400;font-size:13px}.hist td:first-child,.hist th:first-child{text-align:left}
+.up{color:#2f7a3d}.dn{color:var(--shu)}
+.ctr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.cc{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:grid;gap:8px}
+.cc h3{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cc .num{font:800 34px/1 "Shippori Mincho B1",serif;color:var(--shu);font-variant-numeric:tabular-nums}
+.cc .num small{font:14px "Zen Kaku Gothic New",sans-serif;color:var(--sub);margin-left:6px}
+.pb{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.pb i{display:block;height:100%;background:var(--shu)}
+.cc .bt{display:flex;flex-wrap:wrap;gap:6px}
+.cc .bt .plus{background:var(--shu);border-color:var(--shu);color:#fff;font-weight:700;min-width:64px}
+.del{border:0;background:none;color:var(--sub);cursor:pointer;font-size:13px;min-height:32px}
+.drops{font-size:14px;display:grid;gap:4px}.drops div{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);padding-top:4px}
+.empty2{color:var(--sub);font-size:14px;padding:8px 0}
+.bk{margin-top:18px;font-size:14px}.bk summary{cursor:pointer;color:var(--sub);min-height:32px}
+.bk textarea{width:100%;min-height:90px;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px;font-size:14px}
+</style>
+<section class="band guide log" id="log"><div class="wrap frame"><span class="cn tr"></span><span class="cn bl"></span>
+  <h2><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>手帖（記録）</h2>
+  <p class="lead">資材の増減、イベントの周回数、ドロップを記録できます。記録はこのブラウザだけに保存され、ほかの人や端末には共有されません。</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="lR">資材</button><button role="tab" aria-selected="false" data-p="lC">周回</button><button role="tab" aria-selected="false" data-p="lD">ドロップ</button></div>
+  <div class="gp" id="lR">
+    <div class="row2" id="resF"></div>
+    <div class="lg-in"><button class="pbtn" id="resSave">いまの資材を記録する</button><span class="saved" id="resMsg" style="flex:1 1 auto"></span></div>
+    <div class="hist" id="resHist"></div>
+  </div>
+  <div class="gp" id="lC" hidden>
+    <div class="lg-in">
+      <div class="fld"><label for="cName">カウンターの名前</label><input id="cName" list="evList" placeholder="例：連隊戦"></div>
+      <div class="fld"><label for="cGoal">目標回数（なくてもOK）</label><input id="cGoal" type="text" pattern="[0-9]*" autocomplete="off" min="0" inputmode="numeric"></div>
+      <button class="pbtn" id="cAdd">追加</button>
+    </div>
+    <datalist id="evList"><option>連隊戦</option><option>秘宝の里</option><option>大阪城</option><option>江戸城潜入調査</option><option>戦力拡充計画</option><option>特命調査</option><option>7-4周回</option><option>5-4周回</option></datalist>
+    <div class="ctr" id="ctr"></div>
+  </div>
+  <div class="gp" id="lD" hidden>
+    <div class="lg-in">
+      <div class="fld"><label for="dEv">どこで</label><select id="dEv"></select></div>
+      <div class="fld"><label for="dItem">落ちたもの（男士名・物資）</label><input id="dItem" list="dropList" placeholder="例：御手杵、小判箱"></div>
+      <div class="fld" style="flex:0 1 90px"><label for="dQty">数</label><input id="dQty" type="text" pattern="[0-9]*" autocomplete="off" min="1" value="1" inputmode="numeric"></div>
+      <button class="pbtn" id="dAdd">記録</button>
+    </div>
+    <datalist id="dropList"></datalist>
+    <div id="dropOut"></div>
+  </div>
+  <details class="bk"><summary>記録のバックアップ・引っ越し</summary>
+    <p>下の「コピー」でいまの記録をコピーして、メモ帳などに保存しておけます。別の端末では、コピーした文字を貼り付けて「読み込む」を押すと記録を移せます。</p>
+    <textarea id="bkTxt" aria-label="記録のデータ"></textarea>
+    <div class="row"><button class="btn" id="bkCopy">コピー</button><button class="btn" id="bkLoad">読み込む</button><span class="saved" id="bkMsg"></span></div>
+  </details>
+</div></section>
+
+<style>
+footer{background:var(--ai);color:#d9d4c6;font-size:14px}
+footer p{margin:0 0 6px;max-width:70em}
+footer a{color:#fff}
+</style>
+<footer class="band"><div class="wrap">
+  <p>このページは個人の非公式ファンページです。公式のイラスト・ロゴは使用していません。</p>
+  <p>掲載データ（刀帳番号・刀派・刀種・特/修行Lv）は2026年11月24日時点の情報をもとにしています。最新の情報はゲーム内の刀帳でご確認ください。参考：<a href="https://gametohkenranbu.com/article/178745080.html">刀帳 全キャラ一覧まとめ</a>／<a href="https://gamerch.com/tohken/509990">刀剣男子レベルアップEXP</a>／<a href="https://gametohkenranbu.com/article/178076691.html">レベリングおすすめマップまとめ</a>／<a href="https://wikiwiki.jp/toulove/%E7%B5%8C%E9%A8%93%E5%80%A4">とうらぶwiki 経験値</a>／<a href="https://wikiwiki.jp/toulove/%E7%96%B2%E5%8A%B4%E5%BA%A6">とうらぶwiki 疲労度</a>／<a href="https://gamerch.com/tohken/510167">刀剣男士の組み合わせ一覧</a></p>
+</div></footer>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#16243f;border-top:3px double #c8372d;box-shadow:0 -8px 24px rgb(0 0 0/.28);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateZ(0);-webkit-transform:translateZ(0)}
+.dock::before{content:"";position:absolute;left:0;right:0;top:-7px;height:4px;background:linear-gradient(90deg,transparent,#c79a2e 20%,#f0d27a 50%,#c79a2e 80%,transparent);opacity:.9}
+.dock .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:8px 8px 8px}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px;border:1px solid #3b5078;border-radius:6px;background:#1f3155;color:#fff;text-decoration:none;font-size:12px;font-weight:700;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.dock a:hover,.dock a:focus-visible{background:#2a406b;border-color:#f4b6c2}
+.dock a:active{transform:translateY(1px)}
+.dock svg{width:22px;height:22px;color:#f4b6c2;flex:none}
+.dock a.on{background:#f3efe4;border-color:#f0d27a;box-shadow:inset 0 -3px 0 #c8372d;color:#1c2f4f}.dock a.on span{color:#1c2f4f}.dock a.on svg{color:#c8372d}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}html{scroll-padding-top:16px;scroll-padding-bottom:90px}
+@media(min-width:700px){.dock a{flex-direction:row;gap:8px;font-size:14px;min-height:52px}}
+@media(max-width:360px){.dock .in{gap:4px;padding:6px 4px}.dock a{font-size:11px}}
+</style>
+<nav class="dock" aria-label="いつでも移動できるメニュー"><div class="in">
+  <a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg><span>アプリ</span></a>
+  <a href="#toucho"><svg aria-hidden="true"><use href="#mon-ichi"/></svg><span>刀帳</span></a>
+  <a href="#exp"><svg aria-hidden="true"><use href="#mon-x-kine"/></svg><span>経験値</span></a>
+  <a href="#guide"><svg aria-hidden="true"><use href="#mon-x-sugi3"/></svg><span>育成</span></a>
+  <a href="#team"><svg aria-hidden="true"><use href="#mon-wachigai"/></svg><span>編成</span></a>
+  <a href="#log"><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg><span>記録</span></a>
+</div></nav>
+<script>
+{
+const RAW=`0|童子切安綱 剥落|-|5|太刀|25|?
+3|三日月宗近|三条|5|太刀|25|75
+5|小狐丸|三条|3|太刀|25|75
+7|石切丸|三条|3|大太刀|25|80
+9|岩融|三条|3|薙刀|25|65
+11|今剣|三条|1|短刀|20|60
+13|大典太光世|三池|5|太刀|25|75
+15|ソハヤノツルキ|三池|3|太刀|25|75
+17|数珠丸恒次|青江|5|太刀|25|75
+19|にっかり青江|青江|2|脇差|20|65
+21|鬼丸国綱|粟田口|5|太刀|25|75
+23|鳴狐|粟田口|2|打刀|20|70
+25|一期一振|粟田口|4|太刀|25|75
+27|鯰尾藤四郎|粟田口|2|脇差|20|65
+29|骨喰藤四郎|粟田口|2|脇差|20|65
+31|平野藤四郎|粟田口|1|短刀|20|60
+33|厚藤四郎|粟田口|1|短刀|20|60
+35|後藤藤四郎|粟田口|1|短刀|20|60
+37|信濃藤四郎|粟田口|1|短刀|20|60
+39|前田藤四郎|粟田口|1|短刀|20|60
+41|秋田藤四郎|粟田口|1|短刀|20|60
+43|博多藤四郎|粟田口|1|短刀|20|60
+45|乱藤四郎|粟田口|1|短刀|20|60
+47|五虎退|粟田口|1|短刀|20|60
+49|薬研藤四郎|粟田口|1|短刀|20|60
+51|包丁藤四郎|粟田口|1|短刀|20|60
+53|大包平|古備前|5|太刀|25|75
+55|鶯丸|古備前|4|太刀|25|75
+57|明石国行|来|3|太刀|25|75
+59|蛍丸|来|4|大太刀|25|80
+61|愛染国俊|来|1|短刀|20|60
+63|千子村正|村正|3|打刀|25|70
+65|蜻蛉切|村正|3|槍|25|65
+67|物吉貞宗|貞宗|2|脇差|20|65
+69|太鼓鐘貞宗|貞宗|1|短刀|20|60
+71|亀甲貞宗|貞宗|2|打刀|20|70
+73|燭台切光忠|長船|3|太刀|25|75
+75|大般若長光|長船|4|太刀|25|75
+77|小竜景光|長船|4|太刀|25|75
+79|江雪左文字|左文字|4|太刀|25|75
+81|宗三左文字|左文字|2|打刀|20|70
+83|小夜左文字|左文字|1|短刀|20|60
+85|加州清光|-|2|打刀|20|70
+87|大和守安定|-|2|打刀|20|70
+89|歌仙兼定|兼定|2|打刀|20|70
+91|和泉守兼定|兼定|3|打刀|25|70
+93|陸奥守吉行|-|2|打刀|20|70
+95|山姥切国広|堀川|2|打刀|20|70
+97|山伏国広|堀川|3|太刀|25|75
+99|堀川国広|堀川|2|脇差|20|65
+101|蜂須賀虎徹|虎徹|2|打刀|20|70
+103|浦島虎徹|虎徹|2|脇差|20|65
+105|長曽祢虎徹|虎徹…?|2|打刀|20|70
+107|髭切|-|2|太刀|25|75
+112|膝丸|-|2|太刀|25|75
+116|大倶利伽羅|広光|3|打刀|25|70
+118|へし切長谷部|-|2|打刀|20|70
+120|不動行光|-|1|短刀|20|60
+122|獅子王|-|3|太刀|25|75
+124|小烏丸|-|5|太刀|25|75
+126|抜丸|-|4|太刀|25|75
+128|同田貫正国|-|3|打刀|25|70
+130|鶴丸国永|-|4|太刀|25|75
+132|太郎太刀|-|3|大太刀|25|80
+134|次郎太刀|-|3|大太刀|25|80
+136|日本号|-|4|槍|25|65
+138|御手杵|-|3|槍|25|65
+140|巴形薙刀|-|3|薙刀|25|65
+142|毛利藤四郎|粟田口|1|短刀|20|60
+144|篭手切江|江|2|脇差|20|65
+146|謙信景光|長船|1|短刀|20|60
+148|小豆長光|長船|3|太刀|25|75
+150|日向正宗|正宗|1|短刀|20|60
+152|静形薙刀|-|3|薙刀|25|65
+154|南泉一文字|福岡一文字|2|打刀|20|70
+156|千代金丸|-|3|太刀|25|75
+158|山姥切長義|-|2|打刀|20|70
+160|豊前江|江|2|打刀|20|70
+162|祢々切丸|-|3|大太刀|25|80
+164|白山吉光|粟田口|4|剣|25|80
+166|南海太郎朝尊|-|2|打刀|20|70
+168|肥前忠広|-|2|脇差|20|65
+170|北谷菜切|-|1|短刀|20|60
+172|桑名江|江|2|打刀|20|70
+174|水心子正秀|-|2|打刀|20|70
+176|源清麿|-|2|打刀|20|70
+178|松井江|江|2|打刀|20|70
+180|山鳥毛|福岡一文字|5|太刀|25|75
+182|古今伝授の太刀|豊後国行平|4|太刀|25|75
+184|地蔵行平|豊後国行平|2|打刀|20|70
+186|治金丸|-|2|脇差|20|65
+188|日光一文字|福岡一文字|4|太刀|25|75
+190|太閤左文字|左文字|1|短刀|20|60
+192|五月雨江|江|2|打刀|20|70
+194|大千鳥十文字槍|-|3|槍|25|65
+196|泛塵|-|2|脇差|20|65
+198|一文字則宗|福岡一文字|5|太刀|25|75
+200|村雲江|江|2|打刀|20|70
+202|姫鶴一文字|福岡一文字|4|太刀|25|75
+204|福島光忠|長船|4|太刀|25|75
+206|七星剣|-|5|剣|25|80
+208|丙子椒林剣|-|5|剣|25|80
+210|稲葉江|江|3|打刀|25|70
+212|笹貫|波平|3|太刀|25|75
+214|人間無骨|兼定|3|槍|25|65
+216|八丁念仏|古備前|3|太刀|25|75
+218|石田正宗|正宗|3|打刀|25|70
+220|実休光忠|長船|4|太刀|25|75
+222|京極正宗|正宗|1|短刀|20|60
+224|孫六兼元|-|3|打刀|25|70
+226|後家兼光|長船|2|打刀|20|70
+228|火車切|広光|2|脇差|20|65
+230|富田江|江|3|打刀|25|70
+232|大慶直胤|-|2|打刀|20|70
+234|九鬼正宗|正宗|1|短刀|20|60
+236|雲生|鵜飼|3|太刀|25|75
+238|道誉一文字|福岡一文字|5|太刀|25|75
+240|雲次|鵜飼|3|太刀|25|75
+242|面影|来|3|太刀|25|75
+244|古備前信房|古備前|4|太刀|25|75
+246|倶利伽羅江|江|1|短刀|20|60
+248|三郎国宗|-|4|太刀|25|75
+250|安宅切|長船|2|打刀|20|70
+252|二筋樋貞宗|貞宗|2|打刀|20|70
+254|雲重|鵜飼|2|打刀|20|70
+256|柏太刀|-|3|大太刀|25|80
+258|波平行安|波平|3|太刀|25|75
+260|狐ヶ崎為次|青江|4|太刀|25|75
+262|桃太郎祐定|長船|3|大太刀|25|80
+264|朝倉藤四郎|粟田口|1|短刀|20|60
+266|八八王国吉|粟田口|3|太刀|25|75`;
+const D=RAW.split('\n').map(l=>{const[n,name,school,r,kind,t,k]=l.split('|');return{n:+n,name,school,r:+r,kind,t:+t,k:k==='?'?null:+k}});
+// 初・特（刀種共通）: E[lv] = Lv lv → lv+1 に必要な経験値。98→99は出典の表に記載なし
+const E=[0,100,200,400,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200,3400,3600,3900,4200,4500,4800,5100,5400,5700,6000,6300,6600,6900,7200,7500,7800,8100,8400,8700,9000,9300,9600,10000,10400,10800,11200,11600,12000,12400,12800,13200,13600,14000,14400,14800,15200,15600,16000,16400,16800,17200,17600,18100,18600,19100,19600,20100,20600,21100,21600,22100,22600,23200,23800,24400,25000,25600,26200,26800,27400,28000,28600,29400,30200,31000,31800,32600,33400,34200,35000,35800,36600,50000,60000,70000,80000,90000,100000,100000,100000,null];
+// 2026年11月24日時点で刀帳に空きのある番号（極が未実装）
+const EMPTY=new Set([1,2,127,189,195,197,199,201,203,205,207,209,211,213,215,217,219,221,223,225,227,229,231,233,235,237,239,241,243,245,247,249,251,253,255,257,259,261,263,265]);
+D.forEach(d=>{d.kn=d.n===107?111:d.n===112?115:d.n+1;d.kw=d.n!==0&&d.kn<=266&&!EMPTY.has(d.kn)});
+const fmt=n=>n.toLocaleString('ja-JP');
+function need(a,b,A=E){let s=0,unk=false;for(let i=a;i<b;i++){if(A[i]==null)unk=true;else s+=A[i]}return{s,unk}}
+const cum=(L,A=E)=>need(1,L,A).s;
+const KC=[588,717,889,1102,1357,1654,1993,2373,2795,3259,3764,4311,4900,5531,6203,6918,7673,8471,9310,10192,11114,12079,13085,14133,15223,16355,17528,18743,20000,84935,147140,206615,263360,317375],KA=[900173,900384,900632,900919,901244,901607,902008,902446,902923,903438,903991,904582,905211,905877,906582,907325,908106,908925,909781,910676,911609,912580,913589,914635,915720,916843,918004,919203,920439,921714,923027,924378,925767,927193,928658,930161,931702,933281,934898,936552,938245,939976,941745,943552,945396,947279,949200,951159,953156,955190,957263,959374,961523,963710,965934,968197,970498,972837,975214,977628,980081,982572,985101,987668,990273,992915,995596,998315,1001072,1003867,1006699,1009570,1012479,1015426,1018411,1021433,1024494,1027593,1030730,1033905,1037117,1040368,1043657,1046984,1050349,1053751,1057192,1060671,1064188,1067743,1071336,1074966,1078635,1082342,1086087,1089870,1093690,1097549],KT={tan:[368660,417215,463040,506135,546500,584135,619040,651215,680660,707375,731360,752615,771140,786935,800000,801690,803906,806647,809912,813702,818017,822857,828221,834110,840524,847463,854927,862915,871428,880466,890029,900116,910728,921865,933527,945714,958425,971661,985422,999708,1014518,1029854,1045714,1062099,1079008,1096443,1114402,1132886,1151895,1171428,1191486,1212069,1233177,1254810,1276967,1299650,1322857,1346588,1370845,1395626,1420932,1446763,1473119,1500000,1527406],waki:[529694,458937,509344,556748,601150,642549,680944,716336,748726,778113,804496,827876,848254,865629,880000,881859,884296,887312,890903,895072,899819,905143,911043,917521,924576,932210,940419,949207,958571,968512,979032,990128,1001800,1014052,1026880,1040285,1054268,1068827,1083964,1099679,1115970,1132839,1150285,1168309,1186909,1206087,1225843,1246174,1267085,1288570,1310635,1333276,1356495,1380291,1404663,1429615,1455143,1481247,1507929,1535189,1563025,1591440,1620430,1650001,1680148],uchi3:[690728,500658,555648,607362,655800,700962,742848,781458,816792,848850,877632,903138,925368,944322,960000,962028,964688,967976,971894,976443,981620,987429,993865,1000932,1008629,1016955,1025913,1035498,1045713,1056559,1068035,1080139,1092874,1106238,1120232,1134857,1150110,1165993,1182507,1199649,1217422,1235825,1254857,1274518,1294810,1315732,1337282,1359463,1382274,1405714,1429783,1454483,1479812,1505772,1532361,1559580,1587428,1615906,1645014,1674751,1705118,1736116,1767743,1800000,1832887],uchi4:[851763,542380,601952,657975,710450,759376,804752,846579,884858,919588,950768,978399,1002482,1023016,1040000,1042197,1045077,1048641,1052886,1057813,1063422,1069714,1076687,1084343,1092681,1101702,1111405,1121790,1132856,1144606,1157038,1170151,1183946,1198424,1213586,1229428,1245952,1263160,1281048,1299621,1318873,1338810,1359428,1380729,1402711,1425375,1448723,1472752,1497463,1522857,1548932,1575689,1603130,1631253,1660057,1689545,1719715,1750564,1782098,1814314,1847212,1880792,1915054,1950001,1985629],tachi:[385340,588423,653052,713832,770761,823840,873068,918446,959975,997652,1031480,1061457,1087584,1109860,1128287,1130670,1133796,1137661,1142267,1147611,1153697,1160524,1168088,1176394,1185440,1195227,1205753,1217020,1229026,1241772,1255260,1269486,1284453,1300160,1316608,1333796,1351723,1370390,1389798,1409947,1430834,1452463,1474832,1497940,1521788,1546378,1571706,1597775,1624585,1652133,1680423,1709452,1739221,1769732,1800981,1832973,1865702,1899172,1933383,1968333,2004023,2040454,2077626,2115538,2154190],oo:[1173833,625822,694560,759203,819750,876202,928560,976823,1020990,1061062,1097040,1128923,1156710,1180402,1200000,1202535,1205859,1209971,1214868,1220553,1227025,1234286,1242331,1251165,1260786,1271195,1282390,1294373,1307142,1320699,1335043,1350174,1366092,1382798,1400290,1418571,1437638,1457491,1478133,1499562,1521777,1544781,1568571,1593149,1618512,1644664,1671603,1699329,1727843,1757142,1787229,1818103,1849766,1882215,1915450,1949475,1984286,2019882,2056267,2093439,2131398,2170145,2209678,2250000,2291109]};
+const KL={tan:'短刀',waki:'脇差・槍・薙刀',uchi3:'打刀（特Lv20の打刀）',uchi4:'打刀（特Lv25の打刀）',tachi:'太刀',oo:'大太刀',ken:'剣（仮）'};
+// 極: A[L] = 極Lv L → L+1。1〜34共通、35〜99刀種別、100→101は900,000、101〜198は極開花で共通
+const KX={};for(const k of Object.keys(KL)){const t=KT[k==='ken'?'oo':k];KX[k]=[0,...KC,...t,900000,...KA,null]}
+const kgroup=d=>d.kind==='短刀'?'tan':['脇差','槍','薙刀'].includes(d.kind)?'waki':d.kind==='打刀'?(d.t===20?'uchi3':'uchi4'):d.kind==='太刀'?'tachi':d.kind==='大太刀'?'oo':'ken';
+
+const MON={'三条':['mikazuki','月'],'三池':['tomoe','巴'],'青江':['nami','青海波'],'粟田口':['fuji','藤'],'古備前':['ume','梅'],'来':['wachigai','輪違い'],'村正':['bishi','四つ菱'],'貞宗':['kikko','亀甲'],'長船':['ho','帆'],'左文字':['kikyo','桔梗'],'兼定':['yuki','雪'],'堀川':['ryusui','流水'],'虎徹':['hiki','三つ引'],'虎徹…?':['hiki','三つ引'],'広光':['hoju','宝珠'],'江':['mizu','三つ水'],'正宗':['sasa','笹'],'福岡一文字':['ichi','一文字'],'豊後国行平':['ogi','扇'],'波平':['sakura','桜'],'鵜飼':['kumo','雲'],'-':['kuyo','それぞれの紋']};
+const OWN={0:"x-inazuma",85:"x-tsubaki",87:"x-kiku",93:"x-darin",107:"x-cho",112:"x-kumo_su",118:"x-naname",120:"x-honoo",122:"x-botan",124:"x-karasu",126:"x-janome",128:"x-igeta",130:"x-tsuru",132:"x-torii",134:"x-tokkuri",136:"x-sakazuki",138:"x-kine",140:"x-tomoe1",152:"x-kasumi",156:"x-taiyo",158:"x-yama",162:"x-uzu",166:"x-kyubanshi",168:"x-ikari",170:"x-daikon",174:"x-hamon",176:"x-asanoha",186:"x-hana",194:"x-chidori",196:"x-arare",206:"x-hokuto",208:"x-sansho",224:"x-sugi3",232:"x-hyotan",248:"x-mitsuboshi",256:"x-kashiwa"};
+const mon=d=>OWN[d.n]||(MON[d.school]||MON['-'])[0];
+const GRP=[["兄弟", "大太刀兄弟", "太郎太刀・次郎太刀の兄弟", ["太郎太刀", "次郎太刀"]], ["兄弟", "国広三兄弟", "「国広」の名をもつ兄弟", ["山伏国広", "山姥切国広", "堀川国広"]], ["兄弟", "源氏兄弟", "源氏の重宝の兄弟", ["髭切", "膝丸"]], ["兄弟", "虎徹三兄弟", "「虎徹」の名をもつ兄弟", ["蜂須賀虎徹", "長曽祢虎徹", "浦島虎徹"]], ["兄弟", "貞宗兄弟", "相州貞宗作", ["物吉貞宗", "太鼓鐘貞宗", "亀甲貞宗"]], ["兄弟", "左文字兄弟", "左文字の兄弟", ["江雪左文字", "宗三左文字", "小夜左文字", "太閤左文字"]], ["兄弟", "藤四郎兄弟", "粟田口吉光作の兄弟", ["一期一振", "鯰尾藤四郎", "骨喰藤四郎", "平野藤四郎", "厚藤四郎", "後藤藤四郎", "信濃藤四郎", "前田藤四郎", "秋田藤四郎", "博多藤四郎", "乱藤四郎", "五虎退", "薬研藤四郎", "包丁藤四郎", "毛利藤四郎", "白山吉光"]], ["兄弟", "三池兄弟", "三池派の開祖の作", ["大典太光世", "ソハヤノツルキ"]], ["兄弟", "光忠兄弟", "光忠の作", ["燭台切光忠", "福島光忠"]], ["兄弟", "一文字一家", "福岡一文字派の一家", ["南泉一文字", "山鳥毛", "日光一文字", "一文字則宗", "姫鶴一文字"]], ["元の主", "新撰組", "沖田総司・土方歳三・近藤勇の愛刀", ["加州清光", "大和守安定", "堀川国広", "和泉守兼定", "長曽祢虎徹"]], ["元の主", "龍馬組", "坂本龍馬が持っていた", ["陸奥守吉行", "肥前忠広"]], ["元の主", "細川組", "細川幽斎・忠興親子の刀", ["小夜左文字", "歌仙兼定", "篭手切江"]], ["元の主", "結城組", "結城秀康とその子孫の刀", ["御手杵", "明石国行", "ソハヤノツルキ", "亀甲貞宗"]], ["元の主", "義経主従", "源義経と弁慶の主従", ["今剣", "岩融"]], ["元の主", "織田組", "織田信長の刀", ["へし切長谷部", "宗三左文字", "薬研藤四郎", "不動行光"]], ["元の主", "黒田組", "黒田家ゆかり", ["へし切長谷部", "博多藤四郎", "日本号", "小夜左文字", "厚藤四郎"]], ["元の主", "伊達組", "伊達家の刀", ["燭台切光忠", "大倶利伽羅", "鶴丸国永", "太鼓鐘貞宗"]], ["元の主", "肥後組", "熊本城にそろっていたとされる", ["歌仙兼定", "蛍丸", "同田貫正国"]], ["元の主", "上杉組", "上杉謙信の刀", ["五虎退", "謙信景光", "小豆長光", "山鳥毛", "姫鶴一文字"]], ["元の主", "本多組", "本多忠勝・忠政ゆかり", ["蜻蛉切", "桑名江"]], ["元の主", "真田組", "真田幸村ゆかり", ["千子村正", "大千鳥十文字槍", "泛塵"]], ["そのほか", "初期刀", "ゲームのはじめに選べる5振り", ["加州清光", "歌仙兼定", "山姥切国広", "蜂須賀虎徹", "陸奥守吉行"]], ["そのほか", "政府刀", "特命調査で来た政府所属の刀", ["山姥切長義", "南海太郎朝尊", "肥前忠広", "水心子正秀", "源清麿", "地蔵行平", "古今伝授の太刀", "一文字則宗"]], ["そのほか", "本歌と写し", "山姥切の本歌と写し", ["山姥切国広", "山姥切長義"]], ["そのほか", "琉球宝刀", "夏の連隊戦で特別な効果をもつ", ["千代金丸", "北谷菜切", "治金丸"]], ["そのほか", "大阪城地下組", "大阪城イベントで来た", ["博多藤四郎", "後藤藤四郎", "信濃藤四郎", "包丁藤四郎", "毛利藤四郎"]]];
+const KINDS=['短刀','脇差','打刀','太刀','大太刀','槍','薙刀','剣'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>'No.'+String(n).padStart(3,'0');
+const stars=r=>'★'.repeat(r);
+const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let oshi=new Set(st.get('tb-oshi',[]));
+const mem={memo:st.get('tb-memo',{}),pic:st.get('tb-pic',{})};
+const $=id=>document.getElementById(id);
+
+$('nTotal').textContent=D.length;$('nKw').textContent=D.filter(d=>d.kw).length;
+const kindSel=$('kind'),schoolSel=$('school');
+kindSel.innerHTML+=KINDS.map(k=>`<option>${k}</option>`).join('');
+const schools=[...new Set(D.map(d=>d.school).filter(s=>s!=='-'))];
+schoolSel.innerHTML+=schools.map(s=>`<option>${esc(s)}</option>`).join('')+'<option value="-">刀派なし</option>';
+
+function drawLegend(){
+  const seen=new Set();
+  $('legend').innerHTML=[...schools,'-'].filter(k=>{const m=MON[k][0];if(k==='虎徹…?')return false;return true}).map(k=>{const c=D.filter(d=>d.school===k||(k==='虎徹'&&d.school==='虎徹…?')).length;return `<button class="lg" data-s="${esc(k)}" aria-pressed="${schoolSel.value===k}"><svg aria-hidden="true"><use href="#mon-${MON[k][0]}"/></svg><span>${k==='-'?'刀派なし':esc(k)}<small>${MON[k][1]}・${c}振り</small></span></button>`}).join('');
+}
+$('legend').addEventListener('click',e=>{const b=e.target.closest('.lg');if(!b)return;schoolSel.value=schoolSel.value===b.dataset.s?'':b.dataset.s;render();$('toucho').scrollIntoView({behavior:'smooth'})});
+function drawBars(){
+  const max=Math.max(...KINDS.map(k=>D.filter(d=>d.kind===k).length));
+  $('bars').innerHTML=KINDS.map(k=>{const c=D.filter(d=>d.kind===k).length;return `<button class="bar${kindSel.value===k?' on':''}" data-k="${k}" aria-pressed="${kindSel.value===k}"><span>${k}</span><i style="width:${c/max*100}%"></i><em>${c}</em></button>`}).join('');
+}
+$('bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;kindSel.value=kindSel.value===b.dataset.k?'':b.dataset.k;render();$('toucho').scrollIntoView({behavior:'smooth'})});
+
+function render(){
+  const q=$('q').value.trim(),k=kindSel.value,s=schoolSel.value,o=$('onlyOshi').checked;
+  const yv=$('yuk').value,ym=yv?new Set(GRP[+yv][3]):null,qm=q?new Set(GRP.filter(g=>g[1].includes(q)||g[2].includes(q)).flatMap(g=>g[3])):null;
+  const kv=$('kiw').value;
+  let L=D.filter(d=>(!kv||(kv==='y')===d.kw)&&(!q||d.name.includes(q)||qm.has(d.name))&&(!ym||ym.has(d.name))&&(!k||d.kind===k)&&(!s||d.school===s||s==='虎徹'&&d.school==='虎徹…?')&&(!o||oshi.has(d.n)));
+  const so=$('sort').value;
+  if(so==='name')L.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else L.sort((a,b)=>a.n-b.n);
+  $('grid').innerHTML=L.map(d=>`<button class="card" data-n="${d.n}"><svg class="mon" aria-hidden="true"><use href="#mon-${mon(d)}"/></svg>${oshi.has(d.n)?'<span class="heart" aria-label="推し">♥</span>':''}<span class="no">${pad(d.n)}</span><h3>${esc(d.name)}</h3><span class="meta"><span class="tag k-${d.kind}">${d.kind}</span>${d.kw?'<span class="kw">極</span>':''}${d.school==='-'?'':esc(d.school)}</span><span class="lv">特 Lv${d.t}・${d.kw?'修行 Lv'+d.k:'極 未実装'}</span></button>`).join('');
+  $('empty').hidden=L.length>0;
+  $('count').textContent=L.length+'振り表示中';
+  $('clr').hidden=!(q||k||s||o||yv||kv);
+  $('nOshi').textContent=oshi.size;
+  drawBars();drawLegend();
+}
+$('yuk').innerHTML+=[...new Set(GRP.map(g=>g[0]))].map(c=>`<optgroup label="${c}">`+GRP.map((g,i)=>g[0]===c?`<option value="${i}">${esc(g[1])}（${g[3].length}）</option>`:'').join('')+'</optgroup>').join('');
+$('clr').addEventListener('click',()=>{['q','kind','school','yuk','kiw'].forEach(id=>$(id).value='');$('onlyOshi').checked=false;render()});
+['q','kind','school','sort','onlyOshi','yuk','kiw'].forEach(id=>$(id).addEventListener('input',render));
+
+let cur=null;
+const dlg=$('dlg');
+function showPic(){const src=mem.pic[cur.n];const old=$('pic').querySelector('img');if(old)old.remove();$('picTxt').hidden=!!src;if(src){const im=new Image();im.src=src;im.alt=cur.name+'の画像';$('pic').prepend(im)}}
+function open(n){
+  cur=D.find(d=>d.n===n);
+  $('dNo').textContent=pad(cur.n);$('dMon').setAttribute('href','#mon-'+mon(cur));$('dName').textContent=cur.name;
+  $('dKind').textContent=cur.kind;$('dSchool').textContent=cur.school==='-'?'なし':cur.school;
+  $('dT').textContent='Lv'+cur.t;$('dK').textContent=cur.kw?'Lv'+cur.k:'極は未実装';$('dKN').textContent=cur.kw?pad(cur.kn):'—';$('dState').querySelector('option[value=k]').disabled=!cur.kw;$('dTE').textContent=fmt(cum(cur.t));
+  $('dNote').textContent=cur.n===107?'髭切は 特（Lv25）→ 特二（Lv50）→ 特三（Lv75）と段階があり、特三のLv75で修行に出せます。':cur.n===112?'膝丸は 特（Lv25）→ 特二（Lv50）と段階があり、特二のLv75で修行に出せます。':'特になってもLvと経験値はそのまま引き継がれます。';
+  $('curLv').value='';$('dState').value='t';calc();
+  const gs=GRP.filter(g=>g[3].includes(cur.name));$('dYk').innerHTML=gs.length?'<div style="font-size:14px;color:var(--sub);margin-bottom:6px">ゆかりのある男士</div>'+gs.map(g=>`<div style="margin-bottom:8px"><b style="font-size:15px">${esc(g[1])}</b> <small style="color:var(--sub)">${esc(g[2])}</small><div class="mem" style="margin-top:4px">${memHTML(g,cur.name)}</div></div>`).join(''):'';
+  $('memo').value=mem.memo[cur.n]||'';$('saved').textContent='';
+  $('oshiBtn').setAttribute('aria-pressed',oshi.has(n));$('oshiBtn').textContent=oshi.has(n)?'♥ 推し登録中':'♡ 推しに登録';
+  showPic();
+  dlg.showModal();
+}
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.n)});
+$('dClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',render);
+let t;
+$('memo').addEventListener('input',e=>{mem.memo[cur.n]=e.target.value;clearTimeout(t);t=setTimeout(()=>{$('saved').textContent=st.set('tb-memo',mem.memo)?'保存しました':'このブラウザでは保存できません'},400)});
+$('oshiBtn').addEventListener('click',()=>{oshi.has(cur.n)?oshi.delete(cur.n):oshi.add(cur.n);st.set('tb-oshi',[...oshi]);const on=oshi.has(cur.n);$('oshiBtn').setAttribute('aria-pressed',on);$('oshiBtn').textContent=on?'♥ 推し登録中':'♡ 推しに登録'});
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const im=new Image(),url=URL.createObjectURL(f);
+  im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);mem.pic[cur.n]=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);$('saved').textContent=st.set('tb-pic',mem.pic)?'画像を保存しました':'画像は表示中のみ（保存容量が足りません）';showPic()};
+  im.src=url;e.target.value='';
+});
+function recMap(d,ki,v){
+  const k=d.kind;
+  if(!ki){
+    if(v<6)return '1-2';if(v<15)return '1-3・1-4';if(v<20)return '2-2';if(v<25)return '2-3';if(v<30)return '3-1';if(v<35)return '3-2・3-3';if(v<40)return '4-1';
+    if(k==='短刀'||k==='脇差')return v<50?'4-3・4-4':'4-4（安全）か 6-1・6-2（短刀・脇差の夜戦）';
+    if(v<50)return '4-3・4-4';if(v<70)return '5-1〜5-3';return '5-4';
+  }
+  if(k==='剣')return '剣の極は未実装です';
+  if(k==='短刀')return v<20?'5-4':v<30?'7-1':v<35?'7-2':'7-4（真ん中ルート）';
+  if(k==='脇差')return v<45?'5-4':'8-1・8-2';
+  if(k==='打刀')return v<40?'5-4':(v>=60&&d.t===25)?'8-4 か 8-2':'8-2';
+  if(k==='太刀'||k==='大太刀')return v<34?'5-4':v<60?'8-2':'8-4';
+  return v<35?'5-4':'5-4（安全）か 8-2';
+}
+function calc(){
+  const ki=$('dState').value==='k',max=ki?199:99,A=ki?KX[kgroup(cur)]:E;
+  $('curLv').max=max;
+  const v=Math.max(1,Math.min(max,Math.round(+$('curLv').value||1)));
+  const part=(lbl,L)=>{if(!L||(lbl==='修行'&&!cur.kw))return '';if(v>=L)return `<div>Lv${L}${lbl?'（'+lbl+'）':''}：<b>到達済み</b></div>`;const r=need(v,L,A);return `<div>Lv${L}${lbl?'（'+lbl+'）':''}まで あと <b>${fmt(r.s)}</b> EXP${r.unk?'＋α':''}</div>`};
+  $('dRec').innerHTML=`<div style="margin-top:6px">おすすめのレベリング場所：<span style="color:var(--shu);font-weight:700">${recMap(cur,ki,v)}</span> <a href="#guide" onclick="document.getElementById('dlg').close()">育成ガイド</a></div>`;
+  $('dRes').innerHTML=ki?`<div style="color:var(--sub)">極の表：${KL[kgroup(cur)]}</div>`+part('',99)+part('',100)+part('極開花の最大',199):part('特',cur.t)+part('修行',cur.k)+part('',99);
+}
+$('curLv').addEventListener('input',calc);$('dState').addEventListener('input',calc);
+$('clearPic').addEventListener('click',()=>{delete mem.pic[cur.n];st.set('tb-pic',mem.pic);showPic()});
+const tblSel=$('tblSel');
+tblSel.innerHTML+=Object.entries(KL).map(([k,l])=>`<option value="${k}">極：${l}</option>`).join('');
+const NOTES={E:['特になるLvは、短刀・脇差・一部の打刀がLv20、ほかはLv25です。','修行（極）に出せるLvは、短刀60・脇差/槍/薙刀65・打刀70・太刀75・大太刀/剣80が基本です。','98→99の経験値は出典の表に載っていないため、Lv99を含む計算は「＋α」と表示します。'],
+ K:['特Lv99ちょうどで修行に出すと、極Lv35で戻ってくるとされています。','極Lv1〜35までは全刀種で同じ値です。','Lv100→101は900,000、Lv101〜199（極開花）は全刀種共通です。']};
+function drawTbl(){
+  const k=tblSel.value,A=k==='E'?E:KX[k],max=k==='E'?99:199;
+  $('fromLv').max=$('toLv').max=max;$('toLv').placeholder=max;$('curLv');if(+$('toLv').value>max)$('toLv').value='';
+  const mk=k==='E'?[20,25,60,65,70,75,80]:[35,99,100,199];
+  let rows='',c=0,unk=false;
+  for(let L=1;L<=max;L++){rows+=`<tr class="${mk.includes(L)?'mk':''}"><td>Lv${L}</td><td>${L===max?'—':A[L]==null?'記載なし':fmt(A[L])}</td><td>${fmt(c)}${unk?'＋α':''}</td></tr>`;if(A[L]==null)unk=true;else c+=A[L]}
+  $('expBody').innerHTML=rows;
+  $('tblNotes').innerHTML=(k==='E'?NOTES.E:NOTES.K.concat(k==='ken'?['剣は出典で検証中のため、大太刀と同じ値を仮に表示しています（Lv51以降は大太刀と一致）。']:k.startsWith('uchi')?['打刀は、特になるLvが20か25かで極の表が分かれます。']:[])).map(t=>`<li>${t}</li>`).join('');
+  range();
+}
+function range(){
+  const k=tblSel.value,A=k==='E'?E:KX[k],max=k==='E'?99:199;
+  let a=Math.max(1,Math.min(max,Math.round(+$('fromLv').value||1))),b=Math.max(1,Math.min(max,Math.round(+$('toLv').value||max)));
+  if(b<=a){$('rangeOut').textContent='0 EXP';$('rangeSub').textContent='目標Lvはいまより上にしてください';return}
+  const r=need(a,b,A);$('rangeOut').textContent=fmt(r.s)+(r.unk?'＋α':'')+' EXP';$('rangeSub').textContent=`${k==='E'?'初・特':'極'} Lv${a} → Lv${b}（${b-a}レベル分）`;
+}
+['fromLv','toLv'].forEach(id=>$(id).addEventListener('input',range));
+tblSel.addEventListener('input',drawTbl);
+{const ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'pc';const a=document.querySelector(`.pl a[data-os="${os}"]`);if(a){a.classList.add('rec');a.querySelector('b').insertAdjacentHTML('beforeend','<em>おすすめ</em>');a.parentNode.prepend(a)}}
+['focusin','click'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t.matches&&t.matches('input[inputmode=numeric]'))setTimeout(()=>{try{t.select()}catch(_){}},0)}));
+drawTbl();
+document.querySelectorAll('.tabs').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$(x.dataset.p).hidden=!on})}));
+const byName=Object.fromEntries(D.map(d=>[d.name,d]));
+const memHTML=(g,me)=>g[3].map(m=>`<button data-n="${byName[m].n}" class="${m===me?'me':''}">${esc(m)}</button>`).join('');
+let lastCat='';
+$('yk').innerHTML=GRP.map(g=>{const h=g[0]!==lastCat?`<h3 style="grid-column:1/-1;margin-top:8px;font-size:20px">${g[0]}</h3>`:'';lastCat=g[0];return h+`<div class="yg"><h3>${esc(g[1])}<small>${g[3].length}振り</small><button class="ygo" data-i="${GRP.indexOf(g)}">一覧で見る</button></h3><p>${esc(g[2])}</p><div class="mem">${memHTML(g)}</div></div>`}).join('');
+document.addEventListener('click',e=>{const y=e.target.closest('.ygo');if(y){$('yuk').value=y.dataset.i;$('q').value='';render();$('toucho').scrollIntoView({behavior:'smooth'});return}const b=e.target.closest('.mem button');if(!b)return;if(dlg.open)dlg.close();open(+b.dataset.n)});
+
+{
+const RES=[['mokutan','木炭'],['tama','玉鋼'],['reikyaku','冷却材'],['toishi','砥石'],['koban','小判'],['irai','依頼札'],['tetsudai','手伝い札']];
+let LG=st.get('tb-log',{res:[],ctr:[],drop:[]});LG.res=LG.res||[];LG.ctr=LG.ctr||[];LG.drop=LG.drop||[];
+const save=()=>st.set('tb-log',LG);
+const now=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const last=LG.res[LG.res.length-1]||{};
+$('resF').innerHTML=RES.map(([k,l])=>`<div class="fld"><label for="r-${k}">${l}</label><input id="r-${k}" type="text" pattern="[0-9]*" autocomplete="off" min="0" inputmode="numeric" value="${last[k]??''}"></div>`).join('');
+function drawRes(){
+  const H=LG.res.slice(-10).reverse();
+  if(!H.length){$('resHist').innerHTML='<div class="empty2">まだ記録がありません。数字を入れて「記録する」を押すと、前回との差が出ます。</div>';return}
+  const rows=H.map((r,i)=>{const p=H[i+1];return `<tr><td>${esc(r.t)}</td>${RES.map(([k])=>{const v=r[k];if(v==null||v==='')return '<td>—</td>';const d=p&&p[k]!=null&&p[k]!==''?v-p[k]:null;return `<td>${fmt(+v)}${d?`<br><small class="${d>0?'up':'dn'}">${d>0?'+':''}${fmt(d)}</small>`:''}</td>`}).join('')}</tr>`}).join('');
+  $('resHist').innerHTML=`<div class="scroll"><table><thead><tr><th>日時</th>${RES.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><button class="del" id="resClr">資材の記録をすべて消す</button>`;
+}
+$('resSave').addEventListener('click',()=>{const r={t:now()};let any=false;RES.forEach(([k])=>{const v=$('r-'+k).value;if(v!==''){r[k]=+v;any=true}});if(!any){$('resMsg').textContent='数字を1つ以上入れてください';return}LG.res.push(r);LG.res=LG.res.slice(-60);$('resMsg').textContent=save()?'記録しました':'このブラウザでは保存できません（表示中のみ）';drawRes()});
+document.addEventListener('click',e=>{if(e.target.id==='resClr'){if(e.target.dataset.ok){LG.res=[];save();drawRes()}else{e.target.dataset.ok=1;e.target.textContent='もう一度押すと消えます'}}});
+
+function drawCtr(){
+  $('ctr').innerHTML=LG.ctr.length?LG.ctr.map((c,i)=>{const pct=c.goal?Math.min(100,c.n/c.goal*100):0;const dr=LG.drop.filter(d=>d.ev===c.id).length;return `<div class="cc"><h3>${esc(c.name)}<button class="del" data-a="rm" data-i="${i}">削除</button></h3><div class="num">${fmt(c.n)}<small>回${c.goal?` / 目標 ${fmt(c.goal)}`:''}</small></div>${c.goal?`<div class="pb"><i style="width:${pct}%"></i></div>`:''}<div class="bt"><button class="gbtn plus" data-a="1" data-i="${i}">＋1</button><button class="gbtn" data-a="5" data-i="${i}">＋5</button><button class="gbtn" data-a="10" data-i="${i}">＋10</button><button class="gbtn" data-a="-1" data-i="${i}">−1</button><button class="gbtn" data-a="reset" data-i="${i}">0に戻す</button></div><small style="color:var(--sub)">ドロップ記録 ${dr}件</small></div>`}).join(''):'<div class="empty2">まだカウンターがありません。上で名前を入れて「追加」を押してください。</div>';
+  const keep=$('dEv').value;$('dEv').innerHTML='<option value="">（周回と結びつけない）</option>'+LG.ctr.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  if(LG.ctr.some(c=>c.id===keep))$('dEv').value=keep;
+}
+$('cAdd').addEventListener('click',()=>{const n=$('cName').value.trim();if(!n)return;LG.ctr.push({id:'c'+Date.now(),name:n,n:0,goal:+$('cGoal').value||0});$('cName').value='';$('cGoal').value='';save();drawCtr();drawDrop()});
+$('ctr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=LG.ctr[+b.dataset.i],a=b.dataset.a;if(!c)return;
+  if(a==='rm'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度で削除';return}LG.ctr.splice(+b.dataset.i,1)}
+  else if(a==='reset'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度で0に';return}c.n=0}
+  else c.n=Math.max(0,c.n+(+a));
+  save();drawCtr();drawDrop()});
+
+$('dropList').innerHTML=D.map(d=>`<option>${esc(d.name)}</option>`).join('')+['小判箱','小判','依頼札','手伝い札','御札・梅','御札・竹','御札・松','御札・富士','玉','蛍','鍵','御歳魂'].map(x=>`<option>${x}</option>`).join('');
+function drawDrop(){
+  if(!LG.drop.length){$('dropOut').innerHTML='<div class="empty2">まだドロップの記録がありません。</div>';return}
+  const groups={};LG.drop.forEach(d=>{const k=d.ev||'';(groups[k]=groups[k]||{})[d.item]=(groups[k][d.item]||0)+d.q});
+  const out=Object.entries(groups).map(([ev,items])=>{const c=LG.ctr.find(x=>x.id===ev);const name=c?c.name:(ev?'（削除したカウンター）':'周回と結びつけない記録');return `<div class="cc" style="margin-bottom:12px"><h3>${esc(name)}${c?`<small style="font:13px 'Zen Kaku Gothic New';color:var(--sub)">${fmt(c.n)}周</small>`:''}</h3><div class="drops">${Object.entries(items).sort((a,b)=>b[1]-a[1]).map(([it,q])=>`<div><span>${esc(it)}</span><span><b>${fmt(q)}</b>${c&&c.n?` <small style="color:var(--sub)">（1周あたり ${(q/c.n).toFixed(2)}）</small>`:''}</span></div>`).join('')}</div></div>`}).join('');
+  const recent=LG.drop.slice(-8).reverse().map((d,i)=>`<div><span>${esc(d.t)}　${esc(d.item)} ×${d.q}</span><button class="del" data-undo="${LG.drop.length-1-i}">取り消す</button></div>`).join('');
+  $('dropOut').innerHTML=out+`<div class="drops" style="margin-top:6px"><b style="font-size:14px">最近の記録</b>${recent}</div>`;
+}
+$('dAdd').addEventListener('click',()=>{const it=$('dItem').value.trim();if(!it)return;LG.drop.push({t:now(),ev:$('dEv').value,item:it,q:Math.max(1,+$('dQty').value||1)});LG.drop=LG.drop.slice(-500);$('dItem').value='';$('dQty').value=1;save();drawDrop();drawCtr()});
+$('dropOut').addEventListener('click',e=>{const b=e.target.closest('[data-undo]');if(!b)return;LG.drop.splice(+b.dataset.undo,1);save();drawDrop();drawCtr()});
+
+$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify(LG);$('bkTxt').value=t;try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='コピーしました'}catch(e){$('bkTxt').select();$('bkMsg').textContent='上の文字を選んでコピーしてください'}});
+$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkTxt').value);if(!o||typeof o!=='object')throw 0;LG={res:Array.isArray(o.res)?o.res:[],ctr:Array.isArray(o.ctr)?o.ctr:[],drop:Array.isArray(o.drop)?o.drop:[]};save();drawRes();drawCtr();drawDrop();$('bkMsg').textContent='読み込みました'}catch(e){$('bkMsg').textContent='読み込めませんでした。コピーした文字をそのまま貼ってください'}});
+drawRes();drawCtr();drawDrop();
+}
+render();
+{const links=[...document.querySelectorAll('.dock a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let lock=0,tick=false;
+const setOn=i=>links.forEach((a,j)=>{a.classList.toggle('on',j===i);if(j===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+const pick=()=>{tick=false;if(Date.now()<lock)return;const line=innerHeight*0.3;let i=-1;secs.forEach((x,j)=>{if(x&&x.getBoundingClientRect().top<=line)i=j});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;
+  if(i>=0&&secs[i].getBoundingClientRect().bottom<0)i=-1;setOn(i)};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(pick)}},{passive:true});addEventListener('resize',pick);
+links.forEach((a,i)=>a.addEventListener('click',()=>{setOn(i);lock=Date.now()+1200;setTimeout(pick,1300)}));
+pick();}
+}
+</script>
+</body>
+</html>
