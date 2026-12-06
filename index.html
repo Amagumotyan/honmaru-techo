@@ -108,10 +108,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:.04em}
 .hero .kicker{font-size:15px;opacity:.85;margin-bottom:14px}
 .hero p{max-width:34em;opacity:.92;margin:18px 0 0}
-.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.jump a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:1px solid rgb(255 255 255/.55);border-radius:4px;background:rgb(255 255 255/.08);color:#fff;text-decoration:none;font-weight:700;transition:background .15s}
-.jump a:hover{background:rgb(255 255 255/.18)}
-.jump svg{width:24px;height:24px;color:#f4b6c2}.jump span{color:#f4b6c2;font-size:18px}
+.jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:24px}
+.jump a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:8px 4px;border:1px solid rgb(255 255 255/.4);border-radius:8px;background:rgb(255 255 255/.07);color:#fff;text-decoration:none;font-weight:700;font-size:14px;text-align:center;transition:background .15s,transform .15s}
+.jump a:hover{background:rgb(255 255 255/.16)}.jump a:active{transform:translateY(2px)}
+.jump svg{width:28px;height:28px;color:#f4b6c2}
+.jump a:last-child{border-color:#f0d27a}
 .hero .nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
 .hero .nums b{display:block;font:800 40px/1 "Shippori Mincho B1",serif;color:#fff}
 .hero .nums span{font-size:14px;opacity:.85}
@@ -137,7 +138,7 @@ button,input,select,textarea{font:inherit;color:inherit}
         <div><b id="nOwn">0</b><span>所持</span></div>
         <div><b id="nOshi">0</b><span>推し登録</span></div>
       </div>
-      <nav class="jump" aria-label="ページ内リンク"><a href="#toucho"><svg aria-hidden="true"><use href="#mon-ichi"/></svg>刀帳をひらく<span>→</span></a><a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>ゲームをひらく<span>→</span></a></nav>
+      <nav class="jump" aria-label="ページ内リンク"><a href="#honmaru"><svg aria-hidden="true"><use href="#mon-x-torii"/></svg>本丸の札</a><a href="#shoko"><svg aria-hidden="true"><use href="#mon-x-hamon"/></svg>書庫</a><a href="#kinds"><svg aria-hidden="true"><use href="#mon-ichi"/></svg>刀帳</a><a href="#status"><svg aria-hidden="true"><use href="#mon-x-botan"/></svg>育成の状況</a><a href="#exp"><svg aria-hidden="true"><use href="#mon-x-kine"/></svg>経験値</a><a href="#team"><svg aria-hidden="true"><use href="#mon-wachigai"/></svg>編成ガイド</a><a href="#log"><svg aria-hidden="true"><use href="#mon-x-sakazuki"/></svg>記録</a><a href="#nenpyo"><svg aria-hidden="true"><use href="#mon-x-hokuto"/></svg>年表・日記</a><a href="#play"><svg aria-hidden="true"><use href="#mon-x-darin"/></svg>ゲームをひらく</a></nav>
     </div>
     <div class="art">
       <svg viewBox="0 0 540 620" preserveAspectRatio="xMidYMid slice">
