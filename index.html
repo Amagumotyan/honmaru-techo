@@ -237,7 +237,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ki .mem{grid-column:2}
 .colt{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
 .colt td,.colt th{padding:6px 8px;border-top:1px solid var(--line);text-align:left}.colt td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cardout{margin-top:14px;display:grid;gap:10px;justify-items:start}
+.cardout[hidden]{display:none}.cardout{margin-top:14px;display:grid;gap:10px;justify-items:start}
 .cardout img{width:100%;max-width:420px;border-radius:8px;box-shadow:0 8px 20px rgb(0 0 0/.25)}
 .calc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
 .calc2 input{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
@@ -252,6 +252,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="id"><svg class="mon2" aria-hidden="true"><use href="#mon-x-torii"/></svg><div class="big2" id="hmName">本丸の名前は未設定</div><div class="who" id="hmSaniwa">審神者名：未設定</div></div>
     <div class="roles" id="hmRoles"></div>
   </div>
+  <details class="more" id="hmEdit" style="margin-top:14px"><summary>札を書く・直す<small>本丸名・審神者名・近侍・部隊長・総務番長・就任日</small></summary>
   <form id="hmForm" autocomplete="off">
     <div class="fld"><label for="hmN">本丸の名前</label><input id="hmN" maxlength="30" placeholder="例：月下本丸"></div>
     <div class="fld"><label for="hmS">審神者名</label><input id="hmS" maxlength="30" placeholder="例：あまぐも"></div>
@@ -261,6 +262,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="fld"><label for="hmD">就任日</label><input id="hmD" type="date"></div>
     <div class="acts"><button class="pbtn" type="submit">保存する</button><span class="saved" id="hmMsg"></span></div>
   </form>
+  </details>
   <datalist id="dnList"></datalist>
   <div class="kinen" id="kinen" hidden></div>
   <div style="margin-top:16px"><button class="btn" type="button" id="mkCard">本丸の紹介カードを作る</button><span class="saved" id="cardMsg"></span></div>
@@ -426,7 +428,12 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 .tg[aria-pressed=true]{background:var(--shu);border-color:var(--shu);color:#fff;box-shadow:0 3px 0 #8f2219}
 .tg.ask[aria-pressed=true]{background:#fff3cf;border-color:#c79a2e;color:#8a6414;box-shadow:0 3px 0 #c79a2e}.tg.ask[aria-pressed=true] small{color:#8a6414}
 .tg[aria-pressed=true] .ic{background:#fff;border-color:#fff;color:var(--shu)}.tg[aria-pressed=true] small{color:#ffe3df}
-.dsec{font-size:17px;margin:4px 0 -6px;display:flex;align-items:center;gap:8px}.dsec::before{content:"";width:16px;height:2px;background:var(--shu)}
+.dsec{font-size:17px;margin:4px 0 -6px;display:flex;align-items:center;gap:8px;font-family:"Shippori Mincho B1",serif;font-weight:800}.dsec::before{content:"";width:16px;height:2px;background:var(--shu)}
+.dd{border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg)}
+.dd>summary.dsec{list-style:none;cursor:pointer;min-height:48px;margin:0;justify-content:flex-start}.dd>summary::-webkit-details-marker{display:none}
+.dd>summary.dsec::after{content:"ひらく";margin-left:auto;font:500 12px "Zen Kaku Gothic New",sans-serif;color:var(--ai2);border:1px solid var(--ai2);border-radius:12px;padding:1px 10px}
+.dd[open]>summary.dsec::after{content:"とじる"}
+.dd[open]{padding-bottom:12px}
 .plusbig{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ai2);color:#fff;font-size:26px;margin-bottom:4px}
 .pic{border-color:var(--ai2)!important;background:color-mix(in srgb,var(--ai2) 6%,transparent)}
 .btn.oshi[aria-pressed=true]{background:var(--shu);border-color:var(--shu);color:#fff}
@@ -450,12 +457,12 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
     <div id="dYk"></div>
     <h3 class="dsec">この男士のLvを記録・計算</h3>
     <div class="calc"><label for="dState">状態</label><select id="dState"><option value="t">初・特</option><option value="k">極</option></select><label for="curLv">いまのLv</label><input id="curLv" type="text" pattern="[0-9]*" autocomplete="off" min="1" max="99" placeholder="1" inputmode="numeric"><div class="res" id="dLvNote" style="color:var(--sub);font-size:13px"></div><div class="res" id="dRes"></div><div class="res" id="dRec"></div></div>
-    <h3 class="dsec">回収・乱舞</h3>
-    <div class="cols4" id="dCol"></div>
-    <h3 class="dsec">記念日</h3>
-    <div class="dates" id="dDates"></div>
-    <h3 class="dsec">推しメモ</h3>
-    <div><label for="memo" style="font-size:14px;color:var(--sub)">好きなところ・好きなセリフの感想など</label><textarea id="memo" placeholder="ここに書いた内容はこのブラウザに保存されます"></textarea></div>
+    <details class="dd" open><summary class="dsec">回収・乱舞</summary>
+    <div class="cols4" id="dCol"></div></details>
+    <details class="dd"><summary class="dsec">記念日</summary>
+    <div class="dates" id="dDates"></div></details>
+    <details class="dd"><summary class="dsec">推しメモ</summary>
+    <div><label for="memo" style="font-size:14px;color:var(--sub)">好きなところ・好きなセリフの感想など</label><textarea id="memo" placeholder="ここに書いた内容はこのブラウザに保存されます"></textarea></div></details>
     <div class="row"><span class="saved" id="saved"></span></div>
   </div>
 </dialog>
@@ -750,6 +757,35 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}html{scroll-pad
 @media(min-width:700px){.dock a{flex-direction:row;gap:8px;font-size:14px;min-height:52px}}
 @media(max-width:360px){.dock .in{gap:4px;padding:6px 4px}.dock a{font-size:11px}}
 </style>
+<style>
+@media(max-width:600px){
+  .band{padding:20px 10px}
+  .frame{padding:18px 12px!important}
+  .frame>h2,.guide h2,.exp h2{font-size:23px!important}
+  .lead{font-size:14px!important;line-height:1.65;margin-bottom:12px!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .card{min-height:118px;padding:10px 10px 10px 14px;gap:4px}
+  .card::before{left:5px}
+  .card .no{font-size:12px}
+  .card h3{font-size:15px;line-height:1.25;padding-right:0}
+  .card .meta{font-size:12px}.card .tag{font-size:11px;padding:0 5px;margin-right:4px}.card .kw{font-size:11px;padding:2px 4px;margin-right:4px}
+  .card .lv{font-size:11px}
+  .card .mylv{font-size:11px;padding:0 5px}
+  .card .own{position:static;align-self:flex-start;order:-1;min-height:28px;padding:0 8px 0 6px;font-size:12px;margin:-2px 0 2px}
+  .card .heart{top:10px;right:8px;font-size:15px}
+  .card .mon{width:70px;height:70px;right:-10px;bottom:-10px}
+  .skr{padding:8px 10px;gap:6px 8px}
+  .skr .fr input{width:3.6em;height:38px}
+  .hero .nums{gap:16px}.hero .nums b{font-size:32px}
+  .hero p{font-size:14px}
+  .tools{padding:10px}
+  .bars{gap:2px 16px}.bar{min-height:36px;padding:2px 0}
+  .ki{padding:6px 8px}.ki b{font-size:14px}
+  .tabs button{min-height:40px;padding:0 14px;font-size:14px}
+  .tip{font-size:14px;padding:10px 12px}
+  .gp td,.gp th{padding:7px 8px}
+}
+</style>
 <nav class="dock" aria-label="画面の切り替え"><div class="in">
   <a href="#home" data-v="home"><svg aria-hidden="true"><use href="#mon-x-torii"/></svg><span>本丸</span></a>
   <a href="#kinds" data-v="toucho"><svg aria-hidden="true"><use href="#mon-ichi"/></svg><span>刀帳</span></a>
@@ -973,6 +1009,7 @@ $('clr').addEventListener('click',()=>{['q','kind','school','yuk','kiw','own'].f
 ['q','kind','school','sort','onlyOshi','yuk','kiw','own'].forEach(id=>$(id).addEventListener('input',render));
 
 let cur=null;
+const DAYS_has=n=>{try{const v=JSON.parse(localStorage.getItem('tb-days')||'{}');return v[n]&&Object.keys(v[n]).length}catch(e){return false}};
 const clearAsk=()=>['ownBtn','oshiBtn'].forEach(id=>{const b=$(id);if(b){delete b.dataset.ask;b.classList.remove('ask')}});
 function setOshiBtn(){const h=oshi.has(cur.n),b=$('oshiBtn');b.setAttribute('aria-pressed',h);b.querySelector('.ic').textContent=h?'♥':'♡';b.querySelector('.t1').textContent=h?'推し':'推しにする';b.querySelector('small').textContent=h?'タップで外す':'タップで登録'}
 const dlg=$('dlg');
@@ -990,7 +1027,7 @@ function open(n){
   const setOwnBtn=()=>{const h=own.has(cur.n);$('ownBtn').setAttribute('aria-pressed',h);$('ownBtn').querySelector('.ic').textContent=h?'✓':'○';$('ownBtn').querySelector('.t1').textContent=h?'所持':'未所持';$('ownBtn').querySelector('small').textContent=h?'タップで未所持に':'タップで所持に'};window.setOwnBtn=setOwnBtn;setOwnBtn();$('ownBtn').onclick=()=>{const b=$('ownBtn');if(own.has(cur.n)){if(!b.dataset.ask){b.dataset.ask=1;b.classList.add('ask');b.querySelector('.t1').textContent='解除する？';b.querySelector('small').textContent='もう一度で未所持';clearTimeout(b._t);b._t=setTimeout(()=>{delete b.dataset.ask;b.classList.remove('ask');setOwnBtn()},3000);return}delete b.dataset.ask;b.classList.remove('ask');own.delete(cur.n)}else own.add(cur.n);saveOwn();setOwnBtn()};
   setOshiBtn();
   showPic();
-  window.onOpenExtra&&onOpenExtra(cur);
+  window.onOpenExtra&&onOpenExtra(cur);{const ds=document.querySelectorAll('#dlg .dd');ds[1].open=!!DAYS_has(cur.n);ds[2].open=!!(mem.memo[cur.n])}
   dlg.showModal();
 }
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;if(e.target.closest('.own')){const n=+c.dataset.n,p=e.target.closest('.own');if(own.has(n)){if(!p.classList.contains('ask')){document.querySelectorAll('.own.ask').forEach(x=>x.classList.remove('ask'));p.classList.add('ask');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('ask'),3000);return}own.delete(n)}else own.add(n);saveOwn();render();return}open(+c.dataset.n)});
@@ -1133,7 +1170,7 @@ function drawHM(){
 }
 $('hmRoles').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;if(b.dataset.n)open(+b.dataset.n);else{const id={k:'hmK',b:'hmB',ban:'hmBan'}[b.dataset.f];$(id).focus()}});
 $('hmForm').addEventListener('submit',e=>{e.preventDefault();HM={n:$('hmN').value.trim(),s:$('hmS').value.trim(),k:$('hmK').value.trim(),b:$('hmB').value.trim(),ban:$('hmBan').value.trim(),d:$('hmD').value};$('hmMsg').textContent=st.set('tb-honmaru',HM)?'保存しました':'このブラウザでは保存できません（表示中のみ）';drawHM()});
-fill();drawHM();
+fill();drawHM();if(!HM.n&&!HM.s&&!HM.k)$('hmEdit').open=true;
 }
 
 {
